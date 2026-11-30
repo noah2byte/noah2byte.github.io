@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 620" width="1000" height="620">
+  <style>
+    text { font-family: 'Noto Sans CJK KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif; fill:#1e293b; }
+    .title { font-size:22px; font-weight:700; }
+    .sub { font-size:13px; fill:#475569; }
+    .head { font-size:15px; font-weight:700; fill:#ffffff; }
+    .body { font-size:13px; }
+    .small { font-size:12px; fill:#475569; }
+    .mono { font-family: 'D2Coding','Menlo','Consolas',monospace; font-size:12px; fill:#0f172a; }
+    .tag { font-size:12px; font-weight:700; fill:#ffffff; }
+  </style>
+  <defs>
+    <marker id="a1" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c2410c"/></marker>
+    <marker id="a2" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#7c3aed"/></marker>
+    <marker id="a3" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0f766e"/></marker>
+  </defs>
+  <rect width="1000" height="620" fill="#ffffff"/>
+  <text x="40" y="42" class="title">HTTP와 HTTPS — 핸드셰이크는 두 번이다</text>
+  <text x="40" y="66" class="sub">둘 다 TCP 핸드셰이크로 연결을 맺는다. HTTPS만 그 위에서 TLS 핸드셰이크를 한 번 더 한다</text>
+
+  <!-- HTTP -->
+  <rect x="40" y="86" width="300" height="34" rx="8" fill="#475569"/>
+  <text x="56" y="108" class="head">HTTP (:80)</text>
+  <text x="60" y="146" class="body">클라이언트</text><text x="250" y="146" class="body">서버</text>
+  <line x1="90" y1="156" x2="90" y2="560" stroke="#cbd5e1" stroke-width="2"/>
+  <line x1="270" y1="156" x2="270" y2="560" stroke="#cbd5e1" stroke-width="2"/>
+  <rect x="40" y="170" width="300" height="118" rx="8" fill="#fff7ed" opacity="0.7"/>
+  <text x="48" y="186" class="small">TCP 3-way</text>
+  <line x1="92" y1="200" x2="266" y2="216" stroke="#c2410c" stroke-width="2" marker-end="url(#a1)"/><text x="120" y="198" class="mono">SYN</text>
+  <line x1="268" y1="236" x2="94" y2="252" stroke="#c2410c" stroke-width="2" marker-end="url(#a1)"/><text x="180" y="234" class="mono">SYN/ACK</text>
+  <line x1="92" y1="266" x2="266" y2="282" stroke="#c2410c" stroke-width="2" marker-end="url(#a1)"/><text x="120" y="264" class="mono">ACK</text>
+  <line x1="92" y1="318" x2="266" y2="334" stroke="#0f766e" stroke-width="2" marker-end="url(#a3)"/><text x="104" y="314" class="mono">GET /  ← 평문 그대로</text>
+  <line x1="268" y1="358" x2="94" y2="374" stroke="#0f766e" stroke-width="2" marker-end="url(#a3)"/><text x="150" y="356" class="mono">200 OK</text>
+  <rect x="48" y="404" width="284" height="72" rx="8" fill="#fef2f2" stroke="#fca5a5"/>
+  <text x="62" y="428" class="body">중간에서 볼 수 있다 (기밀성 ✗)</text>
+  <text x="62" y="448" class="body">중간에서 바꿀 수 있다 (무결성 ✗)</text>
+  <text x="62" y="468" class="body">진짜 서버인지 모른다 (인증 ✗)</text>
+
+  <!-- HTTPS -->
+  <rect x="380" y="86" width="580" height="34" rx="8" fill="#7c3aed"/>
+  <text x="396" y="108" class="head">HTTPS (:443) = TCP 위의 TLS 위의 HTTP</text>
+  <text x="400" y="146" class="body">클라이언트</text><text x="830" y="146" class="body">서버</text>
+  <line x1="430" y1="156" x2="430" y2="560" stroke="#cbd5e1" stroke-width="2"/>
+  <line x1="850" y1="156" x2="850" y2="560" stroke="#cbd5e1" stroke-width="2"/>
+  <rect x="380" y="170" width="580" height="118" rx="8" fill="#fff7ed" opacity="0.7"/>
+  <text x="868" y="186" class="small">① TCP 3-way</text>
+  <text x="868" y="204" class="small">(HTTP와 같다)</text>
+  <line x1="432" y1="200" x2="846" y2="216" stroke="#c2410c" stroke-width="2" marker-end="url(#a1)"/><text x="470" y="198" class="mono">SYN</text>
+  <line x1="848" y1="236" x2="434" y2="252" stroke="#c2410c" stroke-width="2" marker-end="url(#a1)"/><text x="620" y="234" class="mono">SYN/ACK</text>
+  <line x1="432" y1="266" x2="846" y2="282" stroke="#c2410c" stroke-width="2" marker-end="url(#a1)"/><text x="470" y="264" class="mono">ACK</text>
+
+  <rect x="380" y="298" width="580" height="170" rx="8" fill="#f5f3ff" opacity="0.9"/>
+  <text x="868" y="316" class="small">② TLS</text>
+  <text x="868" y="334" class="small">(HTTPS만)</text>
+  <line x1="432" y1="330" x2="846" y2="346" stroke="#7c3aed" stroke-width="2" marker-end="url(#a2)"/>
+  <text x="446" y="326" class="mono">ClientHello: 지원 버전·암호 목록, SNI=www.example.com</text>
+  <line x1="848" y1="376" x2="434" y2="392" stroke="#7c3aed" stroke-width="2" marker-end="url(#a2)"/>
+  <text x="470" y="372" class="mono">ServerHello: 하나 고름 + 인증서 + 키 교환 값</text>
+  <rect x="440" y="400" width="240" height="26" rx="6" fill="#ede9fe" stroke="#a78bfa"/>
+  <text x="450" y="418" class="small">인증서 검증: 체인 · 도메인 · 기간</text>
+  <line x1="432" y1="446" x2="846" y2="460" stroke="#7c3aed" stroke-width="2" marker-end="url(#a2)"/>
+  <text x="696" y="420" class="mono">키 교환 값 + Finished</text><text x="696" y="438" class="mono">→ 같은 대칭키 완성</text>
+
+  <line x1="432" y1="492" x2="846" y2="508" stroke="#0f766e" stroke-width="2" marker-end="url(#a3)"/><text x="446" y="488" class="mono">③ GET /  ← 대칭키로 암호화</text>
+  <line x1="848" y1="530" x2="434" y2="546" stroke="#0f766e" stroke-width="2" marker-end="url(#a3)"/><text x="620" y="528" class="mono">200 OK (암호화)</text>
+
+  <!-- footer -->
+  <rect x="40" y="572" width="920" height="36" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="56" y="595" class="mono">curl -v →  "* Connected to"(① 끝)  →  "* SSL connection using TLSv1.3"(② 끝)  →  "> GET / HTTP/1.1"(③)</text>
+</svg>

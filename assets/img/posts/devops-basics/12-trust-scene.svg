@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 760" width="1000" height="760">
+  <style>
+    text { font-family: 'Noto Sans CJK KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif; fill:#1e293b; }
+    .title { font-size:22px; font-weight:700; }
+    .sub { font-size:13px; fill:#475569; }
+    .who { font-size:14px; font-weight:700; }
+    .say { font-size:12.5px; }
+    .real { font-size:11.5px; fill:#7c3aed; font-weight:700; }
+    .small { font-size:11.5px; fill:#475569; }
+    .ok { font-size:12.5px; fill:#15803d; font-weight:700; }
+    .num { font-size:13px; font-weight:700; fill:#ffffff; }
+    .card { font-size:11.5px; }
+    .cardh { font-size:12px; font-weight:700; fill:#ffffff; }
+  </style>
+  <defs>
+    <marker id="ar" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#7c3aed"/></marker>
+    <marker id="ag" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0f766e"/></marker>
+    <g id="p"><circle cx="0" cy="-26" r="13" fill="#fde68a" stroke="#a16207"/><rect x="-16" y="-12" width="32" height="36" rx="11" fill="#93c5fd" stroke="#1d4ed8"/></g>
+    <g id="clerk"><circle cx="0" cy="-26" r="13" fill="#fde68a" stroke="#a16207"/><rect x="-16" y="-12" width="32" height="36" rx="11" fill="#fca5a5" stroke="#b91c1c"/></g>
+  </defs>
+  <rect width="1000" height="760" fill="#ffffff"/>
+  <text x="30" y="38" class="title">443 창구 앞에서 — 조각을 보내기 전에 믿을 만한 상대인지부터</text>
+  <text x="30" y="62" class="sub">인사(TCP)는 끝났다. 이제 신분증을 확인하고, 둘만 아는 암호를 정한 뒤, 조각을 마법으로 잠긴 상자에 담아 보낸다</text>
+
+  <!-- actors -->
+  <use href="#p" x="80" y="120"/><text x="62" y="162" class="who">해리</text><text x="44" y="178" class="small">(클라이언트)</text>
+  <use href="#clerk" x="920" y="120"/><text x="884" y="162" class="who">443 창구</text><text x="884" y="178" class="small">(론 위즐리 회사 서버)</text>
+  <line x1="80" y1="190" x2="80" y2="740" stroke="#cbd5e1" stroke-width="2"/>
+  <line x1="920" y1="190" x2="920" y2="740" stroke="#cbd5e1" stroke-width="2"/>
+
+  <!-- 1 ClientHello -->
+  <circle cx="110" cy="214" r="11" fill="#7c3aed"/><text x="106" y="219" class="num">1</text>
+  <rect x="130" y="196" width="430" height="44" rx="10" fill="#ffffff" stroke="#a78bfa"/>
+  <text x="142" y="215" class="say">"나는 이런 암호 방식들을 쓸 줄 알아. 그리고 내가 찾아온 건</text>
+  <text x="142" y="233" class="say">론 위즐리 회사야." </text>
+  <text x="320" y="233" class="real">= ClientHello (지원 목록 + SNI)</text>
+  <line x1="84" y1="250" x2="914" y2="262" stroke="#7c3aed" stroke-width="2" marker-end="url(#ar)"/>
+
+  <!-- 2 ServerHello + cert -->
+  <circle cx="890" cy="294" r="11" fill="#7c3aed"/><text x="886" y="299" class="num">2</text>
+  <rect x="420" y="278" width="450" height="44" rx="10" fill="#ffffff" stroke="#a78bfa"/>
+  <text x="432" y="297" class="say">"그럼 이 방식으로 하자. 그리고 이게 내 신분증이야."</text>
+  <text x="432" y="315" class="real">= ServerHello + 인증서</text>
+  <line x1="916" y1="330" x2="86" y2="342" stroke="#7c3aed" stroke-width="2" marker-end="url(#ar)"/>
+  <!-- ID card -->
+  <rect x="640" y="350" width="230" height="110" rx="10" fill="#fefce8" stroke="#ca8a04" stroke-width="2"/>
+  <rect x="640" y="350" width="230" height="26" rx="10" fill="#ca8a04"/>
+  <text x="652" y="368" class="cardh">신분증 (인증서)</text>
+  <text x="652" y="394" class="card">이름: 론 위즐리 회사 (도메인)</text>
+  <text x="652" y="414" class="card">유효 기간: ~ 내년 3월</text>
+  <text x="652" y="434" class="card">발급: 마법부 지부 → 마법부</text>
+  <circle cx="842" cy="434" r="16" fill="none" stroke="#b91c1c" stroke-width="2"/><text x="832" y="439" class="small">도장</text>
+  <text x="652" y="476" class="real">= CA(인증기관) 서명과 체인</text>
+
+  <!-- 3 verify -->
+  <circle cx="110" cy="376" r="11" fill="#7c3aed"/><text x="106" y="381" class="num">3</text>
+  <rect x="130" y="358" width="420" height="118" rx="10" fill="#f0fdf4" stroke="#86efac"/>
+  <text x="142" y="380" class="say">해리가 신분증을 확인한다 — 하나라도 틀리면 바로 끊는다</text>
+  <text x="142" y="404" class="ok">✓ 마법부 도장이 진짜인가? (내가 원래 아는 도장과 이어지나)</text>
+  <text x="142" y="426" class="ok">✓ 이름이 내가 찾아온 "론 위즐리 회사"와 같은가?</text>
+  <text x="142" y="448" class="ok">✓ 유효 기간 안인가?</text>
+  <text x="142" y="468" class="real">= 체인 · 도메인(SAN) · 기간 검증</text>
+
+  <!-- 4 key exchange -->
+  <circle cx="110" cy="514" r="11" fill="#7c3aed"/><text x="106" y="519" class="num">4</text>
+  <rect x="130" y="496" width="740" height="104" rx="10" fill="#f5f3ff" stroke="#c4b5fd"/>
+  <text x="142" y="518" class="say">둘만 아는 암호를 정한다 — 각자 비밀 물약 재료를 숨기고, 섞은 결과만 주고받는다</text>
+  <circle cx="190" cy="556" r="14" fill="#f59e0b"/><text x="210" y="561" class="small">해리의 비밀 물약 재료</text>
+  <line x1="345" y1="556" x2="660" y2="556" stroke="#7c3aed" stroke-width="1.5" stroke-dasharray="5 4" marker-start="url(#ar)" marker-end="url(#ar)"/>
+  <text x="390" y="548" class="small">섞은 물약만 오간다 (중간에서 봐도 재료는 못 뽑아냄)</text>
+  <circle cx="830" cy="556" r="14" fill="#10b981"/><text x="700" y="561" class="small">창구의 비밀 물약 재료</text>
+  <text x="142" y="590" class="say">→ 양쪽에서 <tspan font-weight="700">똑같은 암호(대칭키)</tspan>가 나온다. 암호 자체는 한 번도 길에 나가지 않았다</text>
+  <text x="700" y="590" class="real">= 키 교환 (ECDHE)</text>
+
+  <!-- 5 lockbox -->
+  <circle cx="110" cy="640" r="11" fill="#0f766e"/><text x="106" y="645" class="num">5</text>
+  <rect x="130" y="622" width="740" height="104" rx="10" fill="#f0fdfa" stroke="#5eead4"/>
+  <text x="142" y="644" class="say">이제 조각(호크룩스)을 그 암호로 마법을 걸어 잠근 상자에 담아 부엉이로 보낸다</text>
+  <rect x="300" y="660" width="40" height="30" rx="4" fill="#0f766e"/><rect x="310" y="650" width="20" height="14" rx="7" fill="none" stroke="#0f766e" stroke-width="3"/>
+  <rect x="360" y="660" width="40" height="30" rx="4" fill="#0f766e"/><rect x="370" y="650" width="20" height="14" rx="7" fill="none" stroke="#0f766e" stroke-width="3"/>
+  <line x1="420" y1="676" x2="900" y2="676" stroke="#0f766e" stroke-width="2" marker-end="url(#ag)"/>
+  <text x="440" y="668" class="small">중계소는 잠긴 상자 겉만 본다 (내용 ✗, 바꾸면 들킨다)</text>
+  <text x="142" y="714" class="real">= 대칭키로 암호화한 HTTP (기밀성 · 무결성)</text>
+</svg>

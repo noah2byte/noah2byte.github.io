@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 700" width="1000" height="700">
+  <style>
+    text { font-family: 'Noto Sans CJK KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif; fill:#1e293b; }
+    .title { font-size:22px; font-weight:700; }
+    .sub { font-size:13px; fill:#475569; }
+    .bld { font-size:15px; font-weight:700; }
+    .say { font-size:12.5px; }
+    .who { font-size:12px; font-weight:700; fill:#334155; }
+    .real { font-size:11.5px; fill:#7c3aed; font-weight:700; }
+    .small { font-size:11.5px; fill:#475569; }
+    .bad { font-size:12px; font-weight:700; fill:#b91c1c; }
+    .num { font-size:14px; font-weight:700; fill:#ffffff; }
+    .pk { font-size:11px; font-weight:700; fill:#ffffff; }
+  </style>
+  <defs>
+    <marker id="ar" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <g id="p"><circle cx="0" cy="-24" r="11" fill="#fde68a" stroke="#a16207"/><rect x="-14" y="-12" width="28" height="30" rx="10" fill="#93c5fd" stroke="#1d4ed8"/></g>
+    <g id="op"><circle cx="0" cy="-24" r="11" fill="#fde68a" stroke="#a16207"/><path d="M-12,-27 A12,12 0 0 1 12,-27" fill="none" stroke="#334155" stroke-width="2.5"/><circle cx="-12" cy="-24" r="3.5" fill="#334155"/><rect x="-14" y="-12" width="28" height="30" rx="10" fill="#86efac" stroke="#15803d"/></g>
+    <g id="guard"><circle cx="0" cy="-24" r="11" fill="#fde68a" stroke="#a16207"/><rect x="-13" y="-40" width="26" height="8" rx="3" fill="#1e3a8a"/><rect x="-14" y="-12" width="28" height="30" rx="10" fill="#1e3a8a"/></g>
+    <g id="pkt"><rect x="-11" y="-9" width="22" height="18" rx="3" fill="#7c3aed"/></g>
+    <g id="badge"><circle r="12" fill="#b91c1c"/></g>
+  <g id="owl"><ellipse cx="0" cy="0" rx="10" ry="12" fill="#a16207"/><circle cx="-4" cy="-4" r="4" fill="#ffffff"/><circle cx="4" cy="-4" r="4" fill="#ffffff"/><circle cx="-4" cy="-4" r="1.8" fill="#111827"/><circle cx="4" cy="-4" r="1.8" fill="#111827"/><path d="M-2,1 L0,4 L2,1 z" fill="#f59e0b"/><path d="M-10,0 Q-18,-6 -14,6 z" fill="#854d0e"/><path d="M10,0 Q18,-6 14,6 z" fill="#854d0e"/></g>
+  </defs>
+  <rect width="1000" height="700" fill="#ffffff"/>
+  <text x="30" y="38" class="title">해리포터 회사에서 론 위즐리 회사로 조각(패킷)을 보내기까지</text>
+  <text x="30" y="62" class="sub">주소를 찾고 → 우리 회사를 나가고 → 부엉이 중계소를 거쳐 → 상대 경비실을 지나 → 창구와 인사한 뒤 조각을 보낸다</text>
+
+  <!-- DNS address book (top middle) -->
+  <rect x="360" y="80" width="280" height="74" rx="10" fill="#e0f2fe" stroke="#0369a1" stroke-width="2"/>
+  <use href="#badge" x="378" y="98"/><text x="373" y="103" class="num">1</text>
+  <text x="398" y="103" class="bld">주소 안내소</text><text x="490" y="103" class="real">= DNS</text>
+  <text x="378" y="126" class="say">"론 위즐리 회사 주소요?" → "203.0.113.10"</text>
+  <text x="378" y="145" class="small">모르면 본사 → .com 지점 → 그 회사 담당에게 차례로 묻는다</text>
+  <path d="M360,120 C300,120 250,140 230,170" fill="none" stroke="#0369a1" stroke-width="1.5" marker-end="url(#ar)"/>
+
+  <!-- Left building -->
+  <rect x="30" y="170" width="300" height="360" rx="12" fill="#f8fafc" stroke="#475569" stroke-width="2"/>
+  <text x="46" y="196" class="bld">해리포터 회사</text>
+  <text x="46" y="214" class="small">사내망 192.168.0.0/24 (사설 IP)</text>
+  <use href="#p" x="80" y="275"/><text x="56" y="312" class="who">해리 .5</text>
+  <use href="#p" x="280" y="275"/><text x="256" y="312" class="who">지니 .8</text>
+  <use href="#op" x="180" y="275"/><text x="146" y="312" class="who">사내 교환원</text>
+  <text x="152" y="328" class="real">= 스위치</text>
+  <line x1="96" y1="262" x2="160" y2="262" stroke="#64748b" stroke-width="1.5" marker-end="url(#ar)"/>
+  <line x1="200" y1="262" x2="262" y2="262" stroke="#64748b" stroke-width="1.5" marker-end="url(#ar)"/>
+  <text x="46" y="352" class="small">같은 사내(같은 대역)끼리는 교환원이 바로 이어 준다</text>
+  <use href="#badge" x="54" y="380"/><text x="49" y="385" class="num">2</text>
+  <rect x="70" y="370" width="246" height="140" rx="10" fill="#ccfbf1" stroke="#0f766e" stroke-width="2"/>
+  <use href="#op" x="104" y="448"/><use href="#owl" x="104" y="490"/>
+  <text x="128" y="392" class="bld">부엉이장</text>
+  <text x="128" y="410" class="real">= 라우터(게이트웨이) · NAT</text>
+  <text x="128" y="436" class="say">"밖으로 가는 건</text>
+  <text x="128" y="454" class="say">전부 여기로 와요.</text>
+  <text x="128" y="472" class="say">보내는 주소는 회사</text>
+  <text x="128" y="490" class="say">대표 주소로 바꿔 적을게요"</text>
+  <polyline points="66,294 42,300 42,450 66,450" fill="none" stroke="#0f766e" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#ar)"/>
+
+  <!-- Road -->
+  <rect x="330" y="420" width="340" height="52" fill="#e2e8f0"/>
+  <line x1="330" y1="446" x2="670" y2="446" stroke="#ffffff" stroke-width="3" stroke-dasharray="14 10"/>
+  <use href="#badge" x="380" y="398"/><text x="375" y="403" class="num">3</text>
+  <rect x="396" y="378" width="64" height="34" rx="6" fill="#ccfbf1" stroke="#0f766e"/><text x="410" y="400" class="small">중계소</text>
+  <rect x="478" y="378" width="64" height="34" rx="6" fill="#ccfbf1" stroke="#0f766e"/><text x="492" y="400" class="small">중계소</text>
+  <rect x="560" y="378" width="64" height="34" rx="6" fill="#ccfbf1" stroke="#0f766e"/><text x="574" y="400" class="small">중계소</text>
+  <use href="#owl" x="420" y="430"/><use href="#pkt" x="420" y="452"/><text x="416" y="456" class="pk">1</text>
+  <use href="#owl" x="470" y="430"/><use href="#pkt" x="470" y="452"/><text x="466" y="456" class="pk">2</text>
+  <use href="#owl" x="520" y="430"/><use href="#pkt" x="520" y="452"/><text x="516" y="456" class="pk">3</text>
+  <line x1="545" y1="446" x2="652" y2="446" stroke="#64748b" stroke-width="1.5" marker-end="url(#ar)"/>
+  <text x="352" y="494" class="real">= 인터넷의 라우터들 (부엉이 중계소)</text>
+  <text x="352" y="512" class="small">받는 주소의 앞부분(동네)만 보고 다음 부엉이 중계소로 넘긴다</text>
+  <text x="352" y="530" class="small">조각(호크룩스)마다 부엉이 한 마리, 길이 달라도 된다</text>
+
+  <!-- Right building -->
+  <rect x="670" y="170" width="300" height="360" rx="12" fill="#f8fafc" stroke="#475569" stroke-width="2"/>
+  <text x="686" y="196" class="bld">론 위즐리 회사</text>
+  <text x="686" y="214" class="small">대표 주소 203.0.113.10 (공인 IP)</text>
+  <use href="#badge" x="694" y="390"/><text x="689" y="395" class="num">4</text>
+  <rect x="710" y="372" width="244" height="140" rx="10" fill="#fff7ed" stroke="#c2410c" stroke-width="2"/>
+  <use href="#guard" x="742" y="450"/>
+  <text x="770" y="394" class="bld">경비실</text>
+  <text x="820" y="394" class="real">= 보안그룹(ACG)</text>
+  <text x="770" y="420" class="say">"명단: 443 창구 손님만.</text>
+  <text x="770" y="438" class="say">명단 밖은 말없이 버림"</text>
+  <text x="724" y="478" class="bad">→ 답이 영영 안 옴 = timeout</text>
+  <text x="724" y="498" class="small">들어간 손님의 답장은 그냥 내보낸다</text>
+  <use href="#badge" x="694" y="246"/><text x="689" y="251" class="num">5</text>
+  <rect x="712" y="230" width="110" height="72" rx="6" fill="#f5f3ff" stroke="#7c3aed" stroke-width="2"/>
+  <text x="724" y="252" class="who">443 창구</text>
+  <use href="#p" x="790" y="292"/>
+  <text x="724" y="272" class="real">= 포트</text>
+  <rect x="840" y="230" width="110" height="72" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-dasharray="4 3"/>
+  <text x="852" y="252" class="who">8080 창구</text>
+  <text x="852" y="272" class="small">(아무도 없음)</text>
+  <text x="852" y="290" class="bad">즉시 "없음"</text>
+  <text x="840" y="320" class="bad">= refused</text>
+  <line x1="752" y1="372" x2="752" y2="306" stroke="#64748b" stroke-width="1.5" marker-end="url(#ar)"/>
+
+  <!-- TCP strip -->
+  <rect x="30" y="556" width="940" height="128" rx="12" fill="#f5f3ff" stroke="#c4b5fd" stroke-width="2"/>
+  <use href="#badge" x="52" y="580"/><text x="47" y="585" class="num">5</text>
+  <text x="72" y="585" class="bld">창구에서 일어나는 일</text><text x="230" y="585" class="real">= TCP 3-way 핸드셰이크</text>
+  <rect x="50" y="600" width="270" height="32" rx="10" fill="#ffffff" stroke="#94a3b8"/><text x="62" y="621" class="say">해리: "조각 보내도 돼?" (SYN)</text>
+  <rect x="332" y="600" width="350" height="32" rx="10" fill="#ffffff" stroke="#94a3b8"/><text x="344" y="621" class="say">443 창구: "응, 받을 준비 됐어. 내 답 들려?" (SYN/ACK)</text>
+  <rect x="694" y="600" width="256" height="32" rx="10" fill="#ffffff" stroke="#94a3b8"/><text x="706" y="621" class="say">해리: "들려! 이제 보낸다" (ACK)</text>
+  <text x="62" y="664" class="say">그다음 조각에 1·2·3 번호를 붙여 보낸다. 창구는 받은 번호를 회신하고, 빠진 번호는 다시 달라고 한다 → 빠짐없이, 순서대로</text>
+</svg>

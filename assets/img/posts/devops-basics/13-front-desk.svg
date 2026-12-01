@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 720" width="1000" height="720">
+  <style>
+    text { font-family: 'Noto Sans CJK KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif; fill:#1e293b; }
+    .title { font-size:22px; font-weight:700; }
+    .sub { font-size:13px; fill:#475569; }
+    .ph { font-size:15px; font-weight:700; }
+    .say { font-size:12.5px; }
+    .who { font-size:12px; font-weight:700; fill:#334155; }
+    .real { font-size:11.5px; fill:#7c3aed; font-weight:700; }
+    .small { font-size:11.5px; fill:#475569; }
+    .pk { font-size:10.5px; font-weight:700; fill:#ffffff; }
+  </style>
+  <defs>
+    <marker id="ar" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <g id="p"><circle cx="0" cy="-24" r="11" fill="#fde68a" stroke="#a16207"/><rect x="-14" y="-12" width="28" height="30" rx="10" fill="#93c5fd" stroke="#1d4ed8"/></g>
+    <g id="desk"><circle cx="0" cy="-24" r="11" fill="#fde68a" stroke="#a16207"/><rect x="-14" y="-12" width="28" height="30" rx="10" fill="#c4b5fd" stroke="#6d28d9"/><rect x="-30" y="14" width="60" height="14" rx="3" fill="#92400e"/></g>
+    <g id="owl"><ellipse cx="0" cy="0" rx="10" ry="12" fill="#a16207"/><circle cx="-4" cy="-4" r="4" fill="#fff"/><circle cx="4" cy="-4" r="4" fill="#fff"/><circle cx="-4" cy="-4" r="1.8" fill="#111827"/><circle cx="4" cy="-4" r="1.8" fill="#111827"/><path d="M-2,1 L0,4 L2,1 z" fill="#f59e0b"/></g>
+    <g id="box"><rect x="-13" y="-10" width="26" height="20" rx="3" fill="#0f766e"/><rect x="-5" y="-17" width="10" height="9" rx="5" fill="none" stroke="#0f766e" stroke-width="2.5"/></g>
+    <g id="obox"><rect x="-13" y="-10" width="26" height="20" rx="3" fill="#ffffff" stroke="#0f766e" stroke-width="2"/><path d="M-13,-10 L0,-2 L13,-10" fill="none" stroke="#0f766e" stroke-width="1.5"/></g>
+    <g id="win"><rect x="-38" y="-22" width="76" height="44" rx="6" fill="#f5f3ff" stroke="#7c3aed"/></g>
+  </defs>
+  <rect width="1000" height="720" fill="#ffffff"/>
+  <text x="30" y="38" class="title">론 위즐리 회사 정문 앞 — 손님이 몰리자 안내 데스크가 생겼다</text>
+  <text x="30" y="62" class="sub">창구가 여러 개가 되면, 누군가 손님을 나눠 보내야 한다. 그 안내원이 상자를 어디까지 보느냐에 따라 두 종류가 있다</text>
+
+  <!-- Panel L4 -->
+  <rect x="20" y="80" width="960" height="270" rx="14" fill="#f8fafc" stroke="#94a3b8" stroke-width="2"/>
+  <text x="40" y="108" class="ph">① 겉만 보는 안내원</text><text x="190" y="108" class="real">= L4 로드밸런서 (IP·포트까지만 본다)</text>
+  <use href="#owl" x="70" y="200"/><use href="#box" x="70" y="230"/>
+  <use href="#owl" x="110" y="200"/><use href="#box" x="110" y="230"/>
+  <use href="#owl" x="150" y="200"/><use href="#box" x="150" y="230"/>
+  <text x="54" y="270" class="small">잠긴 상자 그대로</text>
+  <line x1="175" y1="215" x2="300" y2="215" stroke="#64748b" stroke-width="1.5" marker-end="url(#ar)"/>
+  <use href="#desk" x="350" y="215"/><text x="318" y="262" class="who">L4 안내원</text>
+  <rect x="270" y="126" width="290" height="50" rx="10" fill="#ffffff" stroke="#94a3b8"/>
+  <text x="282" y="147" class="say">"라벨만 봐요. 443 창구 손님이네요.</text>
+  <text x="282" y="166" class="say">지금 덜 바쁜 3번 창구로 가세요."</text>
+  <text x="270" y="300" class="small">상자를 열지 않는다 → 열쇠(인증서)가 필요 없다</text>
+  <text x="270" y="318" class="small">대신 편지 내용(어느 부서 앞인지)은 모른다</text>
+  <use href="#win" x="720" y="150"/><text x="694" y="155" class="who">443 창구 1</text>
+  <use href="#win" x="720" y="215"/><text x="694" y="220" class="who">443 창구 2</text>
+  <use href="#win" x="720" y="280"/><text x="694" y="285" class="who">443 창구 3</text>
+  <line x1="390" y1="210" x2="678" y2="152" stroke="#64748b" stroke-width="1.2" stroke-dasharray="4 3" marker-end="url(#ar)"/>
+  <line x1="390" y1="215" x2="678" y2="215" stroke="#64748b" stroke-width="1.2" stroke-dasharray="4 3" marker-end="url(#ar)"/>
+  <line x1="390" y1="220" x2="678" y2="278" stroke="#0f766e" stroke-width="2.5" marker-end="url(#ar)"/>
+  <text x="780" y="210" class="small">창구가 직접 상자를 연다</text>
+  <text x="780" y="228" class="small">(창구마다 열쇠가 있어야 한다)</text>
+
+  <!-- Panel L7 -->
+  <rect x="20" y="366" width="960" height="334" rx="14" fill="#f5f3ff" stroke="#c4b5fd" stroke-width="2"/>
+  <text x="40" y="394" class="ph">② 열어서 읽는 안내원</text><text x="210" y="394" class="real">= L7 로드밸런서·리버스 프록시 (내용까지 본다)</text>
+  <use href="#owl" x="70" y="490"/><use href="#box" x="70" y="520"/>
+  <use href="#owl" x="110" y="490"/><use href="#box" x="110" y="520"/>
+  <line x1="135" y1="505" x2="300" y2="505" stroke="#64748b" stroke-width="1.5" marker-end="url(#ar)"/>
+  <use href="#desk" x="350" y="505"/><text x="318" y="552" class="who">L7 안내원</text>
+  <rect x="210" y="410" width="380" height="58" rx="10" fill="#ffffff" stroke="#94a3b8"/>
+  <text x="222" y="432" class="say">"제가 가진 열쇠(인증서)로 상자를 열어 볼게요.</text>
+  <text x="222" y="452" class="say">음, '주문 부서' 앞이네요. 주문 부서로 보낼게요."</text>
+  <text x="40" y="424" class="real">= TLS 종료 +</text><text x="40" y="442" class="real">경로·호스트 보고 라우팅</text>
+  <use href="#obox" x="430" y="600"/>
+  <rect x="452" y="580" width="150" height="40" rx="6" fill="#fefce8" stroke="#ca8a04"/>
+  <text x="460" y="597" class="small">메모: 원래 보낸 이 = 해리</text>
+  <text x="460" y="613" class="small">원래 상자는 잠겨 있었음</text>
+  <text x="440" y="640" class="real">= X-Forwarded-For · X-Forwarded-Proto</text>
+  <rect x="680" y="420" width="170" height="60" rx="8" fill="#ffffff" stroke="#7c3aed"/>
+  <text x="694" y="444" class="who">주문 부서</text><text x="694" y="464" class="small">/api/* → api-backend</text>
+  <rect x="680" y="500" width="170" height="60" rx="8" fill="#ffffff" stroke="#7c3aed"/>
+  <text x="694" y="524" class="who">그림 보관소</text><text x="694" y="544" class="small">/images/* → 캐시 서버</text>
+  <rect x="680" y="580" width="170" height="60" rx="8" fill="#ffffff" stroke="#7c3aed"/>
+  <text x="694" y="604" class="who">안내 책자</text><text x="694" y="624" class="small">/ → web-nginx</text>
+  <line x1="390" y1="498" x2="676" y2="452" stroke="#7c3aed" stroke-width="2.5" marker-end="url(#ar)"/>
+  <line x1="390" y1="505" x2="676" y2="530" stroke="#7c3aed" stroke-width="1.2" stroke-dasharray="4 3" marker-end="url(#ar)"/>
+  <line x1="390" y1="512" x2="676" y2="608" stroke="#7c3aed" stroke-width="1.2" stroke-dasharray="4 3" marker-end="url(#ar)"/>
+  <text x="870" y="444" class="small">안쪽으로는</text>
+  <text x="870" y="462" class="small">연 상자 그대로</text>
+  <text x="870" y="480" class="small">(평문 HTTP)</text>
+  <text x="40" y="672" class="say">열쇠는 안내원 한 명만 들고 있으면 된다 → 인증서 관리가 한 곳에 모인다. 대신 안내원 뒤로는 상자가 열린 채 간다</text>
+</svg>

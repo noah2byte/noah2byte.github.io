@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 480" width="1000" height="480">
+  <style>
+    text { font-family: 'Noto Sans CJK KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif; fill:#1e293b; }
+    .title { font-size:22px; font-weight:700; }
+    .sub { font-size:13px; fill:#475569; }
+    .h { font-size:14px; font-weight:700; }
+    .b { font-size:12.5px; }
+    .w { font-size:12px; fill:#ffffff; font-weight:700; }
+    .small { font-size:11.5px; fill:#475569; }
+    .bad { font-size:12px; font-weight:700; fill:#b91c1c; }
+  </style>
+  <defs><marker id="ar" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker></defs>
+  <rect width="1000" height="480" fill="#ffffff"/>
+  <text x="30" y="38" class="title">파드가 끝나는 순서 — 실제 이름으로 다시 보기</text>
+  <text x="30" y="62" class="sub">삭제가 결정되면 두 줄이 동시에 출발한다. 위는 "새 요청 끊기", 아래는 "프로세스 정리"다</text>
+
+  <!-- time axis -->
+  <line x1="150" y1="270" x2="960" y2="270" stroke="#334155" stroke-width="2" marker-end="url(#ar)"/>
+  <text x="140" y="292" class="b">0초: 파드 삭제 (Terminating)</text>
+  <line x1="880" y1="260" x2="880" y2="280" stroke="#b91c1c" stroke-width="2"/><text x="800" y="292" class="bad">30초 (grace period 끝)</text>
+
+  <!-- lane 1 -->
+  <text x="30" y="118" class="h">새 요청 끊기</text>
+  <text x="30" y="136" class="small">(컨트롤 플레인 쪽)</text>
+  <rect x="150" y="100" width="200" height="40" rx="6" fill="#0f766e"/><text x="162" y="125" class="w">EndpointSlice에서 제거</text>
+  <rect x="360" y="100" width="300" height="40" rx="6" fill="#ccfbf1" stroke="#0f766e"/><text x="372" y="125" class="b">각 노드 kube-proxy·각 Envoy에 반영되는 중…</text>
+  <rect x="670" y="100" width="210" height="40" rx="6" fill="#f0fdfa" stroke="#5eead4"/><text x="682" y="125" class="b">더 이상 새 요청 안 옴</text>
+  <text x="360" y="160" class="small">이 구간(보통 수백 ms~몇 초)에는 아직 요청이 이 파드로 올 수 있다</text>
+
+  <!-- lane 2 -->
+  <text x="30" y="228" class="h">프로세스 정리</text>
+  <text x="30" y="246" class="small">(kubelet 쪽)</text>
+  <rect x="150" y="210" width="220" height="40" rx="6" fill="#ede9fe" stroke="#7c3aed" stroke-width="2"/><text x="162" y="235" class="b">preStop 훅 (예: sleep 5)</text>
+  <rect x="380" y="210" width="150" height="40" rx="6" fill="#7c3aed"/><text x="392" y="235" class="w">SIGTERM → PID 1</text>
+  <rect x="540" y="210" width="240" height="40" rx="6" fill="#f5f3ff" stroke="#7c3aed"/><text x="552" y="235" class="b">앱: 받던 요청 마무리, 연결 정리</text>
+  <rect x="790" y="210" width="80" height="40" rx="6" fill="#dcfce7" stroke="#15803d"/><text x="806" y="235" class="b">종료</text>
+  <rect x="890" y="210" width="70" height="40" rx="6" fill="#b91c1c"/><text x="896" y="228" class="w">SIGKILL</text><text x="896" y="243" class="w">(남았으면)</text>
+
+  <!-- explanation -->
+  <rect x="30" y="310" width="930" height="140" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="46" y="336" class="b">• 두 줄은 <tspan font-weight="700">동시에</tspan> 출발한다. preStop이 없으면 SIGTERM이 곧바로 가고, 위 줄의 반영이 끝나기 전에 앱이 문을 닫을 수 있다</text>
+  <text x="46" y="360" class="b">• preStop의 sleep은 <tspan font-weight="700">위 줄이 퍼질 시간을 벌어 주는</tspan> 장치다. SIGTERM은 preStop이 끝난 뒤에 간다</text>
+  <text x="46" y="384" class="b">• grace period(기본 30초)는 preStop을 <tspan font-weight="700">포함한</tspan> 전체 시간이다. preStop이 길면 앱의 정리 시간이 줄어든다</text>
+  <text x="46" y="408" class="b">• SIGTERM은 컨테이너의 PID 1만 받는다. PID 1이 sh면 앱까지 안 갈 수 있다 → exec 형식 또는 tini</text>
+  <text x="46" y="432" class="b">• 앱은 SIGTERM을 받으면 새 요청을 멈추고 받던 요청을 끝내야 한다 (Spring Boot: server.shutdown=graceful)</text>
+</svg>

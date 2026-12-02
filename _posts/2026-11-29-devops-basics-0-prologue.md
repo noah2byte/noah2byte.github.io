@@ -42,9 +42,10 @@ _아래층을 알아야 위층이 읽힌다_
 | 1-2 | HTTPS | 핸드셰이크는 두 번이다. TCP 한 번, TLS 한 번 | [읽기](/posts/devops-basics-1-2-https/) |
 | 1-3 | 사이에 끼는 것들 | L4는 포트까지, L7은 내용까지 본다 | [읽기](/posts/devops-basics-1-3-proxy-lb/) |
 | **2. 컨테이너** | | | |
-| 2-1 | 컨테이너는 프로세스다 | namespace로 가리고, cgroup으로 묶는다 | 예정 |
-| 2-2 | 이미지는 레이어다 | 읽기 전용 층 위에 쓰기 층이 하나 있다 | 예정 |
-| 2-3 | 컨테이너가 끝날 때 | SIGTERM을 누가 받느냐가 무중단을 가른다 | 예정 |
+| 2-1 | 컨테이너는 프로세스다 | namespace로 가리고, cgroup으로 묶는다 | [읽기](/posts/devops-basics-2-1-container-process/) |
+| 2-2 | 이미지는 레이어다 | 봉인된 짐 층 위에 메모지 한 장. 메모지는 컨테이너와 함께 버려진다 | [읽기](/posts/devops-basics-2-2-image-layers/) |
+| 2-3 | 다시 꾸릴 때와 찾을 때 | 바뀐 층부터 다시 쌓고, 이름표(tag)보다 봉인 번호(digest)를 믿는다 | [읽기](/posts/devops-basics-2-3-build-and-tag/) |
+| 2-4 | 컨테이너가 끝날 때 | SIGTERM을 누가 받느냐가 무중단을 가른다 | [읽기](/posts/devops-basics-2-4-container-shutdown/) |
 | **3. K8s 네트워크** | | | |
 | 3-1 | Service는 규칙이다 | ClusterIP는 장치가 아니라 노드마다 깔린 규칙이다 | 예정 |
 | 3-2 | Headless와 StatefulSet | 가상 IP 없이 파드 주소를 그대로 준다 | 예정 |

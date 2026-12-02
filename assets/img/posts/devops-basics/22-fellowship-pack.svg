@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 720" width="1000" height="720">
+  <style>
+    text { font-family: 'Noto Sans CJK KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif; fill:#1e293b; }
+    .title { font-size:22px; font-weight:700; }
+    .sub { font-size:13px; fill:#475569; }
+    .h { font-size:15px; font-weight:700; }
+    .say { font-size:12.5px; }
+    .who { font-size:11.5px; font-weight:700; fill:#334155; }
+    .real { font-size:11.5px; fill:#7c3aed; font-weight:700; }
+    .small { font-size:11.5px; fill:#475569; }
+    .mono { font-family:'D2Coding','Menlo','Consolas',monospace; font-size:12px; fill:#0f172a; }
+    .w { font-size:12.5px; fill:#ffffff; font-weight:700; }
+    .bad { font-size:12px; font-weight:700; fill:#b91c1c; }
+  </style>
+  <defs>
+    <marker id="ar" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <g id="hob"><circle cx="0" cy="-18" r="9" fill="#fde68a" stroke="#a16207"/><rect x="-11" y="-9" width="22" height="22" rx="8" fill="#86efac" stroke="#15803d"/></g>
+  </defs>
+  <rect width="1000" height="720" fill="#ffffff"/>
+  <text x="30" y="38" class="title">원정대의 짐 — 레시피 한 줄이 짐 한 층이 된다</text>
+  <text x="30" y="62" class="sub">한 번 쌓은 층은 봉인되어 바뀌지 않는다. 여행 중 생긴 것은 맨 위 메모지 한 장에만 적힌다</text>
+
+  <!-- recipe scroll -->
+  <rect x="30" y="86" width="300" height="300" rx="12" fill="#fefce8" stroke="#ca8a04" stroke-width="2"/>
+  <text x="46" y="114" class="h">짐 꾸리기 레시피</text><text x="170" y="114" class="real">= Dockerfile</text>
+  <text x="46" y="150" class="mono">FROM shire-backpack</text>
+  <text x="46" y="200" class="mono">RUN 밧줄·랜턴 넣기</text>
+  <text x="46" y="250" class="mono">COPY 반지 /pack/</text>
+  <text x="46" y="300" class="mono">CMD ["떠나자"]</text>
+  <text x="46" y="340" class="small">한 줄씩 위에서 아래로 쌓는다</text>
+  <text x="46" y="360" class="small">CMD·ENV는 짐이 아니라 꼬리표(설정)만 남긴다</text>
+
+  <!-- layers -->
+  <text x="380" y="114" class="h">완성된 짐</text><text x="460" y="114" class="real">= 이미지 (층 = 레이어)</text>
+  <rect x="380" y="128" width="300" height="40" rx="6" fill="#ffffff" stroke="#b91c1c" stroke-width="2" stroke-dasharray="6 4"/>
+  <text x="394" y="153" class="say">메모지 한 장 (짐을 버리면 같이 버려진다)</text>
+  <rect x="380" y="176" width="300" height="40" rx="6" fill="#7c3aed"/><text x="394" y="201" class="w">🔒 반지 한 층</text>
+  <rect x="380" y="220" width="300" height="40" rx="6" fill="#0f766e"/><text x="394" y="245" class="w">🔒 밧줄·랜턴 한 층</text>
+  <rect x="380" y="264" width="300" height="40" rx="6" fill="#475569"/><text x="394" y="289" class="w">🔒 샤이어 기본 배낭</text>
+  <line x1="300" y1="146" x2="376" y2="284" stroke="#64748b" stroke-width="1.2" stroke-dasharray="4 3" marker-end="url(#ar)"/>
+  <line x1="300" y1="196" x2="376" y2="240" stroke="#64748b" stroke-width="1.2" stroke-dasharray="4 3" marker-end="url(#ar)"/>
+  <line x1="300" y1="246" x2="376" y2="196" stroke="#64748b" stroke-width="1.2" stroke-dasharray="4 3" marker-end="url(#ar)"/>
+  <text x="380" y="326" class="real">봉인된 층 = 읽기 전용 레이어</text>
+  <text x="380" y="344" class="real">메모지 = 컨테이너의 쓰기 레이어</text>
+  <text x="380" y="370" class="small">고칠 땐 아래 층 물건을 메모지로 베껴 와서 고친다</text>
+  <text x="380" y="386" class="real">= copy-on-write</text>
+
+  <!-- sharing -->
+  <rect x="720" y="86" width="250" height="300" rx="12" fill="#f0fdf4" stroke="#15803d" stroke-width="2"/>
+  <text x="736" y="114" class="h">같은 기본 배낭은 하나만</text>
+  <use href="#hob" x="770" y="180"/><text x="752" y="210" class="who">원정대원 A</text>
+  <use href="#hob" x="900" y="180"/><text x="882" y="210" class="who">원정대원 B</text>
+  <rect x="740" y="236" width="210" height="34" rx="6" fill="#475569"/><text x="764" y="258" class="w">🔒 샤이어 기본 배낭</text>
+  <line x1="770" y1="196" x2="820" y2="234" stroke="#64748b" stroke-width="1.5" marker-end="url(#ar)"/>
+  <line x1="900" y1="196" x2="870" y2="234" stroke="#64748b" stroke-width="1.5" marker-end="url(#ar)"/>
+  <text x="736" y="296" class="say">창고엔 기본 배낭이 한 개뿐.</text>
+  <text x="736" y="316" class="say">이미 있는 층은 다시 안 받는다.</text>
+  <text x="736" y="350" class="real">= 레이어 공유·캐시</text>
+  <text x="736" y="368" class="small">pull할 때 "Already exists"</text>
+
+  <!-- whiteout -->
+  <rect x="30" y="410" width="940" height="290" rx="12" fill="#fef2f2" stroke="#fca5a5" stroke-width="2"/>
+  <text x="46" y="438" class="h">기본 배낭 속 냄비를 버리고 싶다면?</text>
+  <rect x="60" y="460" width="260" height="34" rx="6" fill="#ffffff" stroke="#b91c1c"/><text x="74" y="482" class="say">🔒 "냄비 버렸음" 쪽지 한 층</text>
+  <rect x="60" y="500" width="260" height="34" rx="6" fill="#475569"/><text x="74" y="522" class="w">🔒 기본 배낭 (냄비 그대로 들어 있음)</text>
+  <text x="46" y="566" class="say">아래 층은 봉인돼 못 연다. 위에 "버렸음" 쪽지만 붙는다.</text>
+  <text x="46" y="588" class="say">→ 안 보일 뿐 <tspan font-weight="700" fill="#b91c1c">짐 무게(이미지 크기)는 그대로</tspan></text>
+  <text x="46" y="620" class="real">= whiteout. 그래서 넣고 지우는 건 같은 줄(같은 RUN) 안에서 한다</text>
+  
+  <text x="46" y="676" class="small">버릴 짐은 아예 안 넣는 게 가장 가볍다</text>
+  <rect x="520" y="450" width="420" height="200" rx="10" fill="#ffffff" stroke="#fca5a5"/>
+  <text x="540" y="482" class="h">같은 줄에서 넣고 버리면?</text>
+  <rect x="560" y="502" width="340" height="34" rx="6" fill="#0f766e"/><text x="574" y="524" class="w">🔒 밧줄만 남은 한 층 (냄비는 처음부터 없음)</text>
+  <text x="540" y="566" class="say">한 줄 안에서 "냄비 넣고 → 요리하고 → 냄비 버리기"를</text>
+  <text x="540" y="586" class="say">끝내면, 봉인될 때 냄비가 <tspan font-weight="700" fill="#15803d">처음부터 없는 층</tspan>이 된다</text>
+  <text x="540" y="622" class="real">RUN 설치 &amp;&amp; 사용 &amp;&amp; 정리 (한 줄)</text>
+
+</svg>

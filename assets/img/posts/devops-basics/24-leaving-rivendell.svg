@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 720" width="1000" height="720">
+  <style>
+    text { font-family: 'Noto Sans CJK KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif; fill:#1e293b; }
+    .title { font-size:22px; font-weight:700; }
+    .sub { font-size:13px; fill:#475569; }
+    .h { font-size:15px; font-weight:700; }
+    .say { font-size:12.5px; }
+    .who { font-size:11.5px; font-weight:700; fill:#334155; }
+    .real { font-size:11.5px; fill:#7c3aed; font-weight:700; }
+    .small { font-size:11.5px; fill:#475569; }
+    .bad { font-size:12.5px; font-weight:700; fill:#b91c1c; }
+    .ok { font-size:12.5px; font-weight:700; fill:#15803d; }
+  </style>
+  <defs>
+    <marker id="ar" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <g id="hob"><circle cx="0" cy="-18" r="9" fill="#fde68a" stroke="#a16207"/><rect x="-11" y="-9" width="22" height="22" rx="8" fill="#86efac" stroke="#15803d"/></g>
+    <g id="interp"><circle cx="0" cy="-18" r="9" fill="#fde68a" stroke="#a16207"/><rect x="-11" y="-9" width="22" height="22" rx="8" fill="#e5e7eb" stroke="#6b7280"/></g>
+    <g id="stew"><circle cx="0" cy="-24" r="11" fill="#fde68a" stroke="#a16207"/><rect x="-14" y="-12" width="28" height="32" rx="10" fill="#c4b5fd" stroke="#6d28d9"/></g>
+    <g id="guard"><circle cx="0" cy="-24" r="11" fill="#fde68a" stroke="#a16207"/><rect x="-13" y="-40" width="26" height="8" rx="3" fill="#1e3a8a"/><rect x="-14" y="-12" width="28" height="32" rx="10" fill="#1e3a8a"/></g>
+    <g id="desk"><circle cx="0" cy="-24" r="11" fill="#fde68a" stroke="#a16207"/><rect x="-14" y="-12" width="28" height="30" rx="10" fill="#c4b5fd" stroke="#6d28d9"/><rect x="-30" y="14" width="60" height="12" rx="3" fill="#92400e"/></g>
+  </defs>
+  <rect width="1000" height="720" fill="#ffffff"/>
+  <text x="30" y="38" class="title">리븐델을 떠날 때 — 통보는 방 대표에게만 간다</text>
+  <text x="30" y="62" class="sub">집사가 "방을 비워 주세요"라고 알리고 정해진 시간을 준다. 그 시간이 지나면 경비가 끌어낸다</text>
+
+  <!-- top: steward announcement -->
+  <use href="#stew" x="70" y="140"/><text x="52" y="178" class="who">집사</text>
+  <rect x="100" y="90" width="430" height="58" rx="10" fill="#ffffff" stroke="#94a3b8"/>
+  <text x="112" y="112" class="say">"방을 비워 주세요. <tspan font-weight="700">30초</tspan> 드릴게요. 하던 일은 마무리하세요."</text>
+  <text x="112" y="134" class="real">= SIGTERM + terminationGracePeriodSeconds</text>
+  <use href="#guard" x="900" y="140"/><text x="884" y="178" class="who">경비</text>
+  <rect x="580" y="90" width="290" height="58" rx="10" fill="#ffffff" stroke="#94a3b8"/>
+  <text x="592" y="112" class="say">"30초 지나도 안 나가면 끌어냅니다."</text>
+  <text x="592" y="134" class="real">= SIGKILL (거절 불가)</text>
+
+  <!-- case A -->
+  <rect x="30" y="196" width="460" height="250" rx="12" fill="#fef2f2" stroke="#fca5a5" stroke-width="2"/>
+  <text x="46" y="222" class="h">방 대표가 통역사인 방</text><text x="230" y="222" class="real">CMD java -jar app.jar (셸 형식)</text>
+  <use href="#interp" x="90" y="306"/><text x="60" y="334" class="who">통역사 (1번)</text><text x="66" y="350" class="small">= sh</text>
+  <use href="#hob" x="260" y="306"/><text x="236" y="334" class="who">프로도 (2번)</text><text x="242" y="350" class="small">= java</text>
+  <rect x="46" y="234" width="210" height="30" rx="8" fill="#ffffff" stroke="#94a3b8"/><text x="56" y="254" class="say">통역사: "…(전하지 않음)"</text>
+  <text x="290" y="304" class="say">프로도: 계속 일하는 중</text>
+  <text x="46" y="380" class="bad">→ 30초 뒤 경비가 끌어냄. 짐 정리 못 함</text>
+  <text x="46" y="402" class="say">하던 요청이 중간에 끊기고, 종료 코드 137</text>
+  <text x="46" y="428" class="small">1번은 통보를 받아도 직접 처리할 줄 모르면 무시한다</text>
+
+  <!-- case B -->
+  <rect x="510" y="196" width="460" height="250" rx="12" fill="#f0fdf4" stroke="#86efac" stroke-width="2"/>
+  <text x="526" y="222" class="h">프로도가 직접 대표인 방</text><text x="716" y="222" class="real">ENTRYPOINT ["java", ...] (exec 형식)</text>
+  <use href="#hob" x="580" y="290"/><text x="556" y="320" class="who">프로도 (1번)</text><text x="562" y="336" class="small">= java</text>
+  <rect x="620" y="240" width="330" height="58" rx="8" fill="#ffffff" stroke="#94a3b8"/>
+  <text x="632" y="262" class="say">프로도: "알겠어요. 받던 짐만 마저 받고,</text>
+  <text x="632" y="282" class="say">새 손님은 안 받고, 정리하고 나갈게요."</text>
+  <text x="526" y="372" class="ok">→ 30초 안에 스스로 정리하고 나감</text>
+  <text x="526" y="394" class="say">하던 요청은 끝까지, 종료 코드 0 또는 143</text>
+  <text x="526" y="424" class="real">= graceful shutdown</text>
+
+  <!-- bottom: desk lag -->
+  <rect x="30" y="466" width="940" height="236" rx="12" fill="#f5f3ff" stroke="#c4b5fd" stroke-width="2"/>
+  <text x="46" y="492" class="h">그런데 안내 데스크는 아직 모른다</text><text x="300" y="492" class="real">= EndpointSlice 제거가 각 노드·프록시에 퍼지는 시차</text>
+  <use href="#desk" x="110" y="580"/><text x="78" y="622" class="who">안내 데스크</text><text x="70" y="638" class="small">(kube-proxy·Envoy)</text>
+  <rect x="150" y="510" width="330" height="40" rx="8" fill="#ffffff" stroke="#94a3b8"/>
+  <text x="162" y="535" class="say">"호빗 방으로 가세요" (소식이 아직 안 옴)</text>
+  <line x1="150" y1="585" x2="420" y2="585" stroke="#64748b" stroke-width="1.5" marker-end="url(#ar)"/>
+  <rect x="430" y="560" width="140" height="60" rx="6" fill="#ffffff" stroke="#15803d" stroke-width="2"/>
+  <text x="446" y="584" class="who">호빗 방</text>
+  <rect x="440" y="592" width="120" height="22" rx="4" fill="#fde68a" stroke="#ca8a04"/><text x="448" y="608" class="small">곧 닫습니다 (잠시 대기)</text>
+  <text x="600" y="540" class="say">방이 문을 바로 닫으면 → 뒤늦게 온 손님이</text>
+  <text x="600" y="560" class="bad">문전박대 (502·연결 끊김)</text>
+  <text x="600" y="598" class="say">문 앞에 "곧 닫습니다"를 걸고 <tspan font-weight="700">몇 초 기다렸다가</tspan></text>
+  <text x="600" y="618" class="say">정리를 시작하면, 그사이 안내 데스크에 소식이 닿는다</text>
+  <text x="600" y="652" class="real">= preStop 훅 (sleep 몇 초) → 그다음 SIGTERM</text>
+  <text x="46" y="684" class="small">새 손님 차단(안내 데스크)과 정리(방)는 동시에 시작되지만, 소식이 퍼지는 데 시간이 걸린다</text>
+</svg>

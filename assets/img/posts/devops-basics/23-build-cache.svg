@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 430" width="1000" height="430">
+  <style>
+    text { font-family: 'Noto Sans CJK KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif; fill:#1e293b; }
+    .title { font-size:22px; font-weight:700; }
+    .sub { font-size:13px; fill:#475569; }
+    .h { font-size:15px; font-weight:700; }
+    .b { font-size:12.5px; }
+    .small { font-size:11.5px; fill:#475569; }
+    .mono { font-family:'D2Coding','Menlo','Consolas',monospace; font-size:12px; fill:#0f172a; }
+    .ok { font-size:12px; font-weight:700; fill:#15803d; }
+    .bad { font-size:12px; font-weight:700; fill:#b91c1c; }
+  </style>
+  <rect width="1000" height="430" fill="#ffffff"/>
+  <text x="30" y="38" class="title">빌드 캐시 — 처음 바뀐 줄부터 아래는 다시</text>
+  <text x="30" y="62" class="sub">레시피는 위에서 아래로 읽는다. 짐 층으로는 아래에서 위로 쌓인다. 레시피 아래 줄 = 짐의 위 층</text>
+  
+  <text x="40" y="126" class="bad">나쁜 순서</text>
+  <rect x="40" y="134" width="440" height="30" rx="-475" fill="#f1f5f9" stroke="#cbd5e1"/><text x="52" y="154" class="mono">FROM eclipse-temurin:21-jre</text><text x="380" y="154" class="ok">캐시</text>
+  <rect x="40" y="168" width="440" height="30" rx="-475" fill="#fee2e2" stroke="#fca5a5"/><text x="52" y="188" class="mono">COPY . /app          ← 소스가 바뀜</text><text x="380" y="188" class="bad">다시</text>
+  <rect x="40" y="202" width="440" height="30" rx="-475" fill="#fee2e2" stroke="#fca5a5"/><text x="52" y="222" class="mono">RUN 의존성 설치 (오래 걸림)</text><text x="380" y="222" class="bad">다시</text>
+
+  <text x="40" y="262" class="ok">좋은 순서 — 덜 바뀌는 것을 위로</text>
+  <rect x="40" y="270" width="440" height="30" rx="-475" fill="#f1f5f9" stroke="#cbd5e1"/><text x="52" y="290" class="mono">FROM eclipse-temurin:21-jre</text><text x="380" y="290" class="ok">캐시</text>
+  <rect x="40" y="304" width="440" height="30" rx="-475" fill="#f1f5f9" stroke="#cbd5e1"/><text x="52" y="324" class="mono">COPY 의존성 목록만</text><text x="380" y="324" class="ok">캐시</text>
+  <rect x="40" y="338" width="440" height="30" rx="-475" fill="#f1f5f9" stroke="#cbd5e1"/><text x="52" y="358" class="mono">RUN 의존성 설치</text><text x="380" y="358" class="ok">캐시</text>
+  <rect x="40" y="372" width="440" height="30" rx="-475" fill="#fee2e2" stroke="#fca5a5"/><text x="52" y="392" class="mono">COPY 소스        ← 여기만 바뀜</text><text x="380" y="392" class="bad">다시</text>
+
+  <rect x="520" y="110" width="450" height="292" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="540" y="138" class="h">캐시가 깨지는 조건</text>
+  <text x="540" y="166" class="b">• 그 줄의 내용(명령어)이 바뀌었다</text>
+  <text x="540" y="190" class="b">• COPY·ADD라면 복사하는 <tspan font-weight="700">파일 내용</tspan>이 바뀌었다</text>
+  <text x="540" y="214" class="b">• 그보다 위 줄의 캐시가 이미 깨졌다</text>
+  <text x="540" y="252" class="h">캐시를 덜 깨는 법</text>
+  <text x="540" y="280" class="b">• 덜 바뀌는 것을 위로, 자주 바뀌는 것을 아래로</text>
+  <text x="540" y="304" class="b">• 의존성 목록만 먼저 COPY해 설치, 소스는 마지막에</text>
+  <text x="540" y="328" class="b">• .dockerignore로 .git, 빌드 결과물을 빌드 재료에서 뺀다</text>
+  <text x="540" y="366" class="mono">docker build --progress=plain .</text>
+  <text x="540" y="386" class="small">줄마다 CACHED 인지 다시 실행했는지 보인다</text>
+</svg>

@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 470" width="1000" height="470">
+  <style>
+    text { font-family: 'Noto Sans CJK KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif; fill:#1e293b; }
+    .title { font-size:22px; font-weight:700; }
+    .sub { font-size:13px; fill:#475569; }
+    .h { font-size:15px; font-weight:700; }
+    .b { font-size:12.5px; }
+    .w { font-size:12.5px; fill:#ffffff; font-weight:700; }
+    .small { font-size:11.5px; fill:#475569; }
+    .mono { font-family:'D2Coding','Menlo','Consolas',monospace; font-size:12px; fill:#0f172a; }
+    .ok { font-size:12px; font-weight:700; fill:#15803d; }
+    .bad { font-size:12px; font-weight:700; fill:#b91c1c; }
+  </style>
+  <defs><marker id="ar" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker></defs>
+  <rect width="1000" height="470" fill="#ffffff"/>
+  <text x="30" y="38" class="title">overlay2 — 층을 겹쳐 하나로 보여 준다</text>
+  <text x="30" y="62" class="sub">봉인된 층(lowerdir) 위에 메모지(upperdir)를 얹고, 위에서 내려다본 모습(merged)이 컨테이너의 / 가 된다</text>
+
+  <text x="40" y="100" class="h">overlay2 — 겹쳐서 하나로 보인다</text>
+  <rect x="40" y="114" width="420" height="44" rx="6" fill="#ede9fe" stroke="#7c3aed" stroke-width="2"/><text x="56" y="134" class="b"><tspan font-weight="700">merged</tspan> — 컨테이너가 보는 파일시스템 (/)</text><text x="56" y="150" class="small">아래 층들을 위에서 내려다본 모습</text>
+  <rect x="40" y="170" width="420" height="40" rx="6" fill="#ffffff" stroke="#b91c1c" stroke-dasharray="6 4"/><text x="56" y="195" class="b"><tspan font-weight="700">upperdir</tspan> — 쓰기 층 (컨테이너마다 하나, 지우면 사라짐)</text>
+  <rect x="40" y="216" width="420" height="34" rx="6" fill="#7c3aed"/><text x="56" y="238" class="w">lowerdir 3 — COPY app.jar</text>
+  <rect x="40" y="254" width="420" height="34" rx="6" fill="#0f766e"/><text x="56" y="276" class="w">lowerdir 2 — RUN apt-get install ...</text>
+  <rect x="40" y="292" width="420" height="34" rx="6" fill="#475569"/><text x="56" y="314" class="w">lowerdir 1 — 베이스 이미지</text>
+  <text x="40" y="352" class="b">• 읽기: 위에서부터 찾아 처음 나온 파일을 보여 준다</text>
+  <text x="40" y="374" class="b">• 쓰기: 아래 층 파일이면 upperdir로 <tspan font-weight="700">복사한 뒤</tspan> 고친다 (copy-on-write)</text>
+  <text x="40" y="396" class="b">• 삭제: upperdir에 whiteout 표시만 남긴다. 아래 층은 그대로</text>
+  <text x="40" y="418" class="b">• 저장 위치: /var/lib/docker/overlay2 또는 /var/lib/containerd</text>
+  <text x="40" y="440" class="bad">→ 이미지·쓰기 층이 쌓이면 이 경로의 디스크가 찬다</text>
+
+  <rect x="520" y="114" width="440" height="330" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="540" y="144" class="h">장면과 짝 맞추기</text>
+  <text x="540" y="176" class="b">lowerdir = 봉인된 짐 층들</text>
+  <text x="540" y="202" class="b">upperdir = 메모지 한 장 (컨테이너마다 하나)</text>
+  <text x="540" y="228" class="b">merged = 위에서 내려다본 짐 전체</text>
+  <text x="540" y="254" class="b">copy-on-write = 베껴 와서 고치기</text>
+  <text x="540" y="280" class="b">whiteout = "버렸음" 쪽지</text>
+  <text x="540" y="320" class="h">확인 명령</text>
+  <text x="540" y="348" class="mono">docker history &lt;이미지&gt;</text>
+  <text x="540" y="368" class="small">층마다 어떤 줄로 생겼고 얼마나 큰지</text>
+  <text x="540" y="396" class="mono">docker inspect &lt;컨테이너&gt; | grep -A4 GraphDriver</text>
+  <text x="540" y="416" class="small">lowerdir·upperdir·merged 실제 경로</text>
+</svg>

@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 520" width="1000" height="520">
+  <style>
+    text { font-family: 'Noto Sans CJK KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif; fill:#1e293b; }
+    .title { font-size:22px; font-weight:700; }
+    .sub { font-size:13px; fill:#475569; }
+    .h { font-size:14px; font-weight:700; }
+    .b { font-size:12.5px; }
+    .small { font-size:11.5px; fill:#475569; }
+    .mono { font-family:'D2Coding','Menlo','Consolas',monospace; font-size:11.5px; fill:#0f172a; }
+    .w { font-size:12px; fill:#ffffff; font-weight:700; }
+  </style>
+  <defs><marker id="ar" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker></defs>
+  <rect width="1000" height="520" fill="#ffffff"/>
+  <text x="30" y="38" class="title">Service 종류 — 안쪽부터 한 겹씩 덧씌운다</text>
+  <text x="30" y="62" class="sub">LoadBalancer는 NodePort를 품고, NodePort는 ClusterIP를 품는다. 결국 마지막 전달은 모두 노드의 규칙(kube-proxy)이 한다</text>
+
+  <!-- nested boxes -->
+  <rect x="30" y="84" width="560" height="300" rx="14" fill="#fff7ed" stroke="#c2410c" stroke-width="2"/>
+  <text x="46" y="110" class="h">LoadBalancer</text><text x="160" y="110" class="small">클라우드 LB가 생긴다 → 모든 노드의 NodePort로 보낸다</text>
+  <rect x="56" y="124" width="510" height="236" rx="12" fill="#ecfeff" stroke="#0e7490" stroke-width="2"/>
+  <text x="72" y="150" class="h">NodePort</text><text x="160" y="150" class="small">모든 노드의 같은 포트(30000~32767)를 연다</text>
+  <rect x="82" y="164" width="460" height="172" rx="10" fill="#f5f3ff" stroke="#7c3aed" stroke-width="2"/>
+  <text x="98" y="190" class="h">ClusterIP (기본)</text><text x="230" y="190" class="small">클러스터 안에서만 쓰는 가상 IP</text>
+  <rect x="110" y="208" width="130" height="36" rx="6" fill="#7c3aed"/><text x="122" y="231" class="w">10.96.0.20:8080</text>
+  <line x1="240" y1="226" x2="300" y2="226" stroke="#64748b" stroke-width="1.5" marker-end="url(#ar)"/>
+  <rect x="306" y="208" width="210" height="36" rx="6" fill="#e0f2fe" stroke="#0ea5e9"/><text x="316" y="231" class="b">노드의 규칙 (kube-proxy)</text>
+  <rect x="306" y="258" width="98" height="30" rx="6" fill="#dc2626"/><text x="316" y="278" class="w">파드 :8080</text>
+  <rect x="418" y="258" width="98" height="30" rx="6" fill="#dc2626"/><text x="428" y="278" class="w">파드 :8080</text>
+  <line x1="410" y1="244" x2="356" y2="256" stroke="#64748b" stroke-width="1.2" marker-end="url(#ar)"/>
+  <line x1="410" y1="244" x2="466" y2="256" stroke="#64748b" stroke-width="1.2" marker-end="url(#ar)"/>
+  <text x="110" y="316" class="small">port(서비스 포트) → targetPort(파드 포트)로 바꿔 준다</text>
+
+  <!-- right table -->
+  <rect x="620" y="84" width="350" height="300" rx="12" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="636" y="112" class="h">밖에서 어떻게 부르나</text>
+  <text x="636" y="140" class="b"><tspan font-weight="700">ClusterIP</tspan> — 밖에서 못 부른다</text>
+  <text x="636" y="164" class="b"><tspan font-weight="700">NodePort</tspan> — 노드IP:30080</text>
+  <text x="636" y="188" class="b"><tspan font-weight="700">LoadBalancer</tspan> — LB 주소</text>
+  <text x="636" y="212" class="b"><tspan font-weight="700">ExternalName</tspan> — DNS 별칭(CNAME)만</text>
+  <text x="636" y="236" class="b"><tspan font-weight="700">Headless</tspan> — 가상 IP 없음 (3-2편)</text>
+  <text x="636" y="274" class="h">HTTP 경로로 나누려면</text>
+  <text x="636" y="300" class="b">Ingress·Gateway (L7, 1-3편)</text>
+  <text x="636" y="324" class="small">그 뒤에서 다시 ClusterIP Service로 간다</text>
+
+  <!-- DNS -->
+  <rect x="30" y="404" width="940" height="100" rx="10" fill="#e0f2fe" stroke="#0369a1"/>
+  <text x="46" y="430" class="h">이름으로 부르기 — CoreDNS</text>
+  <text x="46" y="456" class="mono">api-backend.app.svc.cluster.local</text><text x="340" y="456" class="small">= 서비스이름.네임스페이스.svc.클러스터도메인 → ClusterIP</text>
+  <text x="46" y="482" class="small">같은 네임스페이스면 api-backend, 다른 네임스페이스면 api-backend.app 까지만 써도 된다 (파드의 /etc/resolv.conf에 검색 도메인이 들어 있다)</text>
+</svg>

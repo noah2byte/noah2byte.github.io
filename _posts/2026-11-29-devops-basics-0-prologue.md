@@ -47,9 +47,9 @@ _아래층을 알아야 위층이 읽힌다_
 | 2-3 | 다시 꾸릴 때와 찾을 때 | 바뀐 층부터 다시 쌓고, 이름표(tag)보다 봉인 번호(digest)를 믿는다 | [읽기](/posts/devops-basics-2-3-build-and-tag/) |
 | 2-4 | 컨테이너가 끝날 때 | SIGTERM을 누가 받느냐가 무중단을 가른다 | [읽기](/posts/devops-basics-2-4-container-shutdown/) |
 | **3. K8s 네트워크** | | | |
-| 3-1 | Service는 규칙이다 | ClusterIP는 장치가 아니라 노드마다 깔린 규칙이다 | 예정 |
-| 3-2 | Headless와 StatefulSet | 가상 IP 없이 파드 주소를 그대로 준다 | 예정 |
-| 3-3 | 메시 | 설정은 istiod가 나눠 주고, 파드는 보내는 쪽이 고른다 | 예정 |
+| 3-1 | Service는 규칙이다 | ClusterIP는 장치가 아니라 노드마다 깔린 규칙이다 | [읽기](/posts/devops-basics-3-1-service-rules/) |
+| 3-2 | Headless와 StatefulSet | 가상 IP 없이 파드 주소를 그대로 준다 | [읽기](/posts/devops-basics-3-2-headless-statefulset/) |
+| 3-3 | 메시 | 설정은 istiod가 나눠 주고, 파드는 보내는 쪽이 고른다 | [읽기](/posts/devops-basics-3-3-service-mesh/) |
 | **4. K8s 자원** | | | |
 | 4-1 | requests와 limits | requests는 자리 예약, limits는 상한선이다 | 예정 |
 | 4-2 | 늘리고 지키기 | HPA는 requests 대비 사용률로 계산한다 | 예정 |

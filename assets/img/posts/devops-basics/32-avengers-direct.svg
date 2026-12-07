@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 680" width="1000" height="680">
+  <style>
+    text { font-family: 'Noto Sans CJK KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif; fill:#1e293b; }
+    .title { font-size:22px; font-weight:700; }
+    .sub { font-size:13px; fill:#475569; }
+    .h { font-size:15px; font-weight:700; }
+    .say { font-size:12.5px; }
+    .who { font-size:12px; font-weight:700; fill:#334155; }
+    .real { font-size:12px; fill:#7c3aed; font-weight:700; }
+    .small { font-size:11.5px; fill:#475569; }
+    .mono { font-family:'D2Coding','Menlo','Consolas',monospace; font-size:11.5px; fill:#0f172a; }
+  </style>
+  <defs>
+    <marker id="ar" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker>
+    <marker id="ag" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#15803d"/></marker>
+    <g id="p"><circle cx="0" cy="-22" r="11" fill="#fde68a" stroke="#a16207"/><rect x="-14" y="-10" width="28" height="32" rx="10" fill="#334155"/></g>
+    <g id="hero"><circle cx="0" cy="-22" r="11" fill="#fde68a" stroke="#a16207"/><path d="M-14,-6 L-22,24 L22,24 L14,-6 Z" fill="#991b1b" opacity="0.85"/><rect x="-14" y="-10" width="28" height="32" rx="10" fill="#2563eb" stroke="#1e3a8a"/></g>
+    <g id="gem"><path d="M0,-10 L9,0 L0,10 L-9,0 Z" fill="#22c55e" stroke="#15803d"/></g>
+    <g id="shield"><circle r="15" fill="#e2e8f0" stroke="#475569" stroke-width="2"/><circle r="9" fill="none" stroke="#475569" stroke-width="2"/></g>
+    <g id="chief"><circle cx="0" cy="-22" r="11" fill="#fde68a" stroke="#a16207"/><rect x="-14" y="-10" width="28" height="32" rx="10" fill="#111827"/><rect x="-8" y="-27" width="7" height="4" rx="1" fill="#111827"/></g>
+  </defs>
+  <rect width="1000" height="680" fill="#ffffff"/>
+  <text x="30" y="38" class="title">아무 멤버나 되는 출동과, "그 멤버"를 불러야 하는 출동</text>
+  <text x="30" y="62" class="sub">평소 출동은 누가 와도 된다. 하지만 스톤을 가진 멤버에게는 직접 연락해야 한다</text>
+
+  <!-- P1 -->
+  <rect x="20" y="80" width="470" height="270" rx="12" fill="#f8fafc" stroke="#94a3b8" stroke-width="2"/>
+  <text x="36" y="106" class="h">① 평소 출동 — 아무 멤버나</text><text x="250" y="106" class="real">= 일반 Service (3-1편)</text>
+  <text x="40" y="140" class="say">출동 번호로 요청하면 지부가 가능한 멤버를 보낸다.</text>
+  <use href="#hero" x="110" y="230"/><use href="#hero" x="230" y="230"/><use href="#hero" x="350" y="230"/>
+  <text x="90" y="272" class="who">멤버 A</text><text x="210" y="272" class="who">멤버 B</text><text x="330" y="272" class="who">멤버 C</text>
+  <text x="40" y="316" class="say">누가 와도 같은 일을 한다. <tspan font-weight="700">고르는 건 지부</tspan>(kube-proxy).</text>
+
+  <!-- P2 -->
+  <rect x="510" y="80" width="470" height="270" rx="12" fill="#f5f3ff" stroke="#c4b5fd" stroke-width="2"/>
+  <text x="526" y="106" class="h">② 스톤 담당 — "그 멤버"에게 직접</text><text x="526" y="124" class="real">= Headless Service</text>
+  <rect x="530" y="136" width="430" height="44" rx="8" fill="#ffffff" stroke="#94a3b8"/>
+  <text x="542" y="156" class="say">"이 팀은 출동 번호가 없다. 직통 연락처 목록:"</text>
+  <text x="542" y="174" class="mono">stone-0 10.244.1.9 · stone-1 10.244.3.4</text>
+  <use href="#p" x="560" y="262"/><text x="542" y="296" class="who">요청자</text>
+  <use href="#hero" x="720" y="262"/><use href="#gem" x="752" y="244"/><text x="694" y="300" class="who">stone-0 (진짜 스톤)</text>
+  <use href="#hero" x="880" y="262"/><text x="854" y="300" class="who">stone-1 (복제본)</text>
+  <line x1="580" y1="250" x2="700" y2="250" stroke="#15803d" stroke-width="2.5" marker-end="url(#ag)"/>
+  <text x="526" y="330" class="real">고르는 건 요청자다</text>
+
+  <!-- P3 -->
+  <rect x="20" y="366" width="470" height="296" rx="12" fill="#fefce8" stroke="#ca8a04" stroke-width="2"/>
+  <text x="36" y="392" class="h">③ 사람이 바뀌어도 이름과 방패는 이어진다</text><text x="36" y="410" class="real">= StatefulSet</text>
+  <rect x="44" y="426" width="180" height="140" rx="10" fill="#ffffff" stroke="#94a3b8"/>
+  <text x="56" y="448" class="who">이름: captain-0</text>
+  <use href="#hero" x="100" y="516"/><use href="#shield" x="160" y="510"/>
+  <text x="56" y="556" class="small">이전 사람</text>
+  <line x1="228" y1="496" x2="276" y2="496" stroke="#475569" stroke-width="2" marker-end="url(#ar)"/>
+  <text x="232" y="486" class="small">계승</text>
+  <rect x="282" y="426" width="190" height="140" rx="10" fill="#ffffff" stroke="#15803d" stroke-width="2"/>
+  <text x="294" y="448" class="who">이름: captain-0</text>
+  <use href="#hero" x="338" y="516"/><use href="#shield" x="398" y="510"/>
+  <text x="294" y="556" class="small">새 사람 (연락처 바뀜)</text>
+  <text x="36" y="596" class="say">사람이 바뀌어도 <tspan font-weight="700">같은 이름</tspan>을 쓰고 <tspan font-weight="700">같은 방패</tspan>를 물려받는다.</text>
+  <text x="36" y="628" class="real">고정 이름(-0, -1) · 파드마다 자기 PVC(방패) · 파드별 DNS 이름</text>
+
+  <!-- P4 -->
+  <rect x="510" y="366" width="470" height="296" rx="12" fill="#ecfeff" stroke="#0e7490" stroke-width="2"/>
+  <text x="526" y="392" class="h">④ 국장은 모든 멤버에게 한 명씩 연락한다</text><text x="526" y="410" class="real">= 모니터링 수집 대상 Headless</text>
+  <use href="#chief" x="570" y="500"/><text x="552" y="536" class="who">국장</text>
+  <use href="#hero" x="700" y="510"/><use href="#hero" x="800" y="510"/><use href="#hero" x="900" y="510"/>
+  <path d="M590,476 Q640,450 690,476" fill="none" stroke="#0e7490" stroke-width="1.5" marker-end="url(#ar)"/>
+  <path d="M590,470 Q700,420 790,476" fill="none" stroke="#0e7490" stroke-width="1.5" marker-end="url(#ar)"/>
+  <path d="M590,466 Q760,390 890,476" fill="none" stroke="#0e7490" stroke-width="1.5" marker-end="url(#ar)"/>
+  <text x="526" y="580" class="say">출동 번호로 걸면 매번 <tspan font-weight="700" fill="#b91c1c">그중 한 명</tspan>만 온다.</text>
+  <text x="526" y="600" class="say">직통 연락처 목록으로 <tspan font-weight="700" fill="#15803d">빠짐없이 한 명씩</tspan> 확인한다.</text>
+  <text x="526" y="632" class="real">Prometheus가 대상을 하나씩 수집할 때</text>
+</svg>

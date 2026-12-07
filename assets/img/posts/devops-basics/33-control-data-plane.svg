@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 470" width="1000" height="470">
+  <style>
+    text { font-family: 'Noto Sans CJK KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif; fill:#1e293b; }
+    .title { font-size:22px; font-weight:700; }
+    .sub { font-size:13px; fill:#475569; }
+    .h { font-size:14px; font-weight:700; }
+    .b { font-size:12.5px; }
+    .small { font-size:11.5px; fill:#475569; }
+    .w { font-size:12px; fill:#ffffff; font-weight:700; }
+    .mono { font-family:'D2Coding','Menlo','Consolas',monospace; font-size:11.5px; fill:#0f172a; }
+  </style>
+  <defs>
+    <marker id="ar" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <marker id="ab" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0369a1"/></marker>
+  </defs>
+  <rect width="1000" height="470" fill="#ffffff"/>
+  <text x="30" y="38" class="title">컨트롤 플레인과 데이터 플레인 — 실제 이름으로 다시 보기</text>
+  <text x="30" y="62" class="sub">위층은 설정을 만들어 나눠 주고(점선), 아래층에서 실제 요청이 오간다(실선). 요청은 istiod를 지나가지 않는다</text>
+
+  <rect x="30" y="80" width="940" height="110" rx="12" fill="#e0f2fe" stroke="#0369a1" stroke-width="2"/>
+  <text x="46" y="106" class="h">컨트롤 플레인</text>
+  <rect x="60" y="120" width="190" height="50" rx="8" fill="#ffffff" stroke="#64748b"/><text x="72" y="142" class="b">쿠버네티스 API</text><text x="72" y="160" class="small">Service, EndpointSlice</text>
+  <rect x="300" y="120" width="230" height="50" rx="8" fill="#ffffff" stroke="#64748b"/><text x="312" y="142" class="b">Istio 설정</text><text x="312" y="160" class="small">VirtualService, DestinationRule …</text>
+  <rect x="600" y="116" width="200" height="58" rx="8" fill="#0369a1"/><text x="612" y="140" class="w">istiod</text><text x="612" y="160" class="w">합쳐서 지도를 만든다</text>
+  <line x1="250" y1="145" x2="596" y2="145" stroke="#64748b" stroke-width="1.2" marker-end="url(#ar)"/>
+  <line x1="530" y1="145" x2="596" y2="150" stroke="#64748b" stroke-width="1.2" marker-end="url(#ar)"/>
+  <text x="820" y="140" class="small">+ 사이드카마다</text><text x="820" y="158" class="small">인증서 발급</text>
+
+  <text x="430" y="224" class="small">xDS (gRPC 스트림으로 지도를 밀어 준다)</text>
+
+  <rect x="30" y="240" width="940" height="140" rx="12" fill="#f8fafc" stroke="#94a3b8" stroke-width="2"/>
+  <text x="46" y="264" class="h">데이터 플레인</text>
+  <rect x="60" y="280" width="370" height="84" rx="10" fill="#ffffff" stroke="#94a3b8"/>
+  <text x="74" y="302" class="b">web-nginx 파드</text>
+  <rect x="74" y="314" width="110" height="36" rx="6" fill="#dc2626"/><text x="96" y="337" class="w">nginx</text>
+  <rect x="220" y="314" width="190" height="36" rx="6" fill="#0f172a"/><text x="232" y="337" class="w">istio-proxy (Envoy)</text>
+  <line x1="184" y1="332" x2="216" y2="332" stroke="#64748b" stroke-width="1.5" marker-end="url(#ar)"/>
+  <rect x="560" y="280" width="390" height="84" rx="10" fill="#ffffff" stroke="#94a3b8"/>
+  <text x="574" y="302" class="b">api-backend 파드</text>
+  <rect x="574" y="314" width="190" height="36" rx="6" fill="#0f172a"/><text x="586" y="337" class="w">istio-proxy (Envoy)</text>
+  <rect x="800" y="314" width="130" height="36" rx="6" fill="#dc2626"/><text x="828" y="337" class="w">Spring 앱</text>
+  <line x1="764" y1="332" x2="796" y2="332" stroke="#64748b" stroke-width="1.5" marker-end="url(#ar)"/>
+  <line x1="410" y1="332" x2="570" y2="332" stroke="#15803d" stroke-width="3" marker-end="url(#ar)"/>
+  <text x="448" y="324" class="small">🔒 mTLS</text>
+
+  <path d="M640,174 Q480,230 320,310" fill="none" stroke="#0369a1" stroke-width="1.5" stroke-dasharray="6 4" marker-end="url(#ab)"/>
+  <path d="M700,174 L670,310" fill="none" stroke="#0369a1" stroke-width="1.5" stroke-dasharray="6 4" marker-end="url(#ab)"/>
+  <rect x="30" y="396" width="940" height="60" rx="10" fill="#fefce8" stroke="#ca8a04"/>
+  <text x="46" y="420" class="b">가로채기: 사이드카 주입 시 istio-init(또는 CNI)이 파드의 iptables를 바꿔, 앱이 내보내거나 받는 TCP를 Envoy 포트(15001 나가기·15006 들어오기)로 돌린다.</text>
+  <text x="46" y="442" class="b">그래서 앱은 평소처럼 <tspan class="mono">api-backend.app:8080</tspan>을 부를 뿐이고, 고르기·재시도·mTLS는 Envoy가 한다.</text>
+</svg>

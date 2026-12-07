@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 520" width="1000" height="520">
+  <style>
+    text { font-family: 'Noto Sans CJK KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif; fill:#1e293b; }
+    .title { font-size:22px; font-weight:700; }
+    .sub { font-size:13px; fill:#475569; }
+    .big { font-size:20px; font-weight:700; }
+    .h { font-size:15px; font-weight:700; }
+    .say { font-size:13px; }
+    .real { font-size:13px; fill:#7c3aed; font-weight:700; }
+    .small { font-size:12px; fill:#475569; }
+    .mono { font-family:'D2Coding','Menlo','Consolas',monospace; font-size:13px; fill:#0f172a; }
+  </style>
+  <defs>
+    <marker id="ar" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker>
+    <g id="p"><circle cx="0" cy="-26" r="13" fill="#fde68a" stroke="#a16207"/><rect x="-17" y="-12" width="34" height="38" rx="12" fill="#334155"/></g>
+    <g id="hero"><circle cx="0" cy="-26" r="13" fill="#fde68a" stroke="#a16207"/><path d="M-17,-8 L-26,30 L26,30 L17,-8 Z" fill="#991b1b" opacity="0.85"/><rect x="-17" y="-12" width="34" height="38" rx="12" fill="#2563eb" stroke="#1e3a8a"/></g>
+  </defs>
+  <rect width="1000" height="520" fill="#ffffff"/>
+  <text x="30" y="40" class="title">"어벤져스 불러 주세요" — 팀 이름 하나, 그 뒤에 바뀌는 멤버들</text>
+  <text x="30" y="66" class="sub">요청하는 사람은 팀 이름만 안다. 멤버는 은퇴하고 새로 합류하지만, "어벤져스"라는 이름과 출동 번호는 그대로다</text>
+
+  <use href="#p" x="110" y="270"/>
+  <text x="76" y="320" class="h">요청자</text>
+  <text x="56" y="344" class="real">= 요청하는 파드</text>
+
+  <line x1="150" y1="262" x2="318" y2="262" stroke="#475569" stroke-width="3" marker-end="url(#ar)"/>
+  <text x="166" y="250" class="say">"어벤져스 출동!"</text>
+
+  <rect x="330" y="190" width="230" height="140" rx="16" fill="#f5f3ff" stroke="#7c3aed" stroke-width="3"/>
+  <text x="352" y="228" class="h">AVENGERS</text>
+  <text x="352" y="266" class="small">출동 요청 번호</text>
+  <text x="352" y="292" class="mono">10.96.0.20:8080</text>
+  <text x="352" y="316" class="small">팀 이름이라 받는 개인이 없다</text>
+  <text x="352" y="356" class="real">= Service</text>
+  <text x="352" y="378" class="real">(출동 번호 = ClusterIP)</text>
+
+  <line x1="560" y1="240" x2="700" y2="150" stroke="#475569" stroke-width="2.5" marker-end="url(#ar)"/>
+  <line x1="560" y1="260" x2="700" y2="262" stroke="#475569" stroke-width="2.5" marker-end="url(#ar)"/>
+  <line x1="560" y1="280" x2="700" y2="374" stroke="#cbd5e1" stroke-width="2.5" stroke-dasharray="6 5"/>
+
+  <use href="#hero" x="740" y="160"/><text x="776" y="150" class="h">멤버 A</text><text x="776" y="172" class="mono">10.244.1.5</text>
+  <use href="#hero" x="740" y="272"/><text x="776" y="262" class="h">멤버 B</text><text x="776" y="284" class="mono">10.244.2.7</text>
+  <g opacity="0.3"><use href="#hero" x="740" y="384"/></g>
+  <text x="776" y="374" class="h" fill="#94a3b8">멤버 C</text><text x="776" y="396" class="small">은퇴 (출동 명단에서 빠짐)</text>
+  <text x="700" y="438" class="real">= 파드 (연락처 = 파드 IP)</text>
+
+  <rect x="30" y="456" width="940" height="48" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="48" y="486" class="say">지금 출동 가능한 멤버 명단은 <tspan font-weight="700">출동 명단(EndpointSlice)</tspan>, 출동 번호를 실제 멤버에게 이어 주는 건 <tspan font-weight="700">요청자 근처 지부(kube-proxy)</tspan>다.</text>
+</svg>

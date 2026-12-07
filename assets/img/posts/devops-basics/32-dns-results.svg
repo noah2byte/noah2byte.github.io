@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 440" width="1000" height="440">
+  <style>
+    text { font-family: 'Noto Sans CJK KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif; fill:#1e293b; }
+    .title { font-size:22px; font-weight:700; }
+    .sub { font-size:13px; fill:#475569; }
+    .h { font-size:14px; font-weight:700; }
+    .b { font-size:12.5px; }
+    .small { font-size:11.5px; fill:#475569; }
+    .mono { font-family:'D2Coding','Menlo','Consolas',monospace; font-size:12px; fill:#0f172a; }
+    .g { font-family:'D2Coding','Menlo','Consolas',monospace; font-size:12px; fill:#15803d; font-weight:700; }
+  </style>
+  <rect width="1000" height="440" fill="#ffffff"/>
+  <text x="30" y="38" class="title">같은 질문, 다른 대답 — DNS 결과로 보는 차이</text>
+  <text x="30" y="62" class="sub">일반 Service는 대표 번호 하나, Headless는 파드 번호 목록, StatefulSet과 함께면 파드마다 이름까지</text>
+
+  <rect x="30" y="84" width="300" height="250" rx="10" fill="#f8fafc" stroke="#94a3b8" stroke-width="2"/>
+  <text x="46" y="110" class="h">일반 Service</text>
+  <text x="46" y="140" class="mono">$ nslookup api-backend.app</text>
+  <text x="46" y="166" class="g">→ 10.96.0.20</text>
+  <text x="46" y="200" class="b">가상 IP 하나.</text>
+  <text x="46" y="222" class="b">파드는 노드의 규칙이 고른다.</text>
+  <text x="46" y="266" class="small">clusterIP: 10.96.0.20 (자동 배정)</text>
+
+  <rect x="350" y="84" width="300" height="250" rx="10" fill="#f5f3ff" stroke="#7c3aed" stroke-width="2"/>
+  <text x="366" y="110" class="h">Headless Service</text>
+  <text x="366" y="140" class="mono">$ nslookup archive.app</text>
+  <text x="366" y="166" class="g">→ 10.244.1.9</text>
+  <text x="366" y="186" class="g">→ 10.244.3.4</text>
+  <text x="366" y="220" class="b">파드 IP 목록을 그대로.</text>
+  <text x="366" y="242" class="b">고르는 건 부르는 쪽.</text>
+  <text x="366" y="266" class="small">clusterIP: None</text>
+
+  <rect x="670" y="84" width="300" height="250" rx="10" fill="#fefce8" stroke="#ca8a04" stroke-width="2"/>
+  <text x="686" y="110" class="h">+ StatefulSet</text>
+  <text x="686" y="140" class="mono">$ nslookup archive-0.archive.app</text>
+  <text x="686" y="166" class="g">→ 10.244.1.9</text>
+  <text x="686" y="200" class="b">파드마다 고정 이름.</text>
+  <text x="686" y="222" class="b">재시작해 IP가 바뀌어도</text>
+  <text x="686" y="244" class="b">이름은 늘 0번 파드를 가리킨다.</text>
+  <text x="686" y="276" class="small">파드이름.서비스이름.네임스페이스</text>
+  <text x="686" y="294" class="small">(StatefulSet의 serviceName에 Headless를 연결)</text>
+
+  <rect x="30" y="352" width="940" height="72" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="46" y="378" class="mono">kubectl get svc -A | grep None</text><text x="420" y="378" class="small"># 클러스터의 Headless Service 찾기</text>
+  <text x="46" y="404" class="mono">kubectl get endpointslice -n app -l kubernetes.io/service-name=archive</text><text x="620" y="404" class="small"># 파드 IP 목록</text>
+</svg>

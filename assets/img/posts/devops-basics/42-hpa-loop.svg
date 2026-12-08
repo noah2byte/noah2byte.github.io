@@ -49,5 +49,5 @@
   <text x="526" y="390" class="h">못 막는다</text>
   <text x="526" y="416" class="b">· 노드 장애, 컨테이너 크래시, OOMKilled</text>
   <text x="526" y="440" class="b">· kubectl delete pod로 직접 지우기</text>
-  <text x="526" y="464" class="b">· Deployment 롤링 업데이트 (이건 maxUnavailable이 맡는다)</text>
+  <text x="526" y="464" class="b">· Deployment 롤링 업데이트 (Deployment의 maxUnavailable이 맡는다)</text>
 </svg>

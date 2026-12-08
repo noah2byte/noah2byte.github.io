@@ -47,7 +47,7 @@ mermaid: false
 | **minReplicas / maxReplicas** | HPA가 내려가고 올라갈 수 있는 파드 수의 바닥과 천장 |
 | **안정화 창** | 줄일 때 바로 줄이지 않고 최근 몇 분의 값을 보고 정하는 시간. 기본 5분 |
 | **eviction API** | "이 파드를 내보내도 되나"를 PDB에 물어보고 내보내는 쿠버네티스 API. drain이 이걸 쓴다 |
-| **minAvailable / maxUnavailable** | PDB에 적는 값. "최소 몇 개는 살아 있어야" / "최대 몇 개까지는 빠져도 된다" |
+| **minAvailable / maxUnavailable** | PDB에 적는 값. "최소 몇 개는 살아 있어야" / "최대 몇 개까지는 빠져도 된다". Deployment에도 이름이 같은 `maxUnavailable`이 있지만 **다른 칸**이다(아래 ⑤) |
 | **Cluster Autoscaler** | 파드가 들어갈 자리가 없으면 노드를 늘리고, 노드가 남으면 줄이는 장치. HPA와 다른 것이다 |
 
 ---
@@ -110,7 +110,7 @@ _왼쪽은 늘릴 때(HPA), 오른쪽은 퀸젯을 비울 때(PDB)다. 보라색
 >
 > 규칙: "그건 내가 막을 수 없어. 나는 **옮겨도 되냐고 물어 오는 경우**에만 답한다."
 
-**실제로는:** PDB는 eviction API를 거치는 퇴거(drain, Cluster Autoscaler의 노드 축소 등)만 막는다. 노드 장애, 컨테이너 크래시, OOMKilled, `kubectl delete pod`, Deployment 롤링 업데이트는 PDB를 거치지 않는다. 롤링 업데이트의 "한 번에 몇 개까지 내리나"는 Deployment의 `maxUnavailable`이 정한다.
+**실제로는:** PDB는 eviction API를 거치는 퇴거(drain, Cluster Autoscaler의 노드 축소 등)만 막는다. 노드 장애, 컨테이너 크래시, OOMKilled, `kubectl delete pod`, Deployment 롤링 업데이트는 PDB를 거치지 않는다. 롤링 업데이트 중 "원하는 개수보다 최대 몇 개까지 모자라도 되나"는 Deployment의 `maxUnavailable`이, "원하는 개수보다 최대 몇 개까지 더 띄워도 되나"는 `maxSurge`가 정한다.
 
 ---
 
@@ -237,6 +237,20 @@ kubectl get pdb -n app
 | 보는 것 | requests 대비 사용률 | Pending 파드, 남는 노드 | eviction 요청 |
 | 없으면 | 사람이 파드 수를 바꾼다 | Pending이 풀리지 않는다 | drain이 파드를 한꺼번에 뺄 수 있다 |
 
+### ⑥ 이름이 같은 두 maxUnavailable
+
+**한 줄:** PDB의 `maxUnavailable`은 **노드 비우기**를, Deployment의 `maxUnavailable`은 **배포**를 다룬다. 이름만 같고 쓰이는 때가 다르다.
+
+| | PDB의 `maxUnavailable` | Deployment의 `strategy.rollingUpdate.maxUnavailable` |
+|---|---|---|
+| 언제 쓰이나 | drain처럼 eviction API로 파드를 내보낼 때 | 롤링 업데이트로 새 버전을 배포할 때 |
+| 뜻 | 계획된 퇴거로 **동시에 빠져 있어도 되는** 파드 수 | 배포 중 **원하는 개수보다 모자라도 되는** Ready 파드 수 |
+| 기본값 | 없음(직접 적는다) | 25%(내림). 짝꿍 `maxSurge`는 25%(올림) |
+| 예: replicas 4, 값 1 | drain은 파드를 한 번에 1개씩만 내보낸다 | 배포 중 Ready 파드가 3개 밑으로 떨어지지 않는다 |
+
+- Deployment 쪽은 `maxSurge`와 함께 본다. `maxUnavailable: 0`, `maxSurge: 1`이면 **새 파드를 먼저 하나 더 띄우고 Ready가 되면 옛 파드를 내린다.** 원래 개수 아래로는 한 번도 안 떨어진다. 둘 다 0으로 둘 수는 없다
+- 그래서 "배포 중에도, 노드 점검 중에도 최소 인원을 지키고 싶다"면 **두 칸을 따로** 적어야 한다
+
 ---
 
 > **겪은 일**
@@ -257,7 +271,7 @@ kubectl get pdb -n app
 | HPA가 안 늘어난다 | 평소치가 없어 비율을 못 구한다 | `describe hpa`의 ScalingActive. requests·metrics-server 확인 |
 | 늘렸는데 Pending | 퀸젯에 자리가 없다 | 노드 requests 여유 부족. HPA는 노드를 안 늘린다(Cluster Autoscaler) |
 | PDB란 | 최소 인원 규칙 | eviction API로 오는 계획된 퇴거에서 minAvailable/maxUnavailable을 지킨다 |
-| PDB가 못 막는 것 | 갑자기 쓰러지는 멤버 | 노드 장애, 크래시, delete pod, 롤링 업데이트(maxUnavailable) |
+| PDB가 못 막는 것 | 갑자기 쓰러지는 멤버 | 노드 장애, 크래시, delete pod, 롤링 업데이트(Deployment의 maxUnavailable·maxSurge가 맡는다) |
 
 ### 셀프 체크
 
@@ -292,7 +306,7 @@ kubectl get pdb -n app
 <details markdown="1">
 <summary>5. PDB를 걸어 두었는데 배포 중에 파드가 한꺼번에 내려갔다. 왜?</summary>
 
-Deployment 롤링 업데이트는 PDB(eviction API)를 거치지 않는다. 배포 중에 한 번에 몇 개까지 내리는지는 Deployment의 `maxUnavailable`과 `maxSurge`가 정한다.
+Deployment 롤링 업데이트는 PDB(eviction API)를 거치지 않는다. 배포 중에 Ready 파드가 몇 개까지 모자라도 되는지는 Deployment의 `strategy.rollingUpdate.maxUnavailable`, 몇 개까지 더 띄워도 되는지는 `maxSurge`가 정한다. 이 값을 크게(예: 100%) 잡았다면 PDB와 상관없이 한꺼번에 내려갈 수 있다.
 
 </details>
 

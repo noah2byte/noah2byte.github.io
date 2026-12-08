@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 500" width="1000" height="500">
+  <style>
+    text { font-family: 'Noto Sans CJK KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif; fill:#1e293b; }
+    .title { font-size:22px; font-weight:700; }
+    .sub { font-size:13px; fill:#475569; }
+    .h { font-size:14px; font-weight:700; }
+    .b { font-size:12.5px; }
+    .small { font-size:11.5px; fill:#475569; }
+  </style>
+  <defs><marker id="ar" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker></defs>
+  <rect width="1000" height="500" fill="#ffffff"/>
+  <text x="30" y="38" class="title">HPA 한 바퀴 — 재고, 계산하고, 숫자만 바꾼다</text>
+  <text x="30" y="62" class="sub">HPA는 파드를 직접 만들지 않는다. Deployment의 replicas 숫자만 고치고, 나머지는 늘 하던 대로 흘러간다</text>
+
+  <rect x="30" y="90" width="170" height="80" rx="10" fill="#ecfeff" stroke="#0e7490" stroke-width="2"/>
+  <text x="44" y="118" class="h">metrics-server</text><text x="44" y="140" class="small">kubelet에게서 파드별</text><text x="44" y="158" class="small">실제 사용량을 모은다</text>
+
+  <rect x="250" y="90" width="230" height="80" rx="10" fill="#f5f3ff" stroke="#7c3aed" stroke-width="2"/>
+  <text x="264" y="118" class="h">HPA (15초마다)</text><text x="264" y="140" class="small">사용량 ÷ requests = 사용률</text><text x="264" y="158" class="small">원하는 수 = ⌈현재 수 × 사용률/목표⌉</text>
+
+  <rect x="530" y="90" width="200" height="80" rx="10" fill="#fff7ed" stroke="#c2410c" stroke-width="2"/>
+  <text x="544" y="118" class="h">Deployment</text><text x="544" y="140" class="small">spec.replicas: 2 → 3</text><text x="544" y="158" class="small">(HPA가 고친다)</text>
+
+  <rect x="780" y="90" width="190" height="80" rx="10" fill="#f8fafc" stroke="#64748b" stroke-width="2"/>
+  <text x="794" y="118" class="h">ReplicaSet → 파드</text><text x="794" y="140" class="small">새 파드 생성 → 스케줄러</text><text x="794" y="158" class="small">(배포 흐름 2편과 같다)</text>
+
+  <line x1="200" y1="130" x2="246" y2="130" stroke="#64748b" stroke-width="1.6" marker-end="url(#ar)"/>
+  <line x1="480" y1="130" x2="526" y2="130" stroke="#64748b" stroke-width="1.6" marker-end="url(#ar)"/>
+  <line x1="730" y1="130" x2="776" y2="130" stroke="#64748b" stroke-width="1.6" marker-end="url(#ar)"/>
+
+  <rect x="780" y="200" width="190" height="80" rx="10" fill="#fef2f2" stroke="#dc2626" stroke-width="2"/>
+  <text x="794" y="228" class="h">자리가 없으면 Pending</text><text x="794" y="250" class="small">노드 증설(Cluster Autoscaler)</text><text x="794" y="268" class="small">이 있어야 새 노드가 생긴다</text>
+  <line x1="875" y1="170" x2="875" y2="196" stroke="#64748b" stroke-width="1.6" marker-end="url(#ar)"/>
+
+  <text x="30" y="226" class="h">계산에 붙는 안전장치</text>
+  <text x="30" y="252" class="b">· 목표와 10% 안쪽으로 차이 나면 아무것도 안 한다 (tolerance)</text>
+  <text x="30" y="276" class="b">· 늘릴 때는 바로, 줄일 때는 최근 5분 중 가장 큰 값을 따른다 (안정화 창)</text>
+  <text x="30" y="300" class="b">· minReplicas 아래로, maxReplicas 위로는 가지 않는다</text>
+
+  <!-- PDB scope -->
+  <text x="30" y="350" class="h">PDB가 막는 것과 못 막는 것</text>
+  <rect x="30" y="364" width="460" height="120" rx="12" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>
+  <text x="46" y="390" class="h">막는다 — eviction API를 거치는 계획된 퇴거</text>
+  <text x="46" y="416" class="b">· kubectl drain (노드 점검·업그레이드)</text>
+  <text x="46" y="440" class="b">· Cluster Autoscaler의 노드 축소</text>
+  <text x="46" y="464" class="b">· 그 밖에 eviction을 요청하는 도구</text>
+
+  <rect x="510" y="364" width="460" height="120" rx="12" fill="#fef2f2" stroke="#dc2626" stroke-width="2"/>
+  <text x="526" y="390" class="h">못 막는다</text>
+  <text x="526" y="416" class="b">· 노드 장애, 컨테이너 크래시, OOMKilled</text>
+  <text x="526" y="440" class="b">· kubectl delete pod로 직접 지우기</text>
+  <text x="526" y="464" class="b">· Deployment 롤링 업데이트 (이건 maxUnavailable이 맡는다)</text>
+</svg>

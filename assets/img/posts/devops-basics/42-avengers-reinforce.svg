@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 600" width="1000" height="600">
+  <style>
+    text { font-family: 'Noto Sans CJK KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif; fill:#1e293b; }
+    .title { font-size:22px; font-weight:700; }
+    .sub { font-size:13px; fill:#475569; }
+    .h { font-size:15px; font-weight:700; }
+    .say { font-size:13px; }
+    .real { font-size:13px; fill:#7c3aed; font-weight:700; }
+    .small { font-size:12px; fill:#475569; }
+    .mono { font-family:'D2Coding','Menlo','Consolas',monospace; font-size:14px; fill:#0f172a; font-weight:700; }
+  </style>
+  <defs>
+    <marker id="ar" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker>
+    <g id="hero"><circle cx="0" cy="-26" r="13" fill="#fde68a" stroke="#a16207"/><path d="M-17,-8 L-26,30 L26,30 L17,-8 Z" fill="#991b1b" opacity="0.85"/><rect x="-17" y="-12" width="34" height="38" rx="12" fill="#2563eb" stroke="#1e3a8a"/></g>
+    <g id="guard"><circle cx="0" cy="-26" r="13" fill="#fde68a" stroke="#a16207"/><rect x="-17" y="-12" width="34" height="38" rx="12" fill="#15803d" stroke="#14532d"/></g>
+  </defs>
+  <rect width="1000" height="600" fill="#ffffff"/>
+  <text x="30" y="40" class="title">늘릴 때는 비율로 계산하고, 퀸젯을 비울 때는 최소 인원을 지킨다</text>
+  <text x="30" y="66" class="sub">왼쪽은 출동이 몰릴 때(HPA), 오른쪽은 퀸젯을 정비할 때(PDB)다</text>
+
+  <!-- LEFT: HPA -->
+  <rect x="20" y="84" width="470" height="440" rx="16" fill="#f8fafc" stroke="#94a3b8" stroke-width="2"/>
+  <text x="40" y="114" class="h">① 출동이 몰린다 — 증원 담당이 계산한다</text>
+  <text x="40" y="136" class="real">= HPA</text>
+
+  <rect x="40" y="152" width="430" height="88" rx="10" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="56" y="178" class="say">지금 멤버 2명. 평소치 대비 <tspan font-weight="700">90%</tspan>를 쓰는 중</text>
+  <text x="56" y="202" class="say">목표는 <tspan font-weight="700">60%</tspan>까지만 쓰게 하는 것</text>
+  <text x="56" y="226" class="small">증원 담당은 측정기(metrics-server)의 값을 15초마다 확인한다</text>
+
+  <text x="56" y="276" class="mono">2명 × 90 ÷ 60 = 3명</text>
+  <text x="56" y="300" class="small">소수점은 올린다. 한 명을 부른다</text>
+
+  <use href="#hero" x="90" y="376"/><use href="#hero" x="160" y="376"/>
+  <text x="222" y="384" class="h">+</text>
+  <use href="#hero" x="290" y="376"/>
+  <text x="262" y="428" class="small" fill="#2563eb">새로 합류</text>
+
+  <rect x="40" y="446" width="430" height="64" rx="10" fill="#fef2f2" stroke="#dc2626"/>
+  <text x="56" y="472" class="say">스탯 카드에 평소치(requests)가 없는 멤버가 있으면?</text>
+  <text x="56" y="494" class="say">"몇 %"를 구할 수 없어 <tspan font-weight="700">아무도 부르지 못한다</tspan></text>
+
+  <!-- RIGHT: PDB -->
+  <rect x="510" y="84" width="470" height="440" rx="16" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>
+  <text x="530" y="114" class="h">② 퀸젯 1을 정비한다 — 멤버를 옮겨야 한다</text>
+  <text x="530" y="136" class="real">= 노드 drain</text>
+
+  <rect x="530" y="152" width="430" height="58" rx="10" fill="#ffffff" stroke="#16a34a"/>
+  <text x="546" y="176" class="say">규칙: <tspan font-weight="700">스톤 경비는 언제나 최소 2명</tspan>이 지키고 있어야 한다</text>
+  <text x="546" y="198" class="real">= PDB (minAvailable: 2)</text>
+
+  <use href="#guard" x="580" y="290"/><text x="560" y="342" class="small">경비 1</text>
+  <use href="#guard" x="660" y="290"/><text x="640" y="342" class="small">경비 2</text>
+  <use href="#guard" x="740" y="290"/><text x="720" y="342" class="small">경비 3</text>
+  <text x="790" y="262" class="say">3명 중</text>
+  <text x="790" y="284" class="say">한 명씩만 옮긴다</text>
+
+  <rect x="530" y="370" width="430" height="58" rx="10" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="546" y="394" class="say">경비 1 이동 요청 → <tspan font-weight="700">허락</tspan> (남은 2명 ≥ 2)</text>
+  <text x="546" y="416" class="small">다른 퀸젯에서 새 경비가 자리 잡을 때까지</text>
+
+  <rect x="530" y="440" width="430" height="70" rx="10" fill="#fef2f2" stroke="#dc2626"/>
+  <text x="546" y="464" class="say">그 사이 경비 2 이동 요청 → <tspan font-weight="700">기다려</tspan> (남는 1명 &lt; 2)</text>
+  <text x="546" y="488" class="small">정비 담당은 거절당하면 잠시 뒤 다시 요청한다</text>
+
+  <rect x="20" y="540" width="960" height="48" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="38" y="570" class="say">증원 담당은 <tspan font-weight="700">평소치 대비 사용률</tspan>로 인원을 정하고, 최소 인원 규칙은 <tspan font-weight="700">계획된 이동</tspan>만 막는다. 멤버가 갑자기 쓰러지는 건 못 막는다.</text>
+</svg>

@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 520" width="1000" height="520">
+  <style>
+    text { font-family: 'Noto Sans CJK KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif; fill:#1e293b; }
+    .title { font-size:22px; font-weight:700; }
+    .sub { font-size:13px; fill:#475569; }
+    .h { font-size:14px; font-weight:700; }
+    .b { font-size:12.5px; }
+    .small { font-size:11.5px; fill:#475569; }
+    .w { font-size:12px; fill:#ffffff; font-weight:700; }
+  </style>
+  <rect width="1000" height="520" fill="#ffffff"/>
+  <text x="30" y="38" class="title">한 노드의 메모리 — 예약은 100%를 못 넘고, 상한은 넘을 수 있다</text>
+  <text x="30" y="62" class="sub">스케줄러는 위 줄(requests 합계)만 본다. 아래 줄(limits 합계)이 100%를 넘는 상태를 오버커밋이라 한다</text>
+
+  <text x="30" y="108" class="h">노드 allocatable</text>
+  <rect x="180" y="90" width="600" height="28" rx="4" fill="#f1f5f9" stroke="#64748b"/>
+  <text x="790" y="110" class="b">= 100% (예: 8Gi)</text>
+  <text x="180" y="136" class="small">노드 전체 용량에서 OS·kubelet 몫을 뺀, 파드에게 줄 수 있는 양</text>
+
+  <text x="30" y="182" class="h">requests 합계</text>
+  <rect x="180" y="164" width="150" height="28" fill="#2563eb"/><text x="190" y="183" class="w">파드 A 2Gi</text>
+  <rect x="330" y="164" width="150" height="28" fill="#0891b2"/><text x="340" y="183" class="w">파드 B 2Gi</text>
+  <rect x="480" y="164" width="150" height="28" fill="#16a34a"/><text x="490" y="183" class="w">파드 C 2Gi</text>
+  <rect x="630" y="164" width="150" height="28" fill="#f1f5f9" stroke="#94a3b8" stroke-dasharray="5 4"/><text x="646" y="183" class="b">남은 자리 2Gi</text>
+  <text x="790" y="183" class="b">= 75% → 2Gi 파드까지 더 들어온다</text>
+
+  <text x="30" y="236" class="h">limits 합계</text>
+  <rect x="180" y="218" width="150" height="28" fill="#2563eb"/><text x="190" y="237" class="w">A 2Gi</text>
+  <rect x="330" y="218" width="300" height="28" fill="#0891b2"/><text x="340" y="237" class="w">B 4Gi</text>
+  <rect x="630" y="218" width="300" height="28" fill="#dc2626" opacity="0.85"/><text x="640" y="237" class="w">C 4Gi</text>
+  <line x1="780" y1="80" x2="780" y2="262" stroke="#dc2626" stroke-width="2" stroke-dasharray="6 4"/>
+  <text x="786" y="276" class="b" fill="#dc2626">100% 선</text>
+  <text x="180" y="276" class="small">합계 10Gi = 125%. 모두가 상한까지 쓰면 노드가 감당 못 한다 → 예약보다 많이 쓰는 파드부터 내보낸다(Evicted)</text>
+
+  <!-- QoS cards -->
+  <text x="30" y="324" class="h">QoS 등급 — requests와 limits를 어떻게 적었느냐로 자동으로 정해진다</text>
+  <rect x="30" y="338" width="300" height="160" rx="12" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>
+  <text x="46" y="364" class="h">Guaranteed</text>
+  <text x="46" y="388" class="b">모든 컨테이너가 CPU·메모리 모두</text>
+  <text x="46" y="408" class="b">requests = limits</text>
+  <text x="46" y="440" class="small">쓰는 양이 예측된다.</text>
+  <text x="46" y="460" class="small">노드가 압박받아도 가장 늦게 내보낸다</text>
+  <text x="46" y="484" class="small">예: 파드 A (CPU도 같게 적었다면)</text>
+
+  <rect x="350" y="338" width="300" height="160" rx="12" fill="#fff7ed" stroke="#ea580c" stroke-width="2"/>
+  <text x="366" y="364" class="h">Burstable</text>
+  <text x="366" y="388" class="b">하나라도 적었지만</text>
+  <text x="366" y="408" class="b">Guaranteed 조건은 아님</text>
+  <text x="366" y="440" class="small">예약까지는 보장, 그 위는 남는 만큼.</text>
+  <text x="366" y="460" class="small">예약보다 많이 쓰고 있으면 먼저 밀린다</text>
+  <text x="366" y="484" class="small">예: 파드 B, C</text>
+
+  <rect x="670" y="338" width="300" height="160" rx="12" fill="#fef2f2" stroke="#dc2626" stroke-width="2"/>
+  <text x="686" y="364" class="h">BestEffort</text>
+  <text x="686" y="388" class="b">어떤 컨테이너에도</text>
+  <text x="686" y="408" class="b">requests·limits가 없음</text>
+  <text x="686" y="440" class="small">예약이 0이라 아무 데나 들어가지만,</text>
+  <text x="686" y="460" class="small">노드가 압박받으면 가장 먼저 내보낸다</text>
+  <text x="686" y="484" class="small">HPA도 사용률을 계산하지 못한다(4-2)</text>
+</svg>

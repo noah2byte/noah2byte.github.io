@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 640" width="1000" height="640">
+  <style>
+    text { font-family: 'Noto Sans CJK KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif; fill:#1e293b; }
+    .title { font-size:22px; font-weight:700; }
+    .sub { font-size:13px; fill:#475569; }
+    .h { font-size:15px; font-weight:700; }
+    .say { font-size:13px; }
+    .real { font-size:13px; fill:#7c3aed; font-weight:700; }
+    .small { font-size:12px; fill:#475569; }
+    .w { font-size:12px; fill:#ffffff; font-weight:700; }
+  </style>
+  <defs>
+    <marker id="ar" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker>
+    <g id="p"><circle cx="0" cy="-26" r="13" fill="#fde68a" stroke="#a16207"/><rect x="-17" y="-12" width="34" height="38" rx="12" fill="#334155"/></g>
+    <g id="hero"><circle cx="0" cy="-26" r="13" fill="#fde68a" stroke="#a16207"/><path d="M-17,-8 L-26,30 L26,30 L17,-8 Z" fill="#991b1b" opacity="0.85"/><rect x="-17" y="-12" width="34" height="38" rx="12" fill="#2563eb" stroke="#1e3a8a"/></g>
+  </defs>
+  <rect width="1000" height="640" fill="#ffffff"/>
+  <text x="30" y="40" class="title">퀸젯 탑승 — 평소치로 자리를 잡고, 최대치를 넘으면 제재받는다</text>
+  <text x="30" y="66" class="sub">멤버마다 스탯 카드가 있다. 탑승 배정관은 카드의 "평소치"만 더한다. 지금 실제로 얼마나 커졌는지는 보지 않는다</text>
+
+  <!-- stat card -->
+  <rect x="20" y="88" width="230" height="168" rx="12" fill="#fef9c3" stroke="#ca8a04" stroke-width="2"/>
+  <text x="36" y="114" class="h">스탯 카드 — 헐크</text>
+  <text x="36" y="142" class="say">차지하는 공간</text>
+  <text x="36" y="162" class="small">평소치 2 (배너일 때) · 최대치 4</text>
+  <text x="36" y="190" class="say">엔진 출력 몫</text>
+  <text x="36" y="210" class="small">평소치 0.5 · 최대치 1</text>
+  <text x="36" y="242" class="real">평소치 = requests, 최대치 = limits</text>
+
+  <!-- scheduler -->
+  <use href="#p" x="320" y="170"/>
+  <text x="280" y="220" class="h">탑승 배정관</text>
+  <text x="282" y="242" class="real">= 스케줄러</text>
+  <line x1="250" y1="162" x2="290" y2="162" stroke="#475569" stroke-width="2.5" marker-end="url(#ar)"/>
+
+  <!-- quinjet 1 -->
+  <rect x="420" y="86" width="300" height="80" rx="14" fill="#f8fafc" stroke="#94a3b8" stroke-width="2"/>
+  <text x="436" y="110" class="h">퀸젯 1</text><text x="494" y="110" class="small">공간 8</text>
+  <rect x="436" y="120" width="268" height="22" rx="5" fill="#f59e0b"/>
+  <text x="446" y="136" class="w">평소치 합계 8 / 8 — 꽉 참 ✗</text>
+  <text x="436" y="158" class="small">다들 작게 앉아 있어 텅 비어 보여도 못 탄다</text>
+
+  <!-- quinjet 2 -->
+  <rect x="420" y="178" width="300" height="80" rx="14" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>
+  <text x="436" y="202" class="h">퀸젯 2</text><text x="494" y="202" class="small">공간 8</text>
+  <rect x="436" y="212" width="268" height="22" rx="5" fill="#e2e8f0"/>
+  <rect x="436" y="212" width="134" height="22" rx="5" fill="#f59e0b"/>
+  <rect x="570" y="212" width="67" height="22" fill="#2563eb"/>
+  <text x="446" y="228" class="w">평소치 4</text><text x="578" y="228" class="w">+2</text>
+  <text x="436" y="250" class="small">4 + 2 = 6 ≤ 8 → 여기에 태운다 ✓</text>
+  <text x="736" y="216" class="real">= 노드</text>
+  <text x="736" y="238" class="real">(공간 8 = allocatable)</text>
+
+  <line x1="356" y1="150" x2="414" y2="128" stroke="#94a3b8" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#ar)"/>
+  <line x1="356" y1="178" x2="414" y2="214" stroke="#475569" stroke-width="2.5" marker-end="url(#ar)"/>
+
+  <!-- bottom panels -->
+  <text x="30" y="300" class="h">이륙한 뒤 — 최대치를 넘으면</text>
+
+  <rect x="20" y="314" width="310" height="230" rx="12" fill="#fef2f2" stroke="#dc2626" stroke-width="2"/>
+  <text x="36" y="340" class="h">헐크가 최대치보다 커지면</text>
+  <use href="#p" x="70" y="420"/>
+  <line x1="98" y1="404" x2="140" y2="404" stroke="#475569" stroke-width="2" marker-end="url(#ar)"/>
+  <g transform="translate(190,428) scale(1.6)"><use href="#p"/></g>
+  <text x="44" y="464" class="small">배너</text><text x="166" y="482" class="small">최대치 초과</text>
+  <text x="36" y="506" class="say">감시 장치가 예고 없이 제압해 내린다</text>
+  <text x="36" y="530" class="real">= 메모리 limit → OOMKilled(137)</text>
+
+  <rect x="345" y="314" width="310" height="230" rx="12" fill="#fff7ed" stroke="#ea580c" stroke-width="2"/>
+  <text x="361" y="340" class="h">아이언맨이 출력 최대치에 닿으면</text>
+  <use href="#hero" x="430" y="420"/>
+  <text x="470" y="392" class="say">출력 제한 걸림</text>
+  <text x="470" y="414" class="small">떨어지진 않는다.</text>
+  <text x="470" y="432" class="small">대신 느리게 난다</text>
+  <text x="361" y="506" class="say">꺼지지 않으니 경고등도 안 켜진다</text>
+  <text x="361" y="530" class="real">= CPU limit → throttling(느려짐)</text>
+
+  <rect x="670" y="314" width="310" height="230" rx="12" fill="#f5f3ff" stroke="#7c3aed" stroke-width="2"/>
+  <text x="686" y="340" class="h">퀸젯 공간이 실제로 꽉 차면</text>
+  <text x="686" y="372" class="say">여럿이 동시에 최대치까지 커졌다.</text>
+  <text x="686" y="394" class="say">평소치보다 많이 커진 멤버부터</text>
+  <text x="686" y="416" class="say">다른 퀸젯으로 옮겨 태운다</text>
+  <text x="686" y="448" class="small">카드 없이 탄 멤버가 제일 먼저,</text>
+  <text x="686" y="468" class="small">평소치 = 최대치인 멤버가 제일 나중</text>
+  <text x="686" y="530" class="real">= 노드 압박 → Evicted</text>
+
+  <rect x="20" y="560" width="960" height="64" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="38" y="586" class="say"><tspan font-weight="700">평소치(requests)</tspan>는 탈 퀸젯을 고를 때 쓰고, <tspan font-weight="700">최대치(limits)</tspan>는 이륙한 뒤에 쓴다.</text>
+  <text x="38" y="610" class="say">공간은 넘는 순간 끝나고(메모리), 출력은 붙잡혀 느려진다(CPU).</text>
+</svg>

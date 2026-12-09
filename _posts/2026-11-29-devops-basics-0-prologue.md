@@ -54,8 +54,8 @@ _아래층을 알아야 위층이 읽힌다_
 | 4-1 | requests와 limits | requests는 자리 예약, limits는 상한선이다 | [읽기](/posts/devops-basics-4-1-requests-limits/) |
 | 4-2 | 늘리고 지키기 | HPA는 requests 대비 사용률로 계산한다 | [읽기](/posts/devops-basics-4-2-hpa-pdb/) |
 | **5. 선언형과 IaC** | | | |
-| 5-1 | 멱등성과 선언형 | 몇 번 해도 한 번 한 것과 같다 | 예정 |
-| 5-2 | Helm | release 기록은 클러스터 안에 남는다 | 예정 |
+| 5-1 | 멱등성과 선언형 | 몇 번 해도 한 번 한 것과 같다 | [읽기](/posts/devops-basics-5-1-idempotency/) |
+| 5-2 | Helm | release 기록은 클러스터 안에 남는다 | [읽기](/posts/devops-basics-5-2-helm/) |
 | 5-3 | ArgoCD | Git이 원하는 상태, 클러스터가 실제 상태다 | 예정 |
 | 5-4 | Terraform | 멱등성은 state 안에서만 성립한다 | 예정 |
 | **6. 장애를 읽는 법** | | | |

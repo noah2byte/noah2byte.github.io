@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 520" width="1000" height="520">
+  <style>
+    text { font-family: 'Noto Sans CJK KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif; fill:#1e293b; }
+    .title { font-size:22px; font-weight:700; }
+    .sub { font-size:13px; fill:#475569; }
+    .h { font-size:14px; font-weight:700; }
+    .b { font-size:12.5px; }
+    .small { font-size:11.5px; fill:#475569; }
+    .w { font-size:12px; fill:#ffffff; font-weight:700; }
+  </style>
+  <defs><marker id="ar" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker></defs>
+  <rect width="1000" height="520" fill="#ffffff"/>
+  <text x="30" y="38" class="title">values는 아래에서 위로 덮이고, upgrade는 네 단계로 일어난다</text>
+  <text x="30" y="62" class="sub">왼쪽은 같은 키가 여러 곳에 있을 때 누가 이기나, 오른쪽은 helm upgrade 한 번의 안쪽이다</text>
+
+  <text x="30" y="98" class="h">누가 이기나 (위로 갈수록 이긴다)</text>
+  <rect x="30" y="110" width="400" height="44" rx="6" fill="#7c3aed"/><text x="46" y="130" class="w">--set deploy.tag=1.4.3</text><text x="46" y="146" class="w" font-weight="400">명령줄에 직접. 가장 세다. 기록이 안 남기 쉽다</text>
+  <rect x="30" y="160" width="400" height="44" rx="6" fill="#2563eb"/><text x="46" y="180" class="w">-f values-image.yaml</text><text x="46" y="196" class="w" font-weight="400">뒤에 적은 -f 파일이 앞 파일을 덮는다</text>
+  <rect x="30" y="210" width="400" height="44" rx="6" fill="#0891b2"/><text x="46" y="230" class="w">-f values-math.yaml</text><text x="46" y="246" class="w" font-weight="400">도메인별 값</text>
+  <rect x="30" y="260" width="400" height="44" rx="6" fill="#0e7490"/><text x="46" y="280" class="w">-f values-stg-common.yaml</text><text x="46" y="296" class="w" font-weight="400">환경 공통 값</text>
+  <rect x="30" y="310" width="400" height="44" rx="6" fill="#64748b"/><text x="46" y="330" class="w">차트 안의 values.yaml</text><text x="46" y="346" class="w" font-weight="400">기본값. 가장 약하다</text>
+  <text x="30" y="378" class="small">맵(map)은 키 단위로 섞이고, 리스트(list)는 통째로 바뀐다</text>
+
+  <text x="480" y="98" class="h">helm upgrade 한 번의 안쪽</text>
+  <rect x="480" y="110" width="490" height="52" rx="10" fill="#eff6ff" stroke="#2563eb"/>
+  <text x="496" y="132" class="h">① 렌더링</text><text x="580" y="132" class="b">차트 + values → 매니페스트 (helm template과 같다)</text>
+  <text x="580" y="152" class="small">여기서 문법·값 오류가 나면 클러스터는 안 건드린다</text>
+  <rect x="480" y="172" width="490" height="52" rx="10" fill="#f8fafc" stroke="#64748b"/>
+  <text x="496" y="194" class="h">② 기록 읽기</text><text x="590" y="194" class="b">지난 revision의 매니페스트를 Secret에서 꺼낸다</text>
+  <text x="590" y="214" class="small">진행 중인 작업이 있으면 여기서 멈춘다(pending-*)</text>
+  <rect x="480" y="234" width="490" height="52" rx="10" fill="#fff7ed" stroke="#ea580c"/>
+  <text x="496" y="256" class="h">③ 적용</text><text x="560" y="256" class="b">새 매니페스트를 클러스터에 반영한다</text>
+  <text x="560" y="276" class="small">Helm 3: 지난·지금·새 것 3-way merge / Helm 4: server-side apply</text>
+  <rect x="480" y="296" width="490" height="52" rx="10" fill="#f0fdf4" stroke="#16a34a"/>
+  <text x="496" y="318" class="h">④ 기록 쓰기</text><text x="590" y="318" class="b">새 revision Secret: deployed 또는 failed</text>
+  <text x="590" y="338" class="small">이전 deployed는 superseded로. 기본 최근 10개만 남긴다</text>
+  <line x1="725" y1="162" x2="725" y2="170" stroke="#64748b" stroke-width="1.6" marker-end="url(#ar)"/>
+  <line x1="725" y1="224" x2="725" y2="232" stroke="#64748b" stroke-width="1.6" marker-end="url(#ar)"/>
+  <line x1="725" y1="286" x2="725" y2="294" stroke="#64748b" stroke-width="1.6" marker-end="url(#ar)"/>
+
+  <rect x="30" y="400" width="940" height="104" rx="12" fill="#fef2f2" stroke="#dc2626" stroke-width="2"/>
+  <text x="48" y="426" class="h">"deployed"는 "파드가 잘 떴다"가 아니다</text>
+  <text x="48" y="450" class="b">· 옵션 없이 쓰면 ③에서 API 서버가 받아 주는 순간 성공이다. 파드가 CrashLoop여도 deployed로 남는다</text>
+  <text x="48" y="472" class="b">· --wait를 붙이면 Deployment가 준비될 때까지 기다리고, --atomic(최신 버전은 --rollback-on-failure)은 실패 시 직전 revision으로 되돌린다</text>
+  <text x="48" y="494" class="b">· 그래서 배포 파이프라인은 helm 성공 뒤에 kubectl rollout status로 한 번 더 확인하기도 한다</text>
+</svg>

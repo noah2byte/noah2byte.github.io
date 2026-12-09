@@ -1,0 +1,136 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 600" width="1000" height="600">
+  <style>
+    text { font-family: 'Noto Sans CJK KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif; fill:#1e293b; }
+    .title { font-size:22px; font-weight:700; }
+    .sub { font-size:13px; fill:#475569; }
+    .h { font-size:15px; font-weight:700; }
+    .say { font-size:13px; }
+    .real { font-size:13px; fill:#7c3aed; font-weight:700; }
+    .small { font-size:12px; fill:#475569; }
+    .big { font-size:18px; font-weight:700; }
+    .mono { font-family:'D2Coding','Menlo','Consolas',monospace; font-size:13px; fill:#0f172a; }
+  </style>
+  <defs><marker id="ar" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker></defs>
+  <rect width="1000" height="600" fill="#ffffff"/>
+  <text x="30" y="40" class="title">두 번의 스냅 — "절반을 없애라"와 "모두 돌아오게 하라"</text>
+  <text x="30" y="66" class="sub">앞은 "무엇을 하라"를 말하고, 뒤는 "어떤 상태여야 한다"를 말한다. 두 번 해 보면 차이가 드러난다</text>
+  <rect x="20" y="84" width="470" height="300" rx="16" fill="#fef2f2" stroke="#dc2626" stroke-width="2"/>
+  <text x="40" y="114" class="h">타노스의 스냅 — "생명체 절반을 없애라"</text>
+<circle cx="52" cy="150" r="6.5" fill="#2563eb"/>
+<circle cx="70" cy="150" r="6.5" fill="#2563eb"/>
+<circle cx="88" cy="150" r="6.5" fill="#2563eb"/>
+<circle cx="106" cy="150" r="6.5" fill="#2563eb"/>
+<circle cx="52" cy="168" r="6.5" fill="#2563eb"/>
+<circle cx="70" cy="168" r="6.5" fill="#2563eb"/>
+<circle cx="88" cy="168" r="6.5" fill="#2563eb"/>
+<circle cx="106" cy="168" r="6.5" fill="#2563eb"/>
+<circle cx="52" cy="186" r="6.5" fill="#2563eb"/>
+<circle cx="70" cy="186" r="6.5" fill="#2563eb"/>
+<circle cx="88" cy="186" r="6.5" fill="#2563eb"/>
+<circle cx="106" cy="186" r="6.5" fill="#2563eb"/>
+<circle cx="52" cy="204" r="6.5" fill="#2563eb"/>
+<circle cx="70" cy="204" r="6.5" fill="#2563eb"/>
+<circle cx="88" cy="204" r="6.5" fill="#2563eb"/>
+<circle cx="106" cy="204" r="6.5" fill="#2563eb"/><line x1="130" y1="177" x2="196" y2="177" stroke="#475569" stroke-width="2" marker-end="url(#ar)"/><text x="149" y="169" class="small">1번</text><circle cx="212" cy="150" r="6.5" fill="#2563eb"/>
+<circle cx="230" cy="150" r="6.5" fill="#2563eb"/>
+<circle cx="248" cy="150" r="6.5" fill="#2563eb"/>
+<circle cx="266" cy="150" r="6.5" fill="#2563eb"/>
+<circle cx="212" cy="168" r="6.5" fill="#2563eb"/>
+<circle cx="230" cy="168" r="6.5" fill="#2563eb"/>
+<circle cx="248" cy="168" r="6.5" fill="#2563eb"/>
+<circle cx="266" cy="168" r="6.5" fill="#2563eb"/>
+<circle cx="212" cy="186" r="6.5" fill="none" stroke="#cbd5e1" stroke-dasharray="2 2"/>
+<circle cx="230" cy="186" r="6.5" fill="none" stroke="#cbd5e1" stroke-dasharray="2 2"/>
+<circle cx="248" cy="186" r="6.5" fill="none" stroke="#cbd5e1" stroke-dasharray="2 2"/>
+<circle cx="266" cy="186" r="6.5" fill="none" stroke="#cbd5e1" stroke-dasharray="2 2"/>
+<circle cx="212" cy="204" r="6.5" fill="none" stroke="#cbd5e1" stroke-dasharray="2 2"/>
+<circle cx="230" cy="204" r="6.5" fill="none" stroke="#cbd5e1" stroke-dasharray="2 2"/>
+<circle cx="248" cy="204" r="6.5" fill="none" stroke="#cbd5e1" stroke-dasharray="2 2"/>
+<circle cx="266" cy="204" r="6.5" fill="none" stroke="#cbd5e1" stroke-dasharray="2 2"/><line x1="290" y1="177" x2="356" y2="177" stroke="#475569" stroke-width="2" marker-end="url(#ar)"/><text x="309" y="169" class="small">2번</text><circle cx="372" cy="150" r="6.5" fill="#2563eb"/>
+<circle cx="390" cy="150" r="6.5" fill="#2563eb"/>
+<circle cx="408" cy="150" r="6.5" fill="#2563eb"/>
+<circle cx="426" cy="150" r="6.5" fill="#2563eb"/>
+<circle cx="372" cy="168" r="6.5" fill="none" stroke="#cbd5e1" stroke-dasharray="2 2"/>
+<circle cx="390" cy="168" r="6.5" fill="none" stroke="#cbd5e1" stroke-dasharray="2 2"/>
+<circle cx="408" cy="168" r="6.5" fill="none" stroke="#cbd5e1" stroke-dasharray="2 2"/>
+<circle cx="426" cy="168" r="6.5" fill="none" stroke="#cbd5e1" stroke-dasharray="2 2"/>
+<circle cx="372" cy="186" r="6.5" fill="none" stroke="#cbd5e1" stroke-dasharray="2 2"/>
+<circle cx="390" cy="186" r="6.5" fill="none" stroke="#cbd5e1" stroke-dasharray="2 2"/>
+<circle cx="408" cy="186" r="6.5" fill="none" stroke="#cbd5e1" stroke-dasharray="2 2"/>
+<circle cx="426" cy="186" r="6.5" fill="none" stroke="#cbd5e1" stroke-dasharray="2 2"/>
+<circle cx="372" cy="204" r="6.5" fill="none" stroke="#cbd5e1" stroke-dasharray="2 2"/>
+<circle cx="390" cy="204" r="6.5" fill="none" stroke="#cbd5e1" stroke-dasharray="2 2"/>
+<circle cx="408" cy="204" r="6.5" fill="none" stroke="#cbd5e1" stroke-dasharray="2 2"/>
+<circle cx="426" cy="204" r="6.5" fill="none" stroke="#cbd5e1" stroke-dasharray="2 2"/>
+  <text x="44" y="240" class="small">16명</text><text x="206" y="240" class="small">8명</text><text x="366" y="240" class="small">4명</text>
+  <text x="40" y="274" class="say">할 때마다 또 줄어든다. <tspan font-weight="700">결과가 몇 번 했느냐에 달렸다.</tspan></text>
+  <text x="40" y="298" class="say">중간에 끊겨서 다시 하면? 이미 줄어든 데서 또 절반이다</text>
+  <text x="40" y="336" class="real">= 할 일을 말한다(명령형) → 이 명령은 멱등하지 않다</text>
+  <text x="40" y="358" class="small">예: kubectl create, echo ... &gt;&gt; 파일, "파드 1개 더 띄워"</text>
+
+  <rect x="510" y="84" width="470" height="300" rx="16" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>
+  <text x="530" y="114" class="h">헐크의 스냅 — "사라진 모두가 돌아와 있게 하라"</text>
+<circle cx="542" cy="150" r="6.5" fill="#16a34a"/>
+<circle cx="560" cy="150" r="6.5" fill="#16a34a"/>
+<circle cx="578" cy="150" r="6.5" fill="#16a34a"/>
+<circle cx="596" cy="150" r="6.5" fill="#16a34a"/>
+<circle cx="542" cy="168" r="6.5" fill="#16a34a"/>
+<circle cx="560" cy="168" r="6.5" fill="#16a34a"/>
+<circle cx="578" cy="168" r="6.5" fill="#16a34a"/>
+<circle cx="596" cy="168" r="6.5" fill="#16a34a"/>
+<circle cx="542" cy="186" r="6.5" fill="none" stroke="#cbd5e1" stroke-dasharray="2 2"/>
+<circle cx="560" cy="186" r="6.5" fill="none" stroke="#cbd5e1" stroke-dasharray="2 2"/>
+<circle cx="578" cy="186" r="6.5" fill="none" stroke="#cbd5e1" stroke-dasharray="2 2"/>
+<circle cx="596" cy="186" r="6.5" fill="none" stroke="#cbd5e1" stroke-dasharray="2 2"/>
+<circle cx="542" cy="204" r="6.5" fill="none" stroke="#cbd5e1" stroke-dasharray="2 2"/>
+<circle cx="560" cy="204" r="6.5" fill="none" stroke="#cbd5e1" stroke-dasharray="2 2"/>
+<circle cx="578" cy="204" r="6.5" fill="none" stroke="#cbd5e1" stroke-dasharray="2 2"/>
+<circle cx="596" cy="204" r="6.5" fill="none" stroke="#cbd5e1" stroke-dasharray="2 2"/><line x1="620" y1="177" x2="686" y2="177" stroke="#475569" stroke-width="2" marker-end="url(#ar)"/><text x="639" y="169" class="small">1번</text><circle cx="702" cy="150" r="6.5" fill="#16a34a"/>
+<circle cx="720" cy="150" r="6.5" fill="#16a34a"/>
+<circle cx="738" cy="150" r="6.5" fill="#16a34a"/>
+<circle cx="756" cy="150" r="6.5" fill="#16a34a"/>
+<circle cx="702" cy="168" r="6.5" fill="#16a34a"/>
+<circle cx="720" cy="168" r="6.5" fill="#16a34a"/>
+<circle cx="738" cy="168" r="6.5" fill="#16a34a"/>
+<circle cx="756" cy="168" r="6.5" fill="#16a34a"/>
+<circle cx="702" cy="186" r="6.5" fill="#16a34a"/>
+<circle cx="720" cy="186" r="6.5" fill="#16a34a"/>
+<circle cx="738" cy="186" r="6.5" fill="#16a34a"/>
+<circle cx="756" cy="186" r="6.5" fill="#16a34a"/>
+<circle cx="702" cy="204" r="6.5" fill="#16a34a"/>
+<circle cx="720" cy="204" r="6.5" fill="#16a34a"/>
+<circle cx="738" cy="204" r="6.5" fill="#16a34a"/>
+<circle cx="756" cy="204" r="6.5" fill="#16a34a"/><line x1="780" y1="177" x2="846" y2="177" stroke="#475569" stroke-width="2" marker-end="url(#ar)"/><text x="799" y="169" class="small">2번</text><circle cx="862" cy="150" r="6.5" fill="#16a34a"/>
+<circle cx="880" cy="150" r="6.5" fill="#16a34a"/>
+<circle cx="898" cy="150" r="6.5" fill="#16a34a"/>
+<circle cx="916" cy="150" r="6.5" fill="#16a34a"/>
+<circle cx="862" cy="168" r="6.5" fill="#16a34a"/>
+<circle cx="880" cy="168" r="6.5" fill="#16a34a"/>
+<circle cx="898" cy="168" r="6.5" fill="#16a34a"/>
+<circle cx="916" cy="168" r="6.5" fill="#16a34a"/>
+<circle cx="862" cy="186" r="6.5" fill="#16a34a"/>
+<circle cx="880" cy="186" r="6.5" fill="#16a34a"/>
+<circle cx="898" cy="186" r="6.5" fill="#16a34a"/>
+<circle cx="916" cy="186" r="6.5" fill="#16a34a"/>
+<circle cx="862" cy="204" r="6.5" fill="#16a34a"/>
+<circle cx="880" cy="204" r="6.5" fill="#16a34a"/>
+<circle cx="898" cy="204" r="6.5" fill="#16a34a"/>
+<circle cx="916" cy="204" r="6.5" fill="#16a34a"/>
+  <text x="536" y="240" class="small">8명</text><text x="696" y="240" class="small">16명</text><text x="856" y="240" class="small">16명</text>
+  <text x="530" y="274" class="say">이미 돌아온 사람은 그대로. <tspan font-weight="700">몇 번 해도 같다.</tspan></text>
+  <text x="530" y="298" class="say">중간에 끊겨서 다시 하면? 아직 안 온 사람만 돌아온다</text>
+  <text x="530" y="336" class="real">= 원하는 상태를 말한다(선언형) → 멱등하다</text>
+  <text x="530" y="358" class="small">예: kubectl apply -f, "파드는 3개여야 한다"</text>
+
+  <text x="30" y="420" class="h">헐크의 스냅은 어떻게 "몇 번 해도 같은" 결과를 내나</text>
+  <rect x="30" y="436" width="280" height="96" rx="12" fill="#f8fafc" stroke="#94a3b8" stroke-width="2"/>
+  <text x="46" y="462" class="h">① 원하는 상태</text><text x="46" y="486" class="say">"16명 모두 있어야 한다"</text><text x="46" y="512" class="real">= 매니페스트 (Git에 남는다)</text>
+  <rect x="360" y="436" width="280" height="96" rx="12" fill="#f8fafc" stroke="#94a3b8" stroke-width="2"/>
+  <text x="376" y="462" class="h">② 지금 상태</text><text x="376" y="486" class="say">"지금 13명 있다"</text><text x="376" y="512" class="real">= 클러스터의 실제 오브젝트</text>
+  <rect x="690" y="436" width="280" height="96" rx="12" fill="#f5f3ff" stroke="#7c3aed" stroke-width="2"/>
+  <text x="706" y="462" class="h">③ 차이만 메운다</text><text x="706" y="486" class="say">"3명만 데려온다"</text><text x="706" y="512" class="real">= reconcile (컨트롤러·apply)</text>
+  <line x1="310" y1="484" x2="356" y2="484" stroke="#475569" stroke-width="2" marker-end="url(#ar)"/>
+  <line x1="640" y1="484" x2="686" y2="484" stroke="#475569" stroke-width="2" marker-end="url(#ar)"/>
+  <rect x="20" y="548" width="960" height="40" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="38" y="574" class="say">멱등하면 <tspan font-weight="700">실패해도 그냥 다시 돌리면 된다.</tspan> "어디까지 했더라"를 사람이 기억할 필요가 없다.</text>
+</svg>

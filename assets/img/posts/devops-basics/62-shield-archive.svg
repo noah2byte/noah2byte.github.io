@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 600" width="1000" height="600">
+  <style>
+    text { font-family: 'Noto Sans CJK KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif; fill:#1e293b; }
+    .title { font-size:22px; font-weight:700; }
+    .sub { font-size:13px; fill:#475569; }
+    .h { font-size:15px; font-weight:700; }
+    .say { font-size:13px; }
+    .real { font-size:13px; fill:#7c3aed; font-weight:700; }
+    .small { font-size:12px; fill:#475569; }
+    .bad { font-size:13px; fill:#b91c1c; }
+  </style>
+  <defs><marker id="ar" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker></defs>
+  <rect width="1000" height="600" fill="#ffffff"/>
+  <text x="30" y="40" class="title">기지 상황판과 본부 기록 보관소 — 혼자서는 안 되는 세 가지</text>
+  <text x="30" y="66" class="sub">기지 상황판은 빠르고 단순하다. 하지만 오래, 함께, 안전하게는 못 한다. 그래서 본부로 사본을 보낸다</text>
+
+  <!-- bases -->
+  <g>
+    <rect x="30" y="90" width="300" height="104" rx="12" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+    <text x="46" y="116" class="h">기지 1 상황판</text><text x="46" y="140" class="say">최근 며칠치만 붙어 있다</text>
+    <text x="46" y="162" class="say">보드는 한 장뿐이다</text><text x="46" y="184" class="real">= Prometheus 로컬 TSDB</text>
+    <rect x="30" y="206" width="300" height="70" rx="12" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+    <text x="46" y="232" class="h">기지 2 상황판</text><text x="46" y="256" class="say">기지 1 보드와 따로 논다</text>
+  </g>
+  <rect x="30" y="292" width="300" height="118" rx="12" fill="#fef2f2" stroke="#dc2626" stroke-width="2"/>
+  <text x="46" y="318" class="h">혼자서는 안 되는 것</text>
+  <text x="46" y="342" class="bad">① 오래: 보드가 작아 지난달 기록이 없다</text>
+  <text x="46" y="364" class="bad">② 함께: 두 기지를 한 화면에서 못 본다</text>
+  <text x="46" y="386" class="bad">③ 안전: 보드가 깨지면 기록도 끝이다</text>
+
+  <!-- transfer -->
+  <line x1="330" y1="150" x2="612" y2="190" stroke="#7c3aed" stroke-width="3" marker-end="url(#ar)"/>
+  <line x1="330" y1="240" x2="612" y2="214" stroke="#7c3aed" stroke-width="3" marker-end="url(#ar)"/>
+  <text x="380" y="150" class="say" font-weight="700">보고서 사본을 보낸다</text>
+  <text x="400" y="262" class="real">= remote_write</text>
+
+  <rect x="360" y="300" width="230" height="110" rx="12" fill="#fff7ed" stroke="#ea580c" stroke-width="2"/>
+  <text x="376" y="326" class="h">발송 일지</text>
+  <text x="376" y="350" class="say">길이 막히면 일지를 보고</text>
+  <text x="376" y="370" class="say">다시 보낸다. 단, 일지는</text>
+  <text x="376" y="390" class="say"><tspan font-weight="700">몇 시간치</tspan>만 남는다</text>
+  <text x="360" y="432" class="real">= WAL (재전송의 원본)</text>
+
+  <!-- HQ -->
+  <rect x="620" y="90" width="350" height="250" rx="14" fill="#f5f3ff" stroke="#7c3aed" stroke-width="2"/>
+  <text x="638" y="118" class="h">S.H.I.E.L.D. 본부 기록 보관소</text>
+  <text x="638" y="144" class="say">① 창고에 몇 달, 몇 년이고 쌓는다</text>
+  <text x="638" y="166" class="say">② 모든 기지 기록을 한곳에서 찾는다</text>
+  <text x="638" y="188" class="say">③ 받은 보고는 사본을 여러 벌 둔다</text>
+  <text x="638" y="222" class="h">대신 부서가 많다</text>
+  <text x="638" y="246" class="small">받는 곳 · 잠시 쌓는 곳 · 찾는 곳</text>
+  <text x="638" y="266" class="small">창고 목록 담당 · 정리 담당</text>
+  <text x="638" y="296" class="real">= Mimir (distributor · ingester ·</text>
+  <text x="638" y="316" class="real">querier · store-gateway · compactor)</text>
+  <rect x="620" y="352" width="350" height="58" rx="10" fill="#f8fafc" stroke="#94a3b8"/>
+  <text x="638" y="376" class="say">창고 = 오브젝트 스토리지</text>
+  <text x="638" y="396" class="small">싸고 크다. 대신 느려서 앞에 부서들이 붙는다</text>
+
+  <rect x="20" y="452" width="960" height="132" rx="12" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="38" y="480" class="h">본부를 두는 방법이 하나만 있는 건 아니다</text>
+  <text x="38" y="506" class="say">· 기지가 사본을 <tspan font-weight="700">밀어 보낸다</tspan> — Mimir·Cortex·VictoriaMetrics (remote_write)</text>
+  <text x="38" y="530" class="say">· 본부가 필요할 때 기지 보드를 <tspan font-weight="700">들여다보고</tspan>, 기지는 다 쓴 보드만 창고로 보낸다 — Thanos (sidecar)</text>
+  <text x="38" y="554" class="say">· 본부가 기지 보드에서 <tspan font-weight="700">요약만 베껴 온다</tspan> — Prometheus federation</text>
+  <text x="38" y="574" class="small">어느 쪽이든 "한 대의 디스크에 기대지 않는다"가 목표다. 고르는 기준은 자세히 ②에 있다</text>
+</svg>

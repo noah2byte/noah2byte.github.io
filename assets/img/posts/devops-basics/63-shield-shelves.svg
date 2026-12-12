@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 640" width="1000" height="640">
+  <style>
+    text { font-family: 'Noto Sans CJK KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif; fill:#1e293b; }
+    .title { font-size:22px; font-weight:700; }
+    .sub { font-size:13px; fill:#475569; }
+    .h { font-size:15px; font-weight:700; }
+    .say { font-size:13px; }
+    .real { font-size:13px; fill:#7c3aed; font-weight:700; }
+    .small { font-size:12px; fill:#475569; }
+    .good { font-size:12px; fill:#15803d; }
+    .bad { font-size:12px; fill:#b91c1c; }
+    .w { font-size:11px; fill:#ffffff; font-weight:700; }
+  </style>
+  <defs>
+    <marker id="ar" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker>
+    <g id="p"><circle cx="0" cy="-26" r="13" fill="#fde68a" stroke="#a16207"/><rect x="-17" y="-12" width="34" height="38" rx="12" fill="#334155"/></g>
+  </defs>
+  <rect width="1000" height="640" fill="#ffffff"/>
+  <text x="30" y="40" class="title">선반을 어떻게 나누고, 겹친 보고를 어떻게 하나로 받나</text>
+  <text x="30" y="66" class="sub">위는 본부 보관소의 선반 나누기(테넌트), 아래는 같은 기지를 두 요원이 함께 기록할 때(이중화와 중복 제거)다</text>
+
+  <!-- shelves -->
+  <rect x="20" y="84" width="960" height="250" rx="16" fill="#f5f3ff" stroke="#7c3aed" stroke-width="2"/>
+  <text x="38" y="112" class="h">① 선반 나누기 — 선반마다 따로 보관하고, 따로 한도를 정하고, 따로 열쇠를 준다</text>
+  <text x="38" y="134" class="real">= 테넌트 (보낼 때·찾을 때 X-Scope-OrgID 헤더로 선반을 고른다)</text>
+
+  <rect x="38" y="150" width="300" height="170" rx="12" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="52" y="174" class="h">기지마다 선반</text>
+  <rect x="52" y="186" width="80" height="22" fill="#2563eb"/><text x="58" y="201" class="w">기지 1</text>
+  <rect x="140" y="186" width="80" height="22" fill="#0891b2"/><text x="146" y="201" class="w">기지 2</text>
+  <rect x="228" y="186" width="80" height="22" fill="#0e7490"/><text x="234" y="201" class="w">관리 기지</text>
+  <text x="52" y="236" class="good">+ 한 기지가 폭주해도 다른 선반은 멀쩡</text>
+  <text x="52" y="256" class="bad">− 여러 기지를 함께 보려면 선반을 오간다</text>
+  <text x="52" y="276" class="bad">− 서비스가 여러 기지에 걸치면 쪼개진다</text>
+  <text x="52" y="304" class="small">= 클러스터 단위 테넌트</text>
+
+  <rect x="350" y="150" width="300" height="170" rx="12" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="364" y="174" class="h">선반 하나 + 기지 도장</text>
+  <rect x="364" y="186" width="256" height="22" fill="#7c3aed"/><text x="372" y="201" class="w">통합 선반 (상자마다 cluster=… 도장)</text>
+  <text x="364" y="236" class="good">+ 한 화면에서 기지를 넘나든다</text>
+  <text x="364" y="256" class="good">+ 새 기지는 같은 선반에 넣기만 하면 된다</text>
+  <text x="364" y="276" class="bad">− 한도·보관 기간·권한이 전부 하나다</text>
+  <text x="364" y="304" class="small">= 단일 테넌트 + externalLabels</text>
+
+  <rect x="662" y="150" width="300" height="170" rx="12" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="676" y="174" class="h">부서(서비스)마다 선반</text>
+  <rect x="676" y="186" width="80" height="22" fill="#16a34a"/><text x="682" y="201" class="w">LMS</text>
+  <rect x="764" y="186" width="80" height="22" fill="#ca8a04"/><text x="770" y="201" class="w">젠킨스</text>
+  <rect x="852" y="186" width="80" height="22" fill="#ea580c"/><text x="858" y="201" class="w">깃랩</text>
+  <text x="676" y="236" class="good">+ 서비스별 보관 기간·한도·열람 권한</text>
+  <text x="676" y="256" class="good">+ 한 서비스 폭주가 남에게 안 번진다</text>
+  <text x="676" y="276" class="bad">− 보내는 쪽이 서비스별로 나눠 보내야 한다</text>
+  <text x="676" y="304" class="small">= 서비스 단위 테넌트</text>
+
+  <!-- HA -->
+  <rect x="20" y="350" width="960" height="274" rx="16" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>
+  <text x="38" y="378" class="h">② 쌍둥이 요원 — 한 명이 쓰러져도 기록이 끊기지 않게, 같은 기지를 둘이 함께 적는다</text>
+  <text x="38" y="400" class="real">= Prometheus 이중화 (같은 대상을 두 대가 각각 scrape)</text>
+
+  <use href="#p" x="90" y="470"/><text x="64" y="520" class="small">요원 1</text>
+  <use href="#p" x="90" y="580"/><text x="122" y="590" class="small">요원 2</text>
+  <rect x="124" y="440" width="170" height="40" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="134" y="458" class="small">cluster=기지1</text><text x="134" y="474" class="small">replica=요원1</text>
+  <rect x="124" y="530" width="170" height="40" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="134" y="548" class="small">cluster=기지1</text><text x="134" y="564" class="small">replica=요원2</text>
+
+  <rect x="430" y="430" width="250" height="150" rx="12" fill="#ffffff" stroke="#16a34a" stroke-width="2"/>
+  <text x="446" y="456" class="h">본부 접수 담당</text>
+  <text x="446" y="480" class="say">"기지1은 지금 요원1 것만 받는다"</text>
+  <text x="446" y="502" class="say">요원2 보고는 같은 내용이니 버린다</text>
+  <text x="446" y="530" class="say">요원1이 <tspan font-weight="700">30초</tspan> 조용하면</text>
+  <text x="446" y="550" class="say">요원2로 갈아탄다</text>
+  <text x="446" y="572" class="real">= Mimir HA tracker</text>
+  <line x1="294" y1="460" x2="426" y2="480" stroke="#16a34a" stroke-width="2.5" marker-end="url(#ar)"/>
+  <line x1="294" y1="550" x2="426" y2="530" stroke="#94a3b8" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#ar)"/>
+  <text x="310" y="452" class="good">받음</text><text x="310" y="574" class="small">버림 (대기)</text>
+
+  <rect x="700" y="430" width="262" height="150" rx="12" fill="#fff7ed" stroke="#ea580c" stroke-width="2"/>
+  <text x="716" y="456" class="h">그냥 둘 다 받으면?</text>
+  <text x="716" y="480" class="say">같은 값이 두 번 쌓인다</text>
+  <text x="716" y="502" class="say">sum()이 두 배로 나온다</text>
+  <text x="716" y="524" class="say">저장 비용도 두 배다</text>
+  <text x="716" y="556" class="small">그래서 받을 때 하나만 남기거나(Mimir),</text>
+  <text x="716" y="572" class="small">조회할 때 합친다(Thanos)</text>
+</svg>

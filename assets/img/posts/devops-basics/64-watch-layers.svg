@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 520" width="1000" height="520">
+  <style>
+    text { font-family: 'Noto Sans CJK KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif; fill:#1e293b; }
+    .title { font-size:22px; font-weight:700; }
+    .sub { font-size:13px; fill:#475569; }
+    .h { font-size:14px; font-weight:700; fill:#ffffff; }
+    .b { font-size:12.5px; }
+    .mono { font-family:'D2Coding','Menlo','Consolas',monospace; font-size:12px; fill:#0f172a; }
+    .small { font-size:11.5px; fill:#475569; }
+  </style>
+  <rect width="1000" height="520" fill="#ffffff"/>
+  <text x="30" y="38" class="title">층마다 "끊겼다"를 알아채는 방법이 다르다</text>
+  <text x="30" y="62" class="sub">아래층 실패는 위층이 알린다. 맨 위(알림 경로)는 바깥이 알린다</text>
+
+  <g>
+    <rect x="30" y="80" width="170" height="56" rx="8" fill="#be185d"/><text x="44" y="104" class="h">알림 경로</text><text x="44" y="124" class="h" font-weight="400">Alertmanager → 사람</text>
+    <text x="216" y="102" class="mono">Watchdog(vector(1)) → 외부 heartbeat 서비스</text>
+    <text x="216" y="124" class="small">종소리가 멈추면 바깥이 울린다. 알림이 사람에게 닿는지 주기적으로 시험한다</text>
+  </g>
+  <g>
+    <rect x="30" y="146" width="170" height="56" rx="8" fill="#7c3aed"/><text x="44" y="170" class="h">중앙 안쪽</text><text x="44" y="190" class="h" font-weight="400">Mimir 컴포넌트</text>
+    <text x="216" y="168" class="mono">time() - cortex_compactor_last_successful_run_timestamp_seconds</text>
+    <text x="216" y="190" class="small">정리·꺼내기 부서가 "마지막으로 끝낸 시각"과 준비 상태. 겉 조회가 정상이어도 본다</text>
+  </g>
+  <g>
+    <rect x="30" y="212" width="170" height="56" rx="8" fill="#0e7490"/><text x="44" y="236" class="h">중앙 입구</text><text x="44" y="256" class="h" font-weight="400">클러스터별 수신</text>
+    <text x="216" y="234" class="mono">absent_over_time(up{cluster="prod-a"}[15m])</text>
+    <text x="216" y="256" class="small">중앙(ruler)에서 평가한다. 클러스터 하나가 통째로 조용해지면 울린다</text>
+  </g>
+  <g>
+    <rect x="30" y="278" width="170" height="56" rx="8" fill="#c2410c"/><text x="44" y="302" class="h">전송 구간</text><text x="44" y="322" class="h" font-weight="400">remote_write</text>
+    <text x="216" y="300" class="mono">time() - prometheus_remote_storage_queue_highest_sent_timestamp_seconds</text>
+    <text x="216" y="322" class="small">보내는 쪽 지연. 실패 카운터가 아니라 지연을 본다(6-2)</text>
+  </g>
+  <g>
+    <rect x="30" y="344" width="170" height="56" rx="8" fill="#2563eb"/><text x="44" y="368" class="h">수집기</text><text x="44" y="388" class="h" font-weight="400">Prometheus 자신</text>
+    <text x="216" y="366" class="mono">prometheus_tsdb_head_series &lt; 0.5 * (… offset 1d)</text>
+    <text x="216" y="388" class="small">시계열 수 급감, 규칙 평가 실패, scrape 실패율. 양이 반토막 난 걸 잡는다</text>
+  </g>
+  <g>
+    <rect x="30" y="410" width="170" height="56" rx="8" fill="#334155"/><text x="44" y="434" class="h">대상</text><text x="44" y="454" class="h" font-weight="400">파드·노드·exporter</text>
+    <text x="216" y="432" class="mono">up == 0   /   absent(up{job="kubelet"})</text>
+    <text x="216" y="454" class="small">대답이 없거나(up 0), job 자체가 사라졌거나(absent). pull의 공짜 경보(6-1)</text>
+  </g>
+  <text x="30" y="496" class="b">아래 다섯 층은 Prometheus·Mimir 안에서 잡을 수 있다. 맨 위 한 층만은 반드시 <tspan font-weight="700">바깥</tspan>에 맡긴다.</text>
+</svg>

@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 620" width="1000" height="620">
+  <style>
+    text { font-family: 'Noto Sans CJK KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif; fill:#1e293b; }
+    .title { font-size:22px; font-weight:700; }
+    .sub { font-size:13px; fill:#475569; }
+    .h { font-size:15px; font-weight:700; }
+    .say { font-size:13px; }
+    .real { font-size:13px; fill:#7c3aed; font-weight:700; }
+    .small { font-size:12px; fill:#475569; }
+    .red { font-size:13px; fill:#dc2626; font-weight:700; }
+  </style>
+  <defs>
+    <marker id="ar" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker>
+    <g id="p"><circle cx="0" cy="-26" r="13" fill="#fde68a" stroke="#a16207"/><rect x="-17" y="-12" width="34" height="38" rx="12" fill="#334155"/></g>
+  </defs>
+  <rect width="1000" height="620" fill="#ffffff"/>
+  <text x="30" y="40" class="title">감시자를 감시하기 — "조용하다"는 "괜찮다"가 아니다</text>
+  <text x="30" y="66" class="sub">점호는 멤버가 쓰러진 걸 알려 준다. 그런데 관제실이 쓰러지거나, 보고가 끊기거나, 안쪽 부서가 멈추면 누가 알려 주나</text>
+
+  <!-- 1: control room down -->
+  <rect x="20" y="86" width="310" height="230" rx="14" fill="#fef2f2" stroke="#dc2626" stroke-width="2"/>
+  <text x="36" y="112" class="h">① 관제실이 쓰러지면</text>
+  <g opacity="0.35"><use href="#p" x="80" y="190"/></g>
+  <text x="120" y="166" class="say">"응답 없음"을 외칠</text>
+  <text x="120" y="186" class="say">사람이 없다</text>
+  <text x="36" y="240" class="say">경보는 울리지 않고, 화면만 멈춘다</text>
+  <text x="36" y="272" class="real">= Prometheus가 죽으면</text>
+  <text x="36" y="292" class="real">  자기 죽음은 알리지 못한다</text>
+
+  <!-- 2: silence -->
+  <rect x="345" y="86" width="310" height="230" rx="14" fill="#fff7ed" stroke="#ea580c" stroke-width="2"/>
+  <text x="361" y="112" class="h">② 보고서가 끊기면</text>
+  <text x="361" y="142" class="say">본부: "기지 2 보고서가</text>
+  <text x="361" y="162" class="say">15분째 없다 → 경보"</text>
+  <text x="361" y="196" class="say">"없음"을 세는 규칙을</text>
+  <text x="361" y="216" class="say">받는 쪽(본부)에 둔다</text>
+  <text x="361" y="252" class="real">= absent_over_time(),</text>
+  <text x="361" y="272" class="real">  마지막 수신 시각, 전송 지연</text>
+
+  <!-- 3: always ringing -->
+  <rect x="670" y="86" width="310" height="230" rx="14" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>
+  <text x="686" y="112" class="h">③ 늘 울리는 종</text>
+  <text x="686" y="142" class="say">관제실은 1분마다 종을 친다</text>
+  <text x="686" y="162" class="say">"살아 있다"</text>
+  <text x="686" y="196" class="say">기지 <tspan font-weight="700">밖</tspan>의 파수꾼이 듣다가</text>
+  <text x="686" y="216" class="say"><tspan font-weight="700">종소리가 멈추면</tspan> 울린다</text>
+  <text x="686" y="252" class="real">= Watchdog 알림 +</text>
+  <text x="686" y="272" class="real">  외부 heartbeat (dead man's switch)</text>
+
+  <!-- 4: drop -->
+  <rect x="20" y="332" width="470" height="190" rx="14" fill="#f8fafc" stroke="#94a3b8" stroke-width="2"/>
+  <text x="36" y="358" class="h">④ 보고서는 오는데 양이 반토막이면</text>
+  <rect x="40" y="378" width="200" height="22" fill="#2563eb"/><text x="250" y="394" class="small">어제: 멤버 40명 기록</text>
+  <rect x="40" y="410" width="90" height="22" fill="#f59e0b"/><text x="140" y="426" class="small">오늘: 18명 — 일부만 점호되고 있다</text>
+  <text x="36" y="462" class="say">"왔다"만 보면 놓친다. 평소 양과 비교한다</text>
+  <text x="36" y="494" class="real">= 시계열 수·샘플 수 급감 알림 (offset 1d와 비교)</text>
+
+  <!-- 5: inside dept -->
+  <rect x="510" y="332" width="470" height="190" rx="14" fill="#f5f3ff" stroke="#7c3aed" stroke-width="2"/>
+  <text x="526" y="358" class="h">⑤ 겉은 정상인데 안쪽 부서가 멈추면</text>
+  <text x="526" y="388" class="say">오늘 보고서는 잘 찾아진다 → 다들 정상이라 생각</text>
+  <text x="526" y="410" class="say">지난달 기록을 꺼내는 부서는 몇 달째 멈춰 있다</text>
+  <text x="526" y="442" class="say">부서마다 "마지막으로 일을 끝낸 시각"을 본다</text>
+  <text x="526" y="494" class="real">= compactor 마지막 성공 시각, store-gateway 준비 상태</text>
+
+  <rect x="20" y="538" width="960" height="66" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="38" y="564" class="say"><tspan font-weight="700">감시자는 감시 대상과 같이 죽지 않는 곳에 둔다.</tspan> 기지의 죽음은 본부가, 본부의 죽음은 바깥 파수꾼이 알린다.</text>
+  <text x="38" y="588" class="say">그리고 경보가 <tspan font-weight="700">사람에게 실제로 닿는지</tspan>까지가 감시다.</text>
+</svg>

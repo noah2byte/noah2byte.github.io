@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 660" width="1000" height="660">
+  <style>
+    text { font-family: 'Noto Sans CJK KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif; fill:#1e293b; }
+    .title { font-size:22px; font-weight:700; }
+    .sub { font-size:13px; fill:#475569; }
+    .h { font-size:15px; font-weight:700; }
+    .say { font-size:13px; }
+    .real { font-size:13px; fill:#7c3aed; font-weight:700; }
+    .small { font-size:12px; fill:#475569; }
+    .mono { font-family:'D2Coding','Menlo','Consolas',monospace; font-size:11.5px; fill:#0f172a; }
+    .w { font-size:11px; fill:#ffffff; font-weight:700; }
+  </style>
+  <defs><marker id="ar" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker></defs>
+  <rect width="1000" height="660" fill="#ffffff"/>
+  <text x="30" y="40" class="title">작전 사후 분석 — 상황판, 작전 일지, 출동 경로표</text>
+  <text x="30" y="66" class="sub">세 기록은 서로 다른 질문에 답한다. 같은 출동 번호로 이어 두면 하나에서 다른 하나로 건너간다</text>
+
+  <!-- metric -->
+  <rect x="20" y="84" width="310" height="250" rx="14" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+  <text x="36" y="110" class="h">① 상황판 — 무엇이 이상한가</text>
+  <polyline points="40,220 80,214 120,218 160,210 200,206 230,160 260,150 300,152" fill="none" stroke="#2563eb" stroke-width="3"/>
+  <line x1="40" y1="184" x2="310" y2="184" stroke="#dc2626" stroke-dasharray="5 4"/>
+  <text x="44" y="178" class="small" fill="#dc2626">기준선</text>
+  <text x="200" y="140" class="small">응답 시간 p95 급등</text>
+  <text x="36" y="252" class="say">숫자를 시간 순으로. 싸고 가볍다</text>
+  <text x="36" y="272" class="say">경보는 여기서 울린다</text>
+  <text x="36" y="310" class="real">= 메트릭 (Prometheus·Mimir)</text>
+
+  <!-- log -->
+  <rect x="345" y="84" width="310" height="250" rx="14" fill="#fff7ed" stroke="#ea580c" stroke-width="2"/>
+  <text x="361" y="110" class="h">② 작전 일지 — 무슨 일이 있었나</text>
+  <rect x="361" y="124" width="278" height="92" rx="6" fill="#ffffff" stroke="#fdba74"/>
+  <text x="371" y="144" class="mono">14:02:11 WARN 결제 API 지연</text>
+  <text x="371" y="164" class="mono">14:02:12 ERROR DB 연결 풀 고갈</text>
+  <text x="371" y="184" class="mono">  trace_id=7f3a… user=…</text>
+  <text x="371" y="204" class="mono">14:02:13 ERROR 타임아웃 3000ms</text>
+  <text x="361" y="252" class="say">한 줄 한 줄 자세하다. 비싸고 많다</text>
+  <text x="361" y="272" class="say">원인의 문장이 여기 있다</text>
+  <text x="361" y="310" class="real">= 로그 (Loki·ELK)</text>
+
+  <!-- trace -->
+  <rect x="670" y="84" width="310" height="250" rx="14" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>
+  <text x="686" y="110" class="h">③ 출동 경로표 — 어디서 막혔나</text>
+  <text x="686" y="138" class="small">출동 번호 7f3a…</text>
+  <rect x="686" y="148" width="270" height="18" fill="#64748b"/><text x="692" y="161" class="w">게이트웨이 3.2초</text>
+  <rect x="700" y="172" width="250" height="18" fill="#2563eb"/><text x="706" y="185" class="w">API 서버 3.1초</text>
+  <rect x="712" y="196" width="22" height="18" fill="#0891b2"/><text x="740" y="209" class="small">인증 0.1초</text>
+  <rect x="736" y="220" width="210" height="18" fill="#dc2626"/><text x="742" y="233" class="w">DB 쿼리 2.9초 ← 여기</text>
+  <text x="686" y="272" class="say">한 요청이 거친 구간과 걸린 시간</text>
+  <text x="686" y="310" class="real">= 트레이스 (OpenTelemetry·Tempo)</text>
+
+  <!-- links -->
+  <line x1="330" y1="200" x2="341" y2="200" stroke="#475569" stroke-width="2" marker-end="url(#ar)"/>
+  <line x1="655" y1="184" x2="666" y2="184" stroke="#475569" stroke-width="2" marker-end="url(#ar)"/>
+
+  <!-- APM vs infra -->
+  <rect x="20" y="350" width="470" height="200" rx="14" fill="#f5f3ff" stroke="#7c3aed" stroke-width="2"/>
+  <text x="36" y="376" class="h">④ 멤버 몸 안의 센서</text>
+  <text x="36" y="404" class="say">어느 동작(메서드·SQL)이 느린가, 근육(힙)은 어떤가</text>
+  <text x="36" y="426" class="say">멤버 안쪽을 본다. 같이 뛰는 만큼 부담도 준다</text>
+  <text x="36" y="466" class="real">= APM · 애플리케이션 지표</text>
+  <text x="36" y="488" class="small">상용 APM 에이전트, JMX exporter(JVM 힙·GC·스레드)</text>
+
+  <rect x="510" y="350" width="470" height="200" rx="14" fill="#f8fafc" stroke="#64748b" stroke-width="2"/>
+  <text x="526" y="376" class="h">⑤ 기지 시설 계기판</text>
+  <text x="526" y="404" class="say">전력(CPU), 창고(메모리·디스크), 통로(네트워크)</text>
+  <text x="526" y="426" class="say">멤버 밖을 본다. 앱을 몰라도 붙인다</text>
+  <text x="526" y="466" class="real">= 인프라 지표</text>
+  <text x="526" y="488" class="small">node-exporter, kubelet/cAdvisor, 클라우드 모니터링</text>
+
+  <rect x="20" y="566" width="960" height="78" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="38" y="592" class="say">흐름은 <tspan font-weight="700">상황판에서 알아채고 → 경로표에서 위치를 찾고 → 일지에서 이유를 읽는다.</tspan></text>
+  <text x="38" y="616" class="say">셋을 잇는 실은 <tspan font-weight="700">출동 번호(trace_id)</tspan>다. 일지에 번호를 남기고, 상황판 점에도 번호 하나를 붙여 둔다(exemplar).</text>
+</svg>

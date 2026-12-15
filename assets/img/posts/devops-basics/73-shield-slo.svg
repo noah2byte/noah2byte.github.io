@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 640" width="1000" height="640">
+  <style>
+    text { font-family: 'Noto Sans CJK KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif; fill:#1e293b; }
+    .title { font-size:22px; font-weight:700; }
+    .sub { font-size:13px; fill:#475569; }
+    .h { font-size:15px; font-weight:700; }
+    .say { font-size:13px; }
+    .real { font-size:13px; fill:#7c3aed; font-weight:700; }
+    .small { font-size:12px; fill:#475569; }
+    .w { font-size:12px; fill:#ffffff; font-weight:700; }
+  </style>
+  <defs><marker id="ar" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker></defs>
+  <rect width="1000" height="640" fill="#ffffff"/>
+  <text x="30" y="40" class="title">시민과의 약속 — 몇 번까지 늦어도 되는지를 먼저 정한다</text>
+  <text x="30" y="66" class="sub">사람을 깨우는 건 시민이 느끼는 것(증상)이고, 깨울지 말지는 약속을 얼마나 빨리 깎아 먹고 있는지로 정한다</text>
+
+  <!-- symptom vs cause -->
+  <rect x="20" y="84" width="470" height="196" rx="14" fill="#fef2f2" stroke="#dc2626" stroke-width="2"/>
+  <text x="36" y="110" class="h">① 시민이 느끼는 것 — 사람을 깨운다</text>
+  <text x="36" y="138" class="say">"출동 요청했는데 10분째 안 와요"</text>
+  <text x="36" y="160" class="say">"요청 자체가 안 돼요"</text>
+  <text x="36" y="196" class="say">시민이 이미 겪고 있다 → 지금 움직여야 한다</text>
+  <text x="36" y="236" class="real">= 증상 기반 알림 (에러율, 응답 시간)</text>
+  <text x="36" y="258" class="small">RED(요청·에러·시간), 사용자 쪽에서 잰다</text>
+
+  <rect x="510" y="84" width="470" height="196" rx="14" fill="#f8fafc" stroke="#94a3b8" stroke-width="2"/>
+  <text x="526" y="110" class="h">② 기지 계기판 — 대시보드에 둔다</text>
+  <text x="526" y="138" class="say">"전력 사용 85%"</text>
+  <text x="526" y="160" class="say">"멤버 한 명 재시작"</text>
+  <text x="526" y="196" class="say">시민은 아직 모른다 → 아침에 봐도 된다</text>
+  <text x="526" y="236" class="real">= 원인 기반 신호 (CPU, 파드 재시작)</text>
+  <text x="526" y="258" class="small">원인을 좁힐 때 보는 단서. 전부 깨우면 알림 피로</text>
+
+  <!-- SLI SLO budget -->
+  <rect x="20" y="296" width="960" height="150" rx="14" fill="#f5f3ff" stroke="#7c3aed" stroke-width="2"/>
+  <text x="36" y="322" class="h">③ 약속을 숫자로 — 재는 법, 목표, 여유분</text>
+  <rect x="36" y="336" width="290" height="94" rx="10" fill="#ffffff" stroke="#c4b5fd"/>
+  <text x="50" y="360" class="h">무엇을 재나</text><text x="50" y="384" class="say">5분 안에 도착한 출동 수</text><text x="50" y="404" class="say">÷ 전체 출동 요청 수</text>
+  <text x="50" y="424" class="real">= SLI</text>
+  <rect x="352" y="336" width="290" height="94" rx="10" fill="#ffffff" stroke="#c4b5fd"/>
+  <text x="366" y="360" class="h">목표</text><text x="366" y="384" class="say">한 달 동안 99.5% 이상</text><text x="366" y="404" class="say">(100%는 약속하지 않는다)</text>
+  <text x="366" y="424" class="real">= SLO</text>
+  <rect x="668" y="336" width="296" height="94" rx="10" fill="#ffffff" stroke="#c4b5fd"/>
+  <text x="682" y="360" class="h">늦어도 되는 몫</text><text x="682" y="384" class="say">한 달 0.5% ≈ 216분어치</text><text x="682" y="404" class="say">남으면 새 시도, 바닥나면 안정화</text>
+  <text x="682" y="424" class="real">= Error Budget</text>
+
+  <!-- burn rate -->
+  <rect x="20" y="462" width="960" height="162" rx="14" fill="#fff7ed" stroke="#ea580c" stroke-width="2"/>
+  <text x="36" y="488" class="h">④ 얼마나 빨리 깎아 먹고 있나 — 속도로 깨울지 정한다</text>
+  <text x="36" y="514" class="small">한 달 여유분(216분)</text>
+  <rect x="36" y="522" width="600" height="22" rx="4" fill="#e2e8f0"/>
+  <rect x="36" y="522" width="12" height="22" fill="#dc2626"/><text x="60" y="538" class="say">1시간 만에 2%를 태웠다 → 이 속도면 2일 안에 바닥 → <tspan font-weight="700">지금 깨운다</tspan></text>
+  <rect x="36" y="554" width="600" height="22" rx="4" fill="#e2e8f0"/>
+  <rect x="36" y="554" width="60" height="22" fill="#f59e0b"/><text x="106" y="570" class="say">사흘에 10%를 태웠다 → 천천히 샌다 → <tspan font-weight="700">티켓으로 남긴다</tspan></text>
+  <text x="36" y="606" class="real">= burn rate 알림 (빠른 소진은 호출, 느린 소진은 티켓)</text>
+  <text x="660" y="540" class="small">속도 = 실제 실패율 ÷ 허용 실패율</text>
+  <text x="660" y="560" class="small">1이면 딱 한 달에 다 쓴다</text>
+  <text x="660" y="580" class="small">14.4면 1시간에 한 달 몫의 2%</text>
+</svg>

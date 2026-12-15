@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 620" width="1000" height="620">
+  <style>
+    text { font-family: 'Noto Sans CJK KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif; fill:#1e293b; }
+    .title { font-size:22px; font-weight:700; }
+    .sub { font-size:13px; fill:#475569; }
+    .h { font-size:15px; font-weight:700; }
+    .say { font-size:13px; }
+    .real { font-size:13px; fill:#7c3aed; font-weight:700; }
+    .small { font-size:12px; fill:#475569; }
+    .w { font-size:12px; fill:#ffffff; font-weight:700; }
+  </style>
+  <defs>
+    <marker id="ar" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker>
+  </defs>
+  <rect width="1000" height="620" fill="#ffffff"/>
+  <text x="30" y="40" class="title">당번이 받고, 먼저 막고, 나중에 함께 고친다</text>
+  <text x="30" y="66" class="sub">장애 한 번의 흐름: 경보 → 당번 → 피해 줄이기 → 복구 → 사후 회의 → 구조 개선</text>
+
+  <!-- timeline boxes -->
+  <rect x="20" y="88" width="180" height="130" rx="12" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+  <text x="34" y="114" class="h">① 당번이 받는다</text>
+  <text x="34" y="140" class="say">이번 주 당번 1명</text>
+  <text x="34" y="160" class="say">못 받으면 다음 사람</text>
+  <text x="34" y="196" class="real">= 온콜·에스컬레이션</text>
+
+  <rect x="215" y="88" width="180" height="130" rx="12" fill="#fef2f2" stroke="#dc2626" stroke-width="2"/>
+  <text x="229" y="114" class="h">② 먼저 막는다</text>
+  <text x="229" y="140" class="say">원인보다 피해 줄이기</text>
+  <text x="229" y="160" class="say">되돌리기·우회·증원</text>
+  <text x="229" y="196" class="real">= mitigation 우선</text>
+
+  <rect x="410" y="88" width="180" height="130" rx="12" fill="#fff7ed" stroke="#ea580c" stroke-width="2"/>
+  <text x="424" y="114" class="h">③ 지침서를 편다</text>
+  <text x="424" y="140" class="say">이 경보면 이걸 보고</text>
+  <text x="424" y="160" class="say">이걸 한다</text>
+  <text x="424" y="196" class="real">= 런북</text>
+
+  <rect x="605" y="88" width="180" height="130" rx="12" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>
+  <text x="619" y="114" class="h">④ 사후 회의</text>
+  <text x="619" y="140" class="say">누가 아니라</text>
+  <text x="619" y="160" class="say">무엇이 그걸 허용했나</text>
+  <text x="619" y="196" class="real">= 비난 없는 포스트모템</text>
+
+  <rect x="800" y="88" width="180" height="130" rx="12" fill="#f5f3ff" stroke="#7c3aed" stroke-width="2"/>
+  <text x="814" y="114" class="h">⑤ 구조를 고친다</text>
+  <text x="814" y="140" class="say">임시조치를 반복하지</text>
+  <text x="814" y="160" class="say">않게 만든다</text>
+  <text x="814" y="196" class="real">= 재발 방지 액션</text>
+
+  <line x1="200" y1="153" x2="211" y2="153" stroke="#475569" stroke-width="2" marker-end="url(#ar)"/>
+  <line x1="395" y1="153" x2="406" y2="153" stroke="#475569" stroke-width="2" marker-end="url(#ar)"/>
+  <line x1="590" y1="153" x2="601" y2="153" stroke="#475569" stroke-width="2" marker-end="url(#ar)"/>
+  <line x1="785" y1="153" x2="796" y2="153" stroke="#475569" stroke-width="2" marker-end="url(#ar)"/>
+
+  <!-- roles -->
+  <rect x="20" y="238" width="470" height="200" rx="14" fill="#f8fafc" stroke="#94a3b8" stroke-width="2"/>
+  <text x="36" y="264" class="h">큰 장애에서는 역할을 나눈다</text>
+  <text x="36" y="294" class="say"><tspan font-weight="700">지휘</tspan>: 무엇을 할지 정한다. 직접 손대지 않는다</text>
+  <text x="36" y="320" class="say"><tspan font-weight="700">작업</tspan>: 실제로 확인하고 고친다</text>
+  <text x="36" y="346" class="say"><tspan font-weight="700">소통</tspan>: 바깥(본부·시민)에 상황을 알린다</text>
+  <text x="36" y="372" class="say"><tspan font-weight="700">기록</tspan>: 몇 시 몇 분에 무엇을 했는지 적는다</text>
+  <text x="36" y="414" class="real">= Incident Commander · Ops · Comms · Scribe</text>
+
+  <!-- postmortem doc -->
+  <rect x="510" y="238" width="470" height="200" rx="14" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>
+  <text x="526" y="264" class="h">사후 회의 기록에 남기는 것</text>
+  <text x="526" y="294" class="say">· 영향: 누가, 얼마나, 얼마 동안</text>
+  <text x="526" y="318" class="say">· 타임라인: 시작 → 알아챔 → 막음 → 복구</text>
+  <text x="526" y="342" class="say">· 기여 요인: 하나가 아니라 여럿</text>
+  <text x="526" y="366" class="say">· 잘된 점·운이 좋았던 점</text>
+  <text x="526" y="390" class="say">· 재발 방지 액션: 담당자와 기한</text>
+  <text x="526" y="420" class="real">= 포스트모템 문서</text>
+
+  <!-- loop -->
+  <rect x="20" y="454" width="960" height="150" rx="14" fill="#fef9c3" stroke="#ca8a04" stroke-width="2"/>
+  <text x="36" y="480" class="h">임시조치만 반복하면 같은 경보가 다시 온다</text>
+  <rect x="40" y="498" width="150" height="40" rx="8" fill="#dc2626"/><text x="58" y="523" class="w">경보: 창고가 꽉 참</text>
+  <rect x="230" y="498" width="150" height="40" rx="8" fill="#f59e0b"/><text x="246" y="523" class="w">임시조치: 비운다</text>
+  <rect x="420" y="498" width="150" height="40" rx="8" fill="#94a3b8"/><text x="440" y="523" class="w">원인은 그대로</text>
+  <line x1="190" y1="518" x2="226" y2="518" stroke="#475569" stroke-width="2" marker-end="url(#ar)"/>
+  <line x1="380" y1="518" x2="416" y2="518" stroke="#475569" stroke-width="2" marker-end="url(#ar)"/>
+  <path d="M495,538 L495,560 L115,560 L115,542" fill="none" stroke="#475569" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#ar)"/>
+  <text x="250" y="580" class="small">다음 달에 또</text>
+  <text x="610" y="512" class="say">고리를 끊는 건 사후 회의의</text>
+  <text x="610" y="534" class="say"><tspan font-weight="700">재발 방지 액션</tspan>이다. 그게 없으면</text>
+  <text x="610" y="556" class="say">당번은 같은 경보에 계속 깬다</text>
+</svg>

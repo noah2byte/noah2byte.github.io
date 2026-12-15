@@ -1,4 +1,3 @@
-import json
 import re
 import time
 from pathlib import Path
@@ -17,17 +16,17 @@ BASE_URL = "https://yozm.wishket.com"
 DAYS_BACK = 7               # 최근 며칠치를 모을지
 DEFAULT_REQUEST_DELAY = 5   # robots.txt에 Crawl-delay가 없을 때 쓸 기본값(초)
 TIMEOUT = 30
+# 제목을 가져온 비율이 이보다 낮으면 차단된 것으로 보고 발행하지 않는다.
+# (링크만 나열된 페이지는 큐레이션으로서 가치가 없다)
+MIN_TITLE_RATIO = 0.5
 
 today = datetime.now()
 today_str = today.strftime("%Y-%m-%d")
 
 output_dir = Path("_weekly")
-cache_dir = Path("_cache")
 output_dir.mkdir(parents=True, exist_ok=True)
-cache_dir.mkdir(parents=True, exist_ok=True)
 
 output_file = output_dir / f"yozmit-{today_str}.md"
-cache_file = cache_dir / "links-cache.json"
 
 headers = {
     # 큐레이션 봇임을 정직하게 밝힘 (예의 + 문제 발생 시 식별 가능)
@@ -35,12 +34,19 @@ headers = {
 }
 
 # 카테고리 분류 규칙 (순서 = 우선순위)
+# 제목에만 적용하며 단어 경계로 매칭한다. URL까지 포함해 부분 문자열로 매칭하면
+# 모든 URL의 "magazine/detail"이 "ai"에 걸려 전부 AI / LLM으로 분류된다.
 CATEGORY_RULES = [
-    ("AI / LLM",         ["ai", "gpt", "llm", "prompt", "rag", "agent"]),
-    ("DevOps / Infra",   ["kubernetes", "docker", "devops", "ci/cd", "terraform"]),
-    ("Backend / System", ["api", "server", "backend", "database", "architecture"]),
-    ("Security",         ["security", "oauth", "auth", "attack"]),
-    ("Frontend / UX",    ["ui", "ux", "frontend", "design"]),
+    ("AI / LLM",         ["ai", "gpt", "llm", "prompt", "rag", "agent", "mcp",
+                          "프롬프트", "에이전트", "클로드", "챗gpt", "생성형", "인공지능"]),
+    ("DevOps / Infra",   ["kubernetes", "docker", "devops", "ci/cd", "terraform",
+                          "쿠버네티스", "도커", "데브옵스", "인프라", "클라우드", "배포"]),
+    ("Backend / System", ["api", "server", "backend", "database", "architecture",
+                          "서버", "백엔드", "데이터베이스", "아키텍처"]),
+    ("Security",         ["security", "oauth", "auth", "attack",
+                          "보안", "해킹", "인증", "취약점"]),
+    ("Frontend / UX",    ["ui", "ux", "frontend", "design",
+                          "프론트엔드", "디자인", "사용자 경험"]),
 ]
 
 
@@ -68,19 +74,20 @@ def allowed(url: str) -> bool:
 
 
 # -----------------------------
-# cache (sitemap 실패 시 폴백용)
+# 중복 방지: 이미 발행한 URL
 # -----------------------------
-def load_cache():
-    if cache_file.exists():
-        return json.loads(cache_file.read_text(encoding="utf-8"))
-    return []
+# 별도 캐시 파일 대신 발행된 마크다운 자체를 기준으로 삼는다.
+# 파일을 지우거나 고치면 그대로 반영되므로 캐시와 발행물이 어긋날 일이 없다.
+URL_PATTERN = re.compile(r"https://yozm\.wishket\.com/magazine/detail/\d+/?")
 
 
-def save_cache(data):
-    cache_file.write_text(
-        json.dumps(data, ensure_ascii=False, indent=2),
-        encoding="utf-8",
-    )
+def load_published_urls() -> set:
+    published = set()
+    for md in output_dir.glob("yozmit-*.md"):
+        if md == output_file:
+            continue  # 같은 날 재실행 시 자기 자신은 제외
+        published.update(URL_PATTERN.findall(md.read_text(encoding="utf-8")))
+    return published
 
 
 # -----------------------------
@@ -108,8 +115,11 @@ def save_cache(data):
 # 실제 WAF 설정을 직접 확인할 방법은 없어 100% 단정할 수는 없다.
 #
 # 그래서 이 스크립트/워크플로는 이 실패를 전제로 방어적으로 설계했다:
-#   - fetch_sitemap() 실패 시 캐시로 폴백, 캐시도 없으면 명시적으로 실패 처리(raise SystemExit)
-#   - main()에서 제목을 하나도 못 가져오면(개별 기사 요청도 막힌 경우) 파일을 쓰지 않고 실패 처리
+#   - fetch_sitemap() 실패 시 그 주는 발행하지 않고 실패 처리한다(raise SystemExit).
+#     [2026-12 교훈] 예전에는 지난 URL 캐시로 폴백했는데, 그 결과 2026-07 ~ 11월
+#     약 4개월 동안 같은 13건이 매주 "이번 주 기사"로 재발행됐다. 낡은 데이터를
+#     새 데이터처럼 내보내는 것보다 발행하지 않는 쪽이 낫다.
+#   - 개별 기사 요청도 막혀 제목 확보율이 MIN_TITLE_RATIO 미만이면 파일을 쓰지 않고 실패 처리
 #   - weekly-news.yml의 "Generate YozmIT" 스텝은 continue-on-error로 걸어서,
 #     이 스크립트가 실패해도 GeekNews 수집과 커밋/배포는 계속 진행되게 했다.
 def fetch_sitemap():
@@ -124,15 +134,13 @@ def fetch_sitemap():
 
 
 def collect_urls():
-    """sitemap에서 최근 DAYS_BACK일 이내 URL 목록을 수집. 실패 시 캐시 폴백."""
+    """sitemap에서 최근 DAYS_BACK일 이내 + 아직 발행하지 않은 URL 목록을 수집."""
     response = fetch_sitemap()
     if not response:
-        print("[WARN] sitemap failed → cache fallback")
-        cached = load_cache()
-        if not cached:
-            print("[FATAL] no cache available")
-            raise SystemExit(1)
-        return cached
+        print("[FATAL] sitemap unavailable - skip this week (no stale fallback)")
+        raise SystemExit(1)
+
+    published = load_published_urls()
 
     soup = BeautifulSoup(response.content, "lxml-xml")
     items = soup.find_all("url")
@@ -154,22 +162,25 @@ def collect_urls():
         except Exception:
             continue
 
-        if modified >= week_ago:
-            urls.append(url)
+        if modified < week_ago:
+            continue
+        if url in published or url.rstrip("/") + "/" in published:
+            continue  # lastmod만 갱신된 옛 글 재수집 방지
+        urls.append(url)
 
-    if urls:
-        save_cache(urls)
     return urls
 
 
 # -----------------------------
 # 제목 가져오기 + 카테고리 분류
 # -----------------------------
-def classify(url: str, title: str) -> str:
-    text = (url + " " + title).lower()
+def classify(title: str) -> str:
+    text = title.lower()
     for category, keywords in CATEGORY_RULES:
-        if any(k in text for k in keywords):
-            return category
+        for k in keywords:
+            # 영문 키워드 앞뒤가 영문자가 아닐 때만 매칭 ("ai"가 "detail"/"email"에 걸리지 않게)
+            if re.search(rf"(?<![a-z]){re.escape(k)}(?![a-z])", text):
+                return category
     return "General"
 
 
@@ -189,6 +200,9 @@ def fetch_title(url: str) -> str:
     """og:title만 추출. 본문은 저장하지 않는다 (링크 큐레이션 원칙)."""
     try:
         r = requests.get(url, headers=headers, timeout=TIMEOUT)
+        if r.status_code != 200:
+            print(f"[WARN] article status {r.status_code}: {url}")
+            return ""
         page = BeautifulSoup(r.text, "html.parser")
         meta = page.find("meta", property="og:title")
         if meta and meta.get("content"):
@@ -246,15 +260,24 @@ def main():
     print(f"[INFO] collected urls: {len(urls)}")
 
     if not urls:
-        print("[WARN] empty result - nothing to write")
+        print("[WARN] no new articles - nothing to write")
         return
 
     grouped = {}
+    titled = 0
     for url in urls:
         time.sleep(REQUEST_DELAY)
         title = fetch_title(url)
-        category = classify(url, title)
+        if title:
+            titled += 1
+        category = classify(title)
         grouped.setdefault(category, []).append((title, url))
+
+    ratio = titled / len(urls)
+    print(f"[INFO] titles fetched: {titled}/{len(urls)}")
+    if ratio < MIN_TITLE_RATIO:
+        print(f"[FATAL] title ratio {ratio:.0%} < {MIN_TITLE_RATIO:.0%} - likely blocked, not writing")
+        raise SystemExit(1)
 
     write_markdown(grouped)
     print(f"[DONE] created: {output_file}")

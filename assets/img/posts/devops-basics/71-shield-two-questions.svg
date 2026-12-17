@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 640" width="1000" height="640">
+  <style>
+    text { font-family: 'Noto Sans CJK KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif; fill:#1e293b; }
+    .title { font-size:22px; font-weight:700; }
+    .sub { font-size:13px; fill:#475569; }
+    .h { font-size:15px; font-weight:700; }
+    .ax { font-size:15px; font-weight:700; fill:#475569; }
+    .say { font-size:13px; }
+    .real { font-size:13px; fill:#7c3aed; font-weight:700; }
+    .small { font-size:12px; fill:#475569; }
+  </style>
+  <rect width="1000" height="640" fill="#ffffff"/>
+  <text x="30" y="40" class="title">"출동 요청이 안 돼요" — 국장의 두 질문</text>
+  <text x="30" y="66" class="sub">① 전부 안 되나, 가끔 안 되나?  ② 거절당했나(바로 실패), 대답이 없나(멈춤)?  두 답이 만나는 칸이 후보를 정한다</text>
+
+  <text x="300" y="100" class="ax">거절당했다 (바로 실패)</text>
+  <text x="690" y="100" class="ax">대답이 없다 (멈춤)</text>
+  <text x="24" y="210" class="ax">전부</text>
+  <text x="24" y="430" class="ax">가끔</text>
+
+  <rect x="90" y="114" width="440" height="200" rx="14" fill="#fef2f2" stroke="#dc2626" stroke-width="2"/>
+  <text x="106" y="140" class="h">본부 문이 잠겼다</text>
+  <text x="106" y="166" class="say">누가 와도 같은 이유로 돌려보낸다</text>
+  <text x="106" y="192" class="say">→ 규칙·설정·방금 바꾼 것부터</text>
+  <text x="106" y="232" class="real">= refused, 4xx·5xx 즉시, 인증서 오류,</text>
+  <text x="106" y="252" class="real">  NR(경로 규칙 없음), 서버가 안 떠 있음</text>
+  <text x="106" y="290" class="small">가장 쉽다. 재현이 되고, 대개 최근 변경이 범인이다</text>
+
+  <rect x="545" y="114" width="440" height="200" rx="14" fill="#fff7ed" stroke="#ea580c" stroke-width="2"/>
+  <text x="561" y="140" class="h">길이 끊겼다</text>
+  <text x="561" y="166" class="say">요청이 가는 도중에 사라진다</text>
+  <text x="561" y="192" class="say">→ 방화벽·라우팅·보안 그룹부터</text>
+  <text x="561" y="232" class="real">= timeout, Trying에서 멈춤,</text>
+  <text x="561" y="252" class="real">  drop 규칙, 경로 없음(1-1)</text>
+  <text x="561" y="290" class="small">어디까지 갔는지 구간별로 끊어 본다</text>
+
+  <rect x="90" y="330" width="440" height="200" rx="14" fill="#f5f3ff" stroke="#7c3aed" stroke-width="2"/>
+  <text x="106" y="356" class="h">멤버 셋 중 하나만 아프다</text>
+  <text x="106" y="382" class="say">그 멤버에게 걸리면 실패, 아니면 성공</text>
+  <text x="106" y="408" class="say">→ 실패한 요청들의 공통점을 찾는다</text>
+  <text x="106" y="448" class="real">= 파드 하나만 고장, 종료 중 파드(UC),</text>
+  <text x="106" y="468" class="real">  노드 하나·존 하나, 오래된 연결 재사용</text>
+  <text x="106" y="506" class="small">파드·노드·시각(배포 직후?)별로 쪼개 본다</text>
+
+  <rect x="545" y="330" width="440" height="200" rx="14" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>
+  <text x="561" y="356" class="h">다들 너무 바쁘다</text>
+  <text x="561" y="382" class="say">몰리는 시간에만 대답이 늦거나 끊긴다</text>
+  <text x="561" y="408" class="say">→ 대기열·풀·자원이 꽉 찼나</text>
+  <text x="561" y="448" class="real">= 커넥션·스레드 풀 고갈, throttling,</text>
+  <text x="561" y="468" class="real">  큐 적체, 타임아웃 연쇄</text>
+  <text x="561" y="506" class="small">부하 그래프와 실패 시각을 겹쳐 본다 → 7-2로</text>
+
+  <rect x="20" y="548" width="960" height="76" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="38" y="574" class="say">그리고 하나 더: <tspan font-weight="700">누가 거절했나.</tspan> 문 앞 경비(LB·게이트웨이·사이드카)가 돌려보낸 것과 멤버(앱)가 거절한 것은 다르다.</text>
+  <text x="38" y="598" class="say">응답 헤더(server), 프록시 로그의 응답 플래그(UH·UF·UC·NR), 앱 로그에 그 요청이 찍혔는지로 가린다.</text>
+</svg>

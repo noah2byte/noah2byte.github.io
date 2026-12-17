@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 700" width="1000" height="700">
+  <style>
+    text { font-family: 'Noto Sans CJK KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif; fill:#1e293b; }
+    .title { font-size:22px; font-weight:700; }
+    .sub { font-size:13px; fill:#475569; }
+    .h { font-size:14px; font-weight:700; fill:#ffffff; }
+    .h2 { font-size:12.5px; fill:#ffffff; }
+    .say { font-size:13px; }
+    .real { font-size:12.5px; fill:#7c3aed; font-weight:700; }
+    .mono { font-family:'D2Coding','Menlo','Consolas',monospace; font-size:12.5px; fill:#0f172a; font-weight:700; }
+  </style>
+  <rect width="1000" height="700" fill="#ffffff"/>
+  <text x="30" y="40" class="title">"출동이 늦어요" — 처음 5분, 여섯 개의 질문</text>
+  <text x="30" y="66" class="sub">넓은 것에서 좁은 것으로. 검정 = 서버에서 치는 명령, 보라 = 쿠버네티스·서비스 단위로 덧붙여 보는 것</text>
+
+  <g>
+    <rect x="30" y="86" width="170" height="66" rx="8" fill="#2563eb"/><text x="44" y="112" class="h">① 얼마나</text><text x="44" y="134" class="h2">체온 재기</text>
+    <text x="216" y="104" class="say">load가 코어 수보다 큰가, 1→5→15분 중 어느 쪽으로 가나(오르는 중인가)</text>
+    <text x="216" y="124" class="mono">uptime</text>
+    <text x="216" y="144" class="real">SLI(p95·에러율)를 평소와 비교, 시작 시각 근처의 배포·변경 이력</text>
+  </g>
+  <g>
+    <rect x="30" y="162" width="170" height="66" rx="8" fill="#dc2626"/><text x="44" y="188" class="h">② 쓰러졌나</text><text x="44" y="210" class="h2">응급 기록</text>
+    <text x="216" y="180" class="say">커널이 프로세스를 죽였나(OOM kill), 디스크 I/O 오류가 있었나</text>
+    <text x="216" y="200" class="mono">dmesg -T | tail</text>
+    <text x="216" y="220" class="real">재시작·OOMKilled·Pending·Evicted·노드 NotReady (kubectl get pods, events)</text>
+  </g>
+  <g>
+    <rect x="30" y="238" width="170" height="66" rx="8" fill="#ea580c"/><text x="44" y="264" class="h">③ 어디가</text><text x="44" y="286" class="h2">종합 검진</text>
+    <text x="216" y="256" class="say">CPU 줄(r), 스왑(si/so), I/O 대기(wa) 중 어디가 막혔나. 다 한가하면(id) 바깥</text>
+    <text x="216" y="276" class="mono">vmstat 1</text>
+    <text x="216" y="296" class="real">서비스 단위로는 어느 구간인가: 트레이스(6-6), 프록시의 전체 시간 vs 업스트림 시간</text>
+  </g>
+  <g>
+    <rect x="30" y="314" width="170" height="66" rx="8" fill="#ca8a04"/><text x="44" y="340" class="h">④ 자세히</text><text x="44" y="362" class="h2">정밀 검사</text>
+    <text x="216" y="332" class="say">메모리 여유(available), 디스크가 바쁜가(%util·await), 용량과 inode</text>
+    <text x="216" y="352" class="mono">free -m · iostat -xz 1 · df -h · df -i</text>
+    <text x="216" y="372" class="real">컨테이너는 CPU throttling(cpu.stat), PSI(/proc/pressure/io)</text>
+  </g>
+  <g>
+    <rect x="30" y="390" width="170" height="66" rx="8" fill="#16a34a"/><text x="44" y="416" class="h">⑤ 누가</text><text x="44" y="438" class="h2">원인 찾기</text>
+    <text x="216" y="408" class="say">CPU·메모리를 먹는 프로세스, 상태가 D인 프로세스</text>
+    <text x="216" y="428" class="mono">top</text>
+    <text x="216" y="448" class="real">kubectl top pod·node, 같은 노드의 이웃 파드, 겹친 배치·백업·빌드</text>
+  </g>
+  <g>
+    <rect x="30" y="466" width="170" height="66" rx="8" fill="#7c3aed"/><text x="44" y="492" class="h">⑥ 연결</text><text x="44" y="514" class="h2">외부 접촉</text>
+    <text x="216" y="484" class="say">연결이 쌓였나, CLOSE_WAIT가 늘고 있나</text>
+    <text x="216" y="504" class="mono">ss -s · ss -tan</text>
+    <text x="216" y="524" class="real">커넥션·스레드 풀 대기, DB 연결 수, 외부 API 응답 시간</text>
+  </g>
+
+  <rect x="20" y="552" width="960" height="132" rx="12" fill="#fef9c3" stroke="#ca8a04" stroke-width="2"/>
+  <text x="38" y="578" class="say" font-weight="700">③·④에서 자주 속는 장면 — "CPU는 한가한데 load가 높다"</text>
+  <text x="38" y="602" class="say">리눅스의 load에는 CPU를 기다리는 프로세스뿐 아니라 <tspan font-weight="700">디스크·네트워크 스토리지 응답을 기다리며 멈춘 프로세스(D 상태)</tspan>도 들어간다.</text>
+  <text x="38" y="626" class="say">그래서 CPU 사용률은 낮은데 load가 높고 wa가 올라가 있으면, CPU가 아니라 <tspan font-weight="700">I/O, 특히 NAS 같은 네트워크 스토리지</tspan>를 먼저 의심한다.</text>
+  <text x="38" y="656" class="mono">vmstat 1 → b·wa  /  iostat -xz 1 → %util·await  /  ps -eo state,pid,cmd | grep '^D'</text>
+</svg>

@@ -34,10 +34,12 @@ img {
   color: #000000 !important;
 }
 
-#sidebar a.nav-link[href="/game/"] {
+/* 사이드바 배경 사진의 어두운 아래쪽에 놓이는 탭은 글자를 흰색으로 둔다.
+   예전 게임 탭(/game/)이 스튜디오 탭(/studio/)으로 바뀌어 선택자도 옮겼다 */
+#sidebar a.nav-link[href="/studio/"] {
   color: #ffffff !important;
 }
-#sidebar a.nav-link[href="/game/"]:hover {
+#sidebar a.nav-link[href="/studio/"]:hover {
   color: #dddddd !important;
 }
 
@@ -45,4 +47,29 @@ img {
   background-color: rgba(255, 255, 255, 0.72) !important;
   color: #111111 !important;
   border-radius: 18px;
+}
+
+/* ---------- 글 폴더 (스튜디오 탭, 경력 탭 공용) ----------
+   _includes/series-folder.html, _includes/post-row.html이 쓰는 스타일이다.
+   색은 Chirpy CSS 변수만 쓴다. 변수 값이 라이트/다크 모드에 따라 바뀌므로 다크 모드 규칙이 따로 필요 없다 */
+.post-count { font-size: .8em; font-weight: 400; color: var(--text-muted-color); }
+.post-tree { margin-left: .4rem; padding-left: 1rem; border-left: 1px solid var(--btn-border-color); }
+.post-rows { list-style: none; padding-left: 0; }
+.post-rows li {
+  display: flex; justify-content: space-between; align-items: baseline; gap: 12px;
+  padding: 10px 0; border-bottom: 1px solid var(--main-border-color);
+}
+.post-rows time { flex-shrink: 0; font-size: .85rem; color: var(--text-muted-color); }
+.post-folder > summary {
+  list-style: none; cursor: pointer; padding: 8px 0; font-weight: 600; color: var(--text-color);
+}
+.post-folder > summary::-webkit-details-marker { display: none; } /* Safari 기본 삼각형 숨김 */
+.post-folder > summary:hover { color: var(--link-color); }
+.post-folder > summary:focus-visible { outline: 2px solid var(--link-color); outline-offset: 2px; }
+.post-folder .post-folder-open, .post-folder[open] .post-folder-closed { display: none; }
+.post-folder[open] .post-folder-open { display: inline-block; }
+.post-folder > .post-rows { margin: 0 0 .5rem 1.6rem; }
+/* 모바일은 날짜를 제목 아래로 내린다. 긴 제목 옆에 날짜가 붙으면 제목이 세로로 찌그러진다 */
+@media (max-width: 576px) {
+  .post-rows li { flex-direction: column; gap: 2px; }
 }

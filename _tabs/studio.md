@@ -34,8 +34,8 @@ redirect_from:
 <p class="st-intro">업무 밖에서 직접 기획하고 만든 게임과 영상, 그리고 그 제작 노트를 모아둔 곳이다.</p>
 
 <div class="st-tabs" role="tablist" aria-label="스튜디오 메뉴" hidden>
-  <button type="button" role="tab" id="st-tab-games" aria-controls="games" data-panel="games">게임 <span class="st-count">{{ site.data.games.size }}</span></button>
-  <button type="button" role="tab" id="st-tab-notes" aria-controls="notes" data-panel="notes">제작 노트 <span class="st-count">{{ note_count }}</span></button>
+  <button type="button" role="tab" id="st-tab-games" aria-controls="games" data-panel="games">게임 <span class="post-count">{{ site.data.games.size }}</span></button>
+  <button type="button" role="tab" id="st-tab-notes" aria-controls="notes" data-panel="notes">제작 노트 <span class="post-count">{{ note_count }}</span></button>
 </div>
 
 <section id="games" class="st-panel" role="tabpanel" aria-labelledby="st-tab-games">
@@ -96,7 +96,7 @@ redirect_from:
 </dialog>
 
 <style>
-  /* 화면 탭·제작 노트 목록은 Chirpy 색 변수(--text-color 등)만 쓴다.
+  /* 화면 탭은 Chirpy 색 변수(--text-color 등)만 쓴다.
      변수 값이 라이트/다크 모드에 따라 바뀌므로 다크 모드 규칙을 따로 둘 필요가 없다 */
   .st-intro { color: var(--text-muted-color); }
   .st-tabs { display: flex; gap: 4px; border-bottom: 1px solid var(--btn-border-color); margin: 1.25rem 0 .5rem; }
@@ -108,33 +108,13 @@ redirect_from:
   .st-tabs button:hover { color: var(--text-color); }
   .st-tabs button[aria-selected="true"] { color: var(--text-color); border-bottom-color: var(--link-color); }
   .st-tabs button:focus-visible { outline: 2px solid var(--link-color); outline-offset: -2px; }
-  .st-count { font-size: .8em; font-weight: 400; color: var(--text-muted-color); }
   .st-panel[hidden] { display: none; }
   .st-heading { margin-top: 1.5rem; }
   .st-subheading { font-size: 1.15rem; margin-top: 1.75rem; }
-  .st-post-list { list-style: none; padding-left: 0; }
-  .st-post-list li {
-    display: flex; justify-content: space-between; align-items: baseline; gap: 12px;
-    padding: 10px 0; border-bottom: 1px solid var(--main-border-color);
-  }
-  .st-post-list time { flex-shrink: 0; font-size: .85rem; color: var(--text-muted-color); }
   .st-empty { color: var(--text-muted-color); }
-  /* 제작 노트 디렉터리: 묶음(h3) 아래에 시리즈 폴더(<details>)를 들여 쓴다 */
-  .st-tree { margin-left: .4rem; padding-left: 1rem; border-left: 1px solid var(--btn-border-color); }
-  .st-folder > summary {
-    list-style: none; cursor: pointer; padding: 8px 0; font-weight: 600; color: var(--text-color);
-  }
-  .st-folder > summary::-webkit-details-marker { display: none; } /* Safari 기본 삼각형 숨김 */
-  .st-folder > summary:hover { color: var(--link-color); }
-  .st-folder > summary:focus-visible { outline: 2px solid var(--link-color); outline-offset: 2px; }
-  .st-folder .st-icon-open, .st-folder[open] .st-icon-closed { display: none; }
-  .st-folder[open] .st-icon-open { display: inline-block; }
-  .st-folder > .st-post-list { margin: 0 0 .5rem 1.6rem; }
   .st-standalone { margin-top: .25rem; }
-  /* 모바일은 날짜를 제목 아래로 내린다. 긴 제목 옆에 날짜가 붙으면 제목이 세로로 찌그러진다 */
-  @media (max-width: 576px) {
-    .st-post-list li { flex-direction: column; gap: 2px; }
-  }
+  /* 시리즈 폴더·글 목록(.post-folder, .post-rows, .post-tree, .post-count)은
+     경력 탭과 같이 쓰므로 assets/css/jekyll-theme-chirpy.scss의 "글 폴더" 블록에 있다 */
 
   .game-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; margin-top: 1rem; }
   .game-card {

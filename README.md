@@ -118,6 +118,13 @@ python scripts/update_weekly_yaml.py # _data/weekly.yml 갱신
 
 `문제 상황 개선 사례`/`운영 이모저모` 트리에 들어갈 글은 `categories: [상위 탭 제목, 회사/조직명, 시리즈명]` 순서의 3단계로 작성해야 카테고리 드릴다운 페이지에서 올바르게 폴더로 묶입니다(위 "카테고리 구조" 참고). 마지막 단계(시리즈명)가 없으면 해당 회사/조직 페이지에서 폴더 없이 바로 글로 나옵니다.
 
+### 경력 & 업무 히스토리 탭
+
+`_tabs/careers.md`(`/careers/`)는 `_data/careers.yml`을 읽어 회사별 타임라인(역할 → 주요 업무 → 관련 블로그 시리즈)을 그리고, 그 아래에 전체 글을 연도별로 접어 둡니다. 공개 범위는 회사별 역할과 주요 업무까지입니다.
+
+- **업무에 시리즈 연결**: 해당 업무의 `series`에 `name`과 `prefix`(글 파일 이름에서 날짜 뒤 앞머리, 예: `jenkins-deploy-`)를 적습니다. 같은 앞머리로 새 글을 쓰면 자동으로 폴더에 들어가며, 글의 front matter는 고칠 필요가 없습니다. 단독 글은 `posts`에 파일 이름(날짜 뒤)을 적습니다.
+- 접는 폴더와 글 한 줄은 스튜디오 탭과 같은 `_includes/series-folder.html`, `_includes/post-row.html`을 쓰고, 스타일은 `assets/css/jekyll-theme-chirpy.scss`의 "글 폴더" 블록에 있습니다.
+
 ### 스튜디오 탭 (게임, 제작 노트)
 
 `_tabs/studio.md`(`/studio/`)는 화면 안에 [게임] / [제작 노트] 두 탭을 둡니다. 예전 게임 탭 주소 `/game/`은 `/studio/`로 리다이렉트되며, `/game/#city-rush`처럼 `#` 뒤의 게임 id도 유지됩니다(`_layouts/redirect.html`).

@@ -1,0 +1,15 @@
+{% comment %}
+  글 묶음 하나를 접힌 폴더(<details>)로 그린다. 스튜디오 탭과 경력 탭이 같이 쓴다.
+  - name: 폴더 이름
+  - posts: 보여줄 글 목록 (호출하는 쪽에서 원하는 순서로 정렬해 넘긴다)
+  <details>는 HTML 기본 기능이라 JS 없이 열고 닫힌다. 스타일은 assets/css/jekyll-theme-chirpy.scss의 "글 폴더" 블록에 있다
+{% endcomment %}
+<details class="post-folder">
+  <summary>
+    <i class="far fa-folder fa-fw post-folder-closed" aria-hidden="true"></i><i class="far fa-folder-open fa-fw post-folder-open" aria-hidden="true"></i>
+    {{ include.name }} <span class="post-count">{{ include.posts.size }}</span>
+  </summary>
+  <ul class="post-rows">
+    {% for post in include.posts %}{% include post-row.html post=post %}{% endfor %}
+  </ul>
+</details>

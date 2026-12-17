@@ -1,0 +1,88 @@
+# 경력 탭(_tabs/careers.md)에 회사별 카드로 렌더링되는 경력 목록. 위에서부터 최신순으로 적는다.
+#
+# 공개 범위: 회사별 역할과 주요 업무까지만 적는다. 수치·고용 형태·서비스 규모 같은 세부 내용은 적지 않는다
+#
+# - company: 회사 이름
+#   team: 팀 이름
+#   position: 직무
+#   period: 기간 (표시용 문자열)
+#   role: 이 회사에서 맡은 역할 한 줄
+#   duties: 주요 업무 목록
+#     - title: 업무 한 줄
+#       series: (선택) 이 업무를 다룬 블로그 시리즈. 접힌 폴더로 표시된다
+#         - name: 폴더 이름
+#           prefix: 글 파일 이름에서 날짜 뒤 부분의 앞머리 (예: jenkins-deploy- → jenkins-deploy-01, -02 …)
+#                   같은 앞머리로 새 글을 쓰면 자동으로 폴더에 들어간다. 여러 개면 목록으로 쓴다
+#       posts: (선택) 시리즈가 아닌 단독 글. 파일 이름에서 날짜 뒤 부분을 그대로 적는다
+
+- company: 천재교육
+  team: 클라우드인프라팀
+  position: DevOps 엔지니어
+  period: 2024.11 ~ 현재
+  role: AI 디지털 교과서 LMS 플랫폼의 CI/CD·Kubernetes 기반 DevOps 플랫폼 설계, 구축, 운영
+  duties:
+    - title: Kubernetes 기반 DevOps 플랫폼(Jenkins, GitLab, Nexus) 설계·구축
+      series:
+        - name: GitLab 마이그레이션 연대기
+          prefix: gitlab-
+      posts: [aidt-lms-rolling-update]
+    - title: CI/CD 파이프라인 재구축과 배포 시간 단축
+      series:
+        - name: 배포 9시간 → 10분
+          prefix: jenkins-deploy-
+      posts: [ncp-nas-monitoring-limit]
+    - title: GitOps(ArgoCD) 기반 배포 체계 설계와 PoC
+      series:
+        - name: 젠킨스에서 ArgoCD로
+          prefix: argocd-migration-
+        - name: CSR에서 SSR로, Istio까지 GitOps로
+          prefix: ssr-istio-gitops-
+      posts: [argocd-hpa-degraded-postmortem]
+    - title: Vault 기반 시크릿 관리 전환
+      series:
+        - name: 시크릿 관리 전환기
+          prefix: vault-
+    - title: Observability 플랫폼(Prometheus, Grafana, Mimir, Loki) 구조 분석과 복구
+      series:
+        - name: 모니터링 시스템 역추적기
+          prefix: monitoring-reverse-engineering-
+        - name: 모니터링 시스템 복구기
+          prefix: monitoring-recovery-
+    - title: 배포·장애 알림 체계 구축 (Slack, Jira 연동)
+      series:
+        - name: 장애 분석 봇 만들기
+          prefix: ai-diag-bot-
+    - title: 보안 업데이트 대응과 LLM 기반 보안 권고 분석 자동화
+      series:
+        - name: 로컬 LLM 보안 공지봇
+          prefix: [local-llm-security-notice-bot, small-llm-failure-and-fix]
+      posts: [jenkins-blue-green-upgrade]
+    - title: 멀티 환경(dev/stg/prod) 운영과 AWS → NCP 배포 전환
+    - title: Python 기반 운영 자동화 API 설계·개발 (Jenkins, Jira, Slack 연동)
+    - title: 운영 문서화와 DevOps 거버넌스(Jira 규칙, 자동화 정책) 수립
+
+- company: 키즈노트
+  team: 보안인프라파트
+  position: DevOps 엔지니어
+  period: 2022.12 ~ 2024.11
+  role: 키즈노트 서비스(Frontend, Backend, iOS, Android)의 CI/CD 통합과 빌드 인프라 운영
+  duties:
+    - title: 서비스 통합 CI/CD 아키텍처 설계·구축 (Jenkins)
+      series:
+        - name: 키즈노트 CI/CD 파이프라인 진화기
+          prefix: pipeline-standard-
+    - title: Git 기반 파이프라인 관리와 Shared Library 공통화
+    - title: CI 인프라 운영 (GitHub Actions Runner, macOS iOS 빌드 환경)
+    - title: 배포·장애 알림 체계 구축 (Jenkins, Slack 연동)
+    - title: Kubernetes 기반 CI/CD 구조 PoC
+
+- company: 가이온
+  team: 플랫폼개발팀
+  position: DevOps 엔지니어
+  period: 2020.03 ~ 2022.12
+  role: WeTrade 서비스의 인프라 구축·운영과 개발 지원
+  duties:
+    - title: 온프레미스 Linux 서버 인프라 설계·구축
+    - title: ELK Stack 기반 데이터 처리 환경과 ETL 파이프라인 구성
+    - title: Jenkins, Docker 기반 CI/CD 구축
+    - title: 운영 지원 기능 개발 참여 (React, Spring Boot)

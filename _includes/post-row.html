@@ -1,0 +1,5 @@
+{% comment %} 글 목록의 한 줄(제목 + 날짜). <ul class="post-rows"> 안에서 쓴다 {% endcomment %}
+<li>
+  <a href="{{ include.post.url | relative_url }}">{{ include.post.title }}</a>
+  <time datetime="{{ include.post.date | date_to_xmlschema }}">{{ include.post.date | date: "%Y.%m.%d" }}</time>
+</li>

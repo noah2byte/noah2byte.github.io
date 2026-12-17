@@ -1,7 +1,7 @@
 ---
 title: "로그 제작기 8 — 한계와 과제, 그리고 3D라는 욕심"
 date: 2026-09-29 21:00:00 +0900
-categories: [운영 이모저모, 게임 제작]
+categories: [스튜디오, 게임 제작, 로그 제작기]
 # media_subpath: /assets/img/posts/log-game/
 image:
   path: /assets/img/posts/log-game/02-concept-battle.webp
@@ -105,7 +105,7 @@ image:
 
 다른 점이 있다면, 이 모든 게 결국 **"재밌는가"** 라는, 자동화할 수 없는 질문 하나를 위해 존재한다는 것이다. 그리고 그 질문에 답하려면 결국 사람이 직접 해봐야 한다.
 
-[게임 탭에서 로그를 플레이](/game/#log-game)해보고, 막히는 곳이나 답답한 곳이 있다면 알려주면 좋겠다. 그게 이 프로토타입이 다음 단계로 가는 가장 중요한 재료다.
+[스튜디오 탭에서 로그를 플레이](/studio/#log-game)해보고, 막히는 곳이나 답답한 곳이 있다면 알려주면 좋겠다. 그게 이 프로토타입이 다음 단계로 가는 가장 중요한 재료다.
 
-> 🎮 **바로 플레이**: [게임 탭에서 로그 열기](/game/#log-game) · 소스: [noah2byte/log-game](https://github.com/noah2byte/log-game)
+> 🎮 **바로 플레이**: [스튜디오 탭에서 로그 열기](/studio/#log-game) · 소스: [noah2byte/log-game](https://github.com/noah2byte/log-game)
 {: .prompt-tip }

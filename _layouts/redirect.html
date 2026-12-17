@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+{% comment %}
+  jekyll-redirect-from 기본 템플릿(gem 0.16.0, lib/jekyll-redirect-from/redirect.html)을 덮어쓴다.
+  gem README의 "Customizing the redirect template" 방식이다.
+
+  바꾼 점: 이동할 때 주소의 # 뒷부분(location.hash)을 그대로 붙인다.
+  기본 템플릿은 location="목적지"로 이동해서 #이 사라진다. 그러면 예전 게임 탭 링크
+  /game/#city-rush 가 /studio/ 로만 가고 해당 게임이 열리지 않는다.
+  - location.replace: 뒤로 가기 했을 때 리다이렉트 페이지로 되돌아와 다시 튕기는 일을 막는다
+  - meta refresh는 noscript 안에만 둔다. 스크립트 이동과 동시에 걸리면 #이 없는 주소로 덮어쓸 수 있다.
+    JS가 꺼진 경우에만 쓰이며, 이때는 #이 사라진다(HTML만으로는 #을 넘길 방법이 없다)
+  - 404 페이지의 redirect_from(/norobots/ 등)에도 적용되지만 #이 없으면 기본 템플릿과 동작이 같다
+{% endcomment %}
+<html lang="en-US">
+  <meta charset="utf-8">
+  <title>Redirecting&hellip;</title>
+  <link rel="canonical" href="{{ page.redirect.to }}">
+  <script>location.replace("{{ page.redirect.to }}" + location.hash)</script>
+  <noscript><meta http-equiv="refresh" content="0; url={{ page.redirect.to }}"></noscript>
+  <meta name="robots" content="noindex">
+  <h1>Redirecting&hellip;</h1>
+  <a href="{{ page.redirect.to }}">Click here if you are not redirected.</a>
+</html>

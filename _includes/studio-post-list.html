@@ -1,0 +1,58 @@
+{% comment %}
+  스튜디오 탭(_tabs/studio.md) 제작 노트의 한 묶음(게임, 영상 등)을 디렉터리처럼 그린다.
+  - posts: 보여줄 글 목록 (스튜디오 탭에서 categories[1]로 걸러서 넘긴다)
+  - heading: 묶음 제목 (1단계 폴더)
+  - empty: 글이 없을 때 보여줄 문장. 영상처럼 아직 글이 없는 묶음도 자리를 지키게 한다
+
+  구조: 묶음(categories[1]) → 시리즈 폴더(categories[2]) → 글
+  - 기술 글의 [상위 탭, 회사, 시리즈명] 3단계 규칙과 같은 자리에 시리즈명을 둔다
+  - 시리즈 폴더는 <details>로 접어 둔다. 시리즈가 늘어도 화면이 짧게 유지되고, JS 없이 펼치고 접을 수 있다
+  - 시리즈가 없는(categories[2]가 없는) 단독 글은 폴더 없이 묶음 바로 아래에 둔다
+  - site.categories는 최신순이라 reverse로 뒤집어 오래된 글부터 보여준다.
+    시리즈는 1편부터 읽는 것이 자연스럽고, 시리즈 폴더 순서도 먼저 시작한 시리즈가 위에 온다
+{% endcomment %}
+{% assign sorted = include.posts | reverse %}
+{% assign series_names = "" | split: "" %}
+{% for post in sorted %}
+  {% if post.categories[2] %}
+    {% unless series_names contains post.categories[2] %}
+      {% assign series_names = series_names | push: post.categories[2] %}
+    {% endunless %}
+  {% endif %}
+{% endfor %}
+{% assign standalone = sorted | where_exp: "p", "p.categories[2] == nil" %}
+
+<h3 class="st-subheading"><i class="far fa-folder-open fa-fw" aria-hidden="true"></i> {{ include.heading }} <span class="st-count">{{ include.posts.size }}</span></h3>
+{% if include.posts.size > 0 %}
+<div class="st-tree">
+  {% for name in series_names %}
+  {% assign series_posts = sorted | where_exp: "p", "p.categories[2] == name" %}
+  <details class="st-folder">
+    <summary>
+      <i class="far fa-folder fa-fw st-icon-closed" aria-hidden="true"></i><i class="far fa-folder-open fa-fw st-icon-open" aria-hidden="true"></i>
+      {{ name }} <span class="st-count">{{ series_posts.size }}</span>
+    </summary>
+    <ul class="st-post-list">
+      {% for post in series_posts %}
+      <li>
+        <a href="{{ post.url | relative_url }}">{{ post.title }}</a>
+        <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%Y.%m.%d" }}</time>
+      </li>
+      {% endfor %}
+    </ul>
+  </details>
+  {% endfor %}
+  {% if standalone.size > 0 %}
+  <ul class="st-post-list st-standalone">
+    {% for post in standalone %}
+    <li>
+      <a href="{{ post.url | relative_url }}">{{ post.title }}</a>
+      <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%Y.%m.%d" }}</time>
+    </li>
+    {% endfor %}
+  </ul>
+  {% endif %}
+</div>
+{% else %}
+<div class="st-tree"><p class="st-empty">{{ include.empty }}</p></div>
+{% endif %}

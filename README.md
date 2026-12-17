@@ -42,7 +42,7 @@
 ├── _config.yml            # Jekyll/Chirpy 사이트 전역 설정
 ├── _posts/                # 블로그 글 (YYYY-MM-DD-title.md)
 ├── _tabs/                 # 사이드바 탭 페이지: About, 경력 & 업무 히스토리, 아키텍쳐,
-│                          # 문제 상황 개선 사례(카테고리 트리), 운영 이모저모(카테고리 트리), 게임
+│                          # 문제 상황 개선 사례(카테고리 트리), 운영 이모저모(카테고리 트리), 스튜디오(게임 + 제작 노트)
 │                          # (Categories 탭은 hidden: true 로 사이드바에는 노출되지 않음)
 ├── _pages/                # 그 외 개별 페이지 (weekly 목록 등)
 ├── _weekly/                # 자동 생성되는 주간 뉴스 다이제스트 Markdown
@@ -118,9 +118,12 @@ python scripts/update_weekly_yaml.py # _data/weekly.yml 갱신
 
 `문제 상황 개선 사례`/`운영 이모저모` 트리에 들어갈 글은 `categories: [상위 탭 제목, 회사/조직명, 시리즈명]` 순서의 3단계로 작성해야 카테고리 드릴다운 페이지에서 올바르게 폴더로 묶입니다(위 "카테고리 구조" 참고). 마지막 단계(시리즈명)가 없으면 해당 회사/조직 페이지에서 폴더 없이 바로 글로 나옵니다.
 
-### 게임 탭에 게임 추가
+### 스튜디오 탭 (게임, 제작 노트)
 
-`_tabs/game.md`는 `_data/games.yml`을 순회하며 카드 그리드를 렌더링합니다. 새 게임을 추가하려면 `_tabs/game.md`를 수정할 필요 없이 `_data/games.yml`에 `title`/`description`/`url`/`category`/`icon` 항목만 추가하면 됩니다.
+`_tabs/studio.md`(`/studio/`)는 화면 안에 [게임] / [제작 노트] 두 탭을 둡니다. 예전 게임 탭 주소 `/game/`은 `/studio/`로 리다이렉트되며, `/game/#city-rush`처럼 `#` 뒤의 게임 id도 유지됩니다(`_layouts/redirect.html`).
+
+- **게임 추가**: `_tabs/studio.md`를 수정할 필요 없이 `_data/games.yml`에 `title`/`description`/`url`/`category`/`icon` 항목만 추가하면 됩니다.
+- **제작 노트 추가**: 게임 글은 `categories: [스튜디오, 게임 제작, 시리즈명]`, 영상 글은 `categories: [스튜디오, 영상 제작, 시리즈명]`을 넣으면 제작 노트 탭의 시리즈 폴더에 자동으로 들어갑니다. 시리즈명을 빼면 폴더 없이 단독 글로 나옵니다.
 
 ## 배포 파이프라인
 

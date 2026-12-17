@@ -3,6 +3,7 @@ title: "CSR에서 SSR로, Istio까지 GitOps로 (1) — 왜 프론트와 Istio�
 author: 노아
 date: 2026-09-30 09:00:00 +0900
 categories: [문제 상황 개선 사례, 천재교육, ArgoCD]
+description: "프론트엔드의 CSR→SSR 전환에 맞춰 이미지 기반 빌드·배포 틀을 PoC로 만들고, Istio 설치까지 ArgoCD App of Apps로 옮긴 시리즈의 첫 편. 앞선 ArgoCD 전환과 이어지는 맥락과 출발점을 정리한다."
 pin: false
 math: true
 mermaid: true

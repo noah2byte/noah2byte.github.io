@@ -2,6 +2,7 @@
 title: "쿠버네티스 배포 흐름 한 번에 정리 (1) 큰 그림 — 모두 API 서버만 본다"
 date: 2026-10-09 19:00:00 +0900
 categories: [운영 이모저모, K8S]
+description: "helm upgrade 한 번 사이에 누가 무엇을 하는지 정리한 시리즈의 첫 편. '모두 API 서버만 본다'는 한 줄과 규칙 세 개로 배포의 큰 그림을 잡는다."
 pin: false
 math: false
 mermaid: false

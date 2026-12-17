@@ -3,6 +3,7 @@ title: "배포 자동화 리팩토링, 젠킨스에서 ArgoCD로 (1) — 왜, �
 author: 노아
 date: 2026-07-20 09:00:00 +0900
 categories: [문제 상황 개선 사례, 천재교육, ArgoCD]
+description: "배포 설정의 진짜 원천이 Git이 아니라 Jenkins 스크립트였다. 백엔드 배포를 ArgoCD 기반 GitOps로 옮기는 시리즈의 첫 편으로, 문제의식과 목표, 레포 3개로 나눈 전체 아키텍처를 다룬다."
 pin: false
 math: true
 mermaid: true

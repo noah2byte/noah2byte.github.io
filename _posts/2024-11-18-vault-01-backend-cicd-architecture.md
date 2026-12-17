@@ -3,6 +3,7 @@ title: "[시크릿 관리 전환기 1편] 백엔드 CI/CD의 전체 구조 — �
 author: 노아
 date: 2024-11-18 09:38:00 +0800
 categories: [문제 상황 개선 사례, 천재교육, DevSecOps 도입]
+description: "Spring Config Server에서 ConfigMap/Secret을 거쳐 Vault로 시크릿 관리를 옮긴 시리즈의 첫 편. 모든 변화가 일어난 무대인 백엔드 CI/CD 구조(Jenkins, Kaniko, Helm, 웹훅)와 설계 이유를 정리한다."
 pin: false
 math: true
 mermaid: true

@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 590" width="1000" height="590">
+  <style>
+    text { font-family: 'Noto Sans CJK KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif; fill:#1e293b; }
+    .title { font-size:20px; font-weight:700; }
+    .sub { font-size:13px; fill:#475569; }
+    .h { font-size:14px; font-weight:700; }
+    .say { font-size:12.5px; }
+    .small { font-size:12px; fill:#475569; }
+    .real { font-size:12.5px; fill:#7c3aed; font-weight:700; }
+  </style>
+  <defs><marker id="ar" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker></defs>
+  <rect width="1000" height="590" fill="#ffffff"/>
+  <text x="30" y="36" class="title">push 배포와 pull 배포 — 누가 클러스터에 손을 대나</text>
+  <text x="30" y="60" class="sub">위: CI가 클러스터 열쇠를 들고 직접 넣는다. 아래: CI는 Git까지만, 클러스터 안의 ArgoCD가 당겨 간다</text>
+
+  <!-- push -->
+  <text x="30" y="96" class="h">push (지금까지의 젠킨스 배포)</text>
+  <rect x="30" y="108" width="170" height="70" rx="10" fill="#f8fafc" stroke="#64748b" stroke-width="2"/><text x="46" y="136" class="h">젠킨스</text><text x="46" y="158" class="small">빌드·이미지 푸시</text>
+  <rect x="260" y="108" width="240" height="70" rx="10" fill="#fef2f2" stroke="#dc2626" stroke-width="2"/><text x="276" y="136" class="h">helm upgrade --install</text><text x="276" y="158" class="small">값은 스크립트가 그 자리에서 조립</text>
+  <rect x="560" y="108" width="170" height="70" rx="10" fill="#f8fafc" stroke="#64748b" stroke-width="2"/><text x="576" y="136" class="h">클러스터</text><text x="576" y="158" class="small">배포 순간에만 맞춰짐</text>
+  <line x1="200" y1="143" x2="254" y2="143" stroke="#475569" stroke-width="2.5" marker-end="url(#ar)"/>
+  <line x1="500" y1="143" x2="554" y2="143" stroke="#475569" stroke-width="2.5" marker-end="url(#ar)"/>
+  <text x="750" y="130" class="say">· CI가 클러스터 접근 권한을 가진다</text>
+  <text x="750" y="152" class="say">· 배포 뒤 바뀐 것(drift)은 모른다</text>
+  <text x="750" y="174" class="say">· 원하는 상태가 Git에 다 남지 않는다</text>
+
+  <line x1="30" y1="206" x2="970" y2="206" stroke="#e2e8f0" stroke-width="2"/>
+
+  <!-- pull -->
+  <text x="30" y="240" class="h">pull (GitOps, ArgoCD)</text>
+  <rect x="30" y="254" width="170" height="74" rx="10" fill="#f8fafc" stroke="#64748b" stroke-width="2"/><text x="46" y="282" class="h">젠킨스</text><text x="46" y="304" class="small">빌드·이미지 푸시 +</text><text x="46" y="320" class="small">이미지 태그만 커밋</text>
+  <rect x="250" y="254" width="170" height="74" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/><text x="266" y="282" class="h">Git</text><text x="266" y="304" class="small">차트 + values 파일</text><text x="266" y="320" class="small">= 원하는 상태</text>
+  <line x1="200" y1="291" x2="244" y2="291" stroke="#475569" stroke-width="2.5" marker-end="url(#ar)"/>
+
+  <rect x="470" y="240" width="500" height="200" rx="12" fill="#f5f3ff" stroke="#7c3aed" stroke-width="2"/>
+  <text x="486" y="264" class="h">클러스터 쪽 ArgoCD</text>
+  <rect x="486" y="276" width="140" height="64" rx="8" fill="#ffffff" stroke="#7c3aed"/><text x="498" y="300" class="h">repo-server</text><text x="498" y="322" class="small">가져와서 렌더링</text>
+  <rect x="650" y="276" width="160" height="64" rx="8" fill="#ffffff" stroke="#7c3aed"/><text x="662" y="300" class="h">app-controller</text><text x="662" y="322" class="small">비교하고 적용</text>
+  <rect x="834" y="276" width="122" height="64" rx="8" fill="#ffffff" stroke="#64748b"/><text x="846" y="300" class="h">클러스터</text><text x="846" y="322" class="small">실제 상태</text>
+  <line x1="420" y1="300" x2="480" y2="300" stroke="#2563eb" stroke-width="2.5" stroke-dasharray="6 4" marker-end="url(#ar)"/>
+  <text x="424" y="290" class="small">당겨 감</text>
+  <line x1="626" y1="308" x2="644" y2="308" stroke="#475569" stroke-width="2.5" marker-end="url(#ar)"/>
+  <line x1="810" y1="300" x2="828" y2="300" stroke="#475569" stroke-width="2.5" marker-end="url(#ar)"/>
+  <line x1="828" y1="324" x2="810" y2="324" stroke="#475569" stroke-width="2" stroke-dasharray="4 3" marker-end="url(#ar)"/>
+  <text x="486" y="372" class="say">기본 3분마다 + Git 웹훅이 오면 바로</text>
+  <text x="486" y="394" class="say">원하는 상태(렌더링 결과) vs 실제 상태 → 차이를 찾는다</text>
+  <text x="486" y="416" class="real">차이 있음 = OutOfSync → sync로 맞춘다 (자동이면 스스로)</text>
+
+  <text x="30" y="372" class="say">· CI는 Git 쓰기 권한만 있으면 된다</text>
+  <text x="30" y="394" class="say">· 클러스터 안에서 계속 비교한다</text>
+  <text x="30" y="416" class="say">· 모든 변경이 커밋으로 남는다</text>
+
+  <rect x="30" y="460" width="940" height="114" rx="10" fill="#fef9c3" stroke="#ca8a04" stroke-width="2"/>
+  <text x="48" y="488" class="h">두 상태를 따로 본다</text>
+  <text x="48" y="512" class="say"><tspan font-weight="700">Sync</tspan> — Git과 클러스터가 같은가 (Synced / OutOfSync)</text>
+  <text x="48" y="536" class="say"><tspan font-weight="700">Health</tspan> — 그 리소스가 일을 할 수 있는가 (Healthy / Progressing / Degraded / Missing)</text>
+  <text x="48" y="560" class="small">Synced인데 Degraded일 수 있다. Git대로 깔렸지만 파드가 죽어 있거나, HPA가 지표를 못 읽는 경우다</text>
+</svg>

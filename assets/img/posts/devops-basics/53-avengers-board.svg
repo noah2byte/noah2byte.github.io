@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 660" width="1000" height="660">
+  <style>
+    text { font-family: 'Noto Sans CJK KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif; fill:#1e293b; }
+    .title { font-size:22px; font-weight:700; }
+    .sub { font-size:13px; fill:#475569; }
+    .h { font-size:15px; font-weight:700; }
+    .say { font-size:13px; }
+    .real { font-size:13px; fill:#7c3aed; font-weight:700; }
+    .small { font-size:12px; fill:#475569; }
+    .mono { font-family:'D2Coding','Menlo','Consolas',monospace; font-size:12.5px; fill:#0f172a; }
+    .ok { font-size:12.5px; fill:#16a34a; font-weight:700; }
+    .bad { font-size:12.5px; fill:#dc2626; font-weight:700; }
+  </style>
+  <defs>
+    <marker id="ar" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker>
+    <g id="p"><circle cx="0" cy="-14" r="7"/><rect x="-8" y="-6" width="16" height="20" rx="5"/></g>
+  </defs>
+  <rect width="1000" height="660" fill="#ffffff"/>
+  <text x="30" y="40" class="title">작전실의 배치표 — 배치표가 기준이고, 관제 요원은 현장을 계속 배치표에 맞춘다</text>
+  <text x="30" y="66" class="sub">왼쪽이 원하는 상태(Git), 오른쪽이 실제 상태(클러스터), 가운데가 둘을 계속 비교하는 관제 요원(ArgoCD)이다</text>
+
+  <!-- 배치표 -->
+  <rect x="30" y="92" width="270" height="250" rx="12" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+  <text x="48" y="120" class="h">① 공식 배치표 (금고 보관)</text>
+  <text x="48" y="150" class="mono">뉴욕   : 아이언맨, 캡틴</text>
+  <text x="48" y="172" class="mono">와칸다 : 블랙팬서</text>
+  <text x="48" y="194" class="mono">런던   : (없음)</text>
+  <line x1="48" y1="210" x2="282" y2="210" stroke="#93c5fd"/>
+  <text x="48" y="232" class="say">고칠 때는 배치표를 고친다.</text>
+  <text x="48" y="252" class="say">누가 언제 무엇을 바꿨는지 다 남는다.</text>
+  <text x="48" y="290" class="real">= Git 저장소 (원하는 상태)</text>
+  <text x="48" y="312" class="small">커밋 = 배치표 개정 이력</text>
+
+  <!-- 관제 -->
+  <rect x="356" y="92" width="290" height="250" rx="12" fill="#f5f3ff" stroke="#7c3aed" stroke-width="2"/>
+  <text x="374" y="120" class="h">② 관제 요원 (3분마다 비교)</text>
+  <use href="#p" x="500" y="168" fill="#7c3aed"/>
+  <text x="374" y="212" class="say">"배치표와 현장이 같은가?"</text>
+  <text x="374" y="238" class="ok">같다 → Synced</text>
+  <text x="374" y="260" class="bad">다르다 → OutOfSync → ③ 맞춘다</text>
+  <text x="374" y="290" class="real">= ArgoCD (비교·동기화)</text>
+  <text x="374" y="312" class="small">요원이 스스로 와서 본다 (pull)</text>
+  <line x1="304" y1="216" x2="350" y2="216" stroke="#475569" stroke-width="2.5" marker-end="url(#ar)"/>
+  <line x1="650" y1="216" x2="696" y2="216" stroke="#475569" stroke-width="2.5" marker-end="url(#ar)"/>
+  <line x1="696" y1="246" x2="650" y2="246" stroke="#475569" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#ar)"/>
+
+  <!-- 현장 -->
+  <rect x="700" y="92" width="270" height="250" rx="12" fill="#f8fafc" stroke="#64748b" stroke-width="2"/>
+  <text x="718" y="120" class="h">현장 (CCTV로 보이는 모습)</text>
+  <text x="718" y="150" class="mono">뉴욕   : 아이언맨, 캡틴</text>
+  <text x="718" y="172" class="mono">와칸다 : 블랙팬서</text>
+  <text x="718" y="194" class="mono">런던   : <tspan fill="#dc2626" font-weight="700">헐크</tspan></text>
+  <text x="718" y="232" class="say">누가 배치표 없이 헐크를</text>
+  <text x="718" y="252" class="say">런던에 보냈다 (drift)</text>
+  <text x="718" y="290" class="real">= 클러스터 (실제 상태)</text>
+  <text x="718" y="312" class="small">kubectl로 직접 바꾼 것도 여기 보인다</text>
+
+  <!-- bottom row -->
+  <rect x="30" y="364" width="300" height="278" rx="12" fill="#ecfdf5" stroke="#16a34a" stroke-width="2"/>
+  <text x="48" y="392" class="h">③ 현장을 배치표에 맞춘다</text>
+  <text x="48" y="420" class="say">· 맞추라는 명령 = <tspan font-weight="700">sync</tspan></text>
+  <text x="48" y="444" class="say">· 배치표가 바뀌면 알아서 = <tspan font-weight="700">automated</tspan></text>
+  <text x="48" y="468" class="say">· 배치표에 없는 헐크는 철수 = <tspan font-weight="700">prune</tspan></text>
+  <text x="48" y="492" class="say">· 몰래 바꿔도 되돌림 = <tspan font-weight="700">selfHeal</tspan></text>
+  <text x="48" y="530" class="real">= syncPolicy</text>
+  <text x="48" y="556" class="small">prune·selfHeal은 기본이 꺼져 있다.</text>
+  <text x="48" y="576" class="small">켜면 배치표에 없는 것은 남지 못한다.</text>
+
+  <rect x="350" y="364" width="300" height="278" rx="12" fill="#fff7ed" stroke="#ea580c" stroke-width="2"/>
+  <text x="368" y="392" class="h">④ 도착했다 ≠ 임무 성공</text>
+  <text x="368" y="420" class="say">배치표대로 와칸다에 도착했다(Synced).</text>
+  <text x="368" y="444" class="say">그런데 블랙팬서가 부상 중이다.</text>
+  <text x="368" y="476" class="ok">임무 수행 가능 → Healthy</text>
+  <text x="368" y="498" class="say" fill="#ca8a04" font-weight="700">이동·준비 중 → Progressing</text>
+  <text x="368" y="520" class="bad">부상·실패 → Degraded</text>
+  <text x="368" y="556" class="real">= Sync 상태와 Health 상태는 따로다</text>
+  <text x="368" y="580" class="small">배치가 맞는지, 일을 할 수 있는지를</text>
+  <text x="368" y="600" class="small">따로 묻는다</text>
+
+  <rect x="670" y="364" width="300" height="278" rx="12" fill="#fef2f2" stroke="#dc2626" stroke-width="2"/>
+  <text x="688" y="392" class="h">⑤ 되돌리기는 배치표를 되돌린다</text>
+  <text x="688" y="420" class="say">현장에서만 사람을 옮기면</text>
+  <text x="688" y="444" class="say">관제 요원이 다시 배치표대로 맞춘다.</text>
+  <text x="688" y="476" class="say">그래서 배치표를 <tspan font-weight="700">이전 판</tspan>으로 고친다.</text>
+  <text x="688" y="500" class="say">그 고침도 개정 이력에 남는다.</text>
+  <text x="688" y="540" class="real">= git revert → ArgoCD가 sync</text>
+  <text x="688" y="566" class="small">ArgoCD의 rollback 버튼은 자동 sync를</text>
+  <text x="688" y="586" class="small">꺼야 쓸 수 있는 임시 수단이다</text>
+</svg>

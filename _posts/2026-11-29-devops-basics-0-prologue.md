@@ -56,8 +56,8 @@ _아래층을 알아야 위층이 읽힌다_
 | **5. 선언형과 IaC** | | | |
 | 5-1 | 멱등성과 선언형 | 몇 번 해도 한 번 한 것과 같다 | [읽기](/posts/devops-basics-5-1-idempotency/) |
 | 5-2 | Helm | release 기록은 클러스터 안에 남는다 | [읽기](/posts/devops-basics-5-2-helm/) |
-| 5-3 | ArgoCD | Git이 원하는 상태, 클러스터가 실제 상태다 | 예정 |
-| 5-4 | Terraform | 멱등성은 state 안에서만 성립한다 | 예정 |
+| 5-3 | ArgoCD | Git이 원하는 상태, 클러스터가 실제 상태다 | [읽기](/posts/devops-basics-5-3-argocd/) |
+| 5-4 | Terraform | 멱등성은 state 안에서만 성립한다 | 정리 예정 |
 | **6. 관측성의 왜** | | | |
 | 6-1 | Pull과 Push | 누가 먼저 말을 거느냐가 무엇을 알 수 있는지를 정한다 | [읽기](/posts/devops-basics-6-1-pull-push/) |
 | 6-2 | Prometheus 혼자서는 안 되는 것 | 오래, 함께, 안전하게. 대신 push 구간은 WAL 창만큼만 버틴다 | [읽기](/posts/devops-basics-6-2-long-term-storage/) |

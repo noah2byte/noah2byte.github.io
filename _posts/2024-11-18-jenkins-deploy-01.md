@@ -3,7 +3,7 @@ title: "[배포 9시간 → 10분 #1] 왜 배포가 9시간이나 걸렸나 — 
 author: 노아
 date: 2024-11-18 09:38:00 +0800
 categories: [문제 상황 개선 사례, 천재교육, DevOps 플랫폼 개선]
-pin: false
+pin: true
 math: true
 mermaid: true
 

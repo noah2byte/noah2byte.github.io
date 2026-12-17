@@ -3,7 +3,7 @@ title: "[GitLab 마이그레이션 연대기 #0] 시리즈를 시작하며 — O
 author: 노아
 date: 2025-06-05 09:38:00 +0800
 categories: [문제 상황 개선 사례, 천재교육, DevOps 플랫폼 개선]
-pin: false
+pin: true
 math: true
 mermaid: true
 

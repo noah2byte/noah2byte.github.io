@@ -313,10 +313,11 @@
     <a href="#case4" class="tab-item"><span class="num">05</span>배포 권한의 이관</a>
     <a href="#case5" class="tab-item"><span class="num">06</span>보류된 자동화</a>
     <a href="#security" class="tab-item"><span class="num">07</span>보안 파일</a>
-    <a href="#principle" class="tab-item"><span class="num">08</span>수사관의 원칙</a>
-    <a href="#appendix" class="tab-item"><span class="num">09</span>부록 · 개인 기록</a>
-    <a href="#map" class="tab-item"><span class="num">10</span>역량 매핑</a>
-    <a href="#closing" class="tab-item"><span class="num">11</span>사건 마감</a>
+    <a href="#case7" class="tab-item"><span class="num">08</span>멈춰 있던 관측</a>
+    <a href="#principle" class="tab-item"><span class="num">09</span>수사관의 원칙</a>
+    <a href="#appendix" class="tab-item"><span class="num">10</span>부록 · 개인 기록</a>
+    <a href="#map" class="tab-item"><span class="num">11</span>역량 매핑</a>
+    <a href="#closing" class="tab-item"><span class="num">12</span>사건 마감</a>
   </nav>
 
   <main>
@@ -331,7 +332,7 @@
           <div class="hero-sub">약 7년간 쌓아온 인프라 사건 기록 — 가이온 → 키즈노트 → 천재교육</div>
           <p class="hero-quote">한 지점의 장애가 전체 서비스로 번지지 않도록,<br>구조로 안정성을 설계한다.</p>
           <div class="hero-meta">
-            <span>사건 번호 CASE-2019—PRESENT</span>
+            <span>사건 번호 CASE-2020—PRESENT</span>
             <a href="https://github.com/noah2byte" target="_blank">github.com/noah2byte</a>
             <a href="https://noah2byte.github.io" target="_blank">noah2byte.github.io</a>
             <a href="https://www.linkedin.com/in/gooksung-lee-994319217/" target="_blank">linkedin</a>
@@ -400,7 +401,7 @@
           <div class="t-item">
             <div class="t-stage">OBSERVABILITY</div>
             <div class="t-org">천재교육</div>
-            <p>인수인계 없는 kube-prometheus-stack/Mimir/Loki 스택을 커밋 히스토리로 역추적, NCP의 관측 가능성 격차를 벤더 대응까지 포함해 직접 규명.</p>
+            <p>인수인계 없는 kube-prometheus-stack/Mimir/Loki 스택을 커밋 히스토리로 역추적, NCP의 관측 가능성 격차를 벤더 대응까지 포함해 직접 규명. 이후 약 8개월간 멈춰 있던 수집을 복구하고 오브젝트 스토리지를 약 97% 줄임.</p>
           </div>
           <div class="t-item">
             <div class="t-stage">PLATFORM ENGINEERING</div>
@@ -427,7 +428,7 @@
 
           <div class="case-block">
             <span class="label">발단</span>
-            <p>프론트+백엔드 전체 배포에 약 9시간. Jenkins는 월 5~6회 OOM으로 완전히 다운되고, 배포 후엔 매번 수동으로 HPA를 조정해야 했다.</p>
+            <p>프론트+백엔드 전체 배포에 약 9시간. Jenkins는 월 2~3회 OOM으로 완전히 다운되고, 배포 후엔 매번 수동으로 HPA를 조정해야 했다.</p>
           </div>
 
           <details class="disclosure">
@@ -471,7 +472,7 @@
               </div>
             </div>
             <ul>
-              <li>Jenkins 전면 다운(월 5~6회) 완전 소멸, 배포 후 수동 HPA 조정 절차 제거.</li>
+              <li>Jenkins 전면 다운(월 2~3회) 완전 소멸, 배포 후 수동 HPA 조정 절차 제거.</li>
               <li>정량 지표 밖의 변화 — 배포 신뢰도가 회복되며 개발팀·운영팀과의 협의 방식이 개선됨.</li>
             </ul>
           </div>
@@ -757,9 +758,72 @@
         </div>
       </section>
 
-      <!-- 07 PRINCIPLE -->
+      <!-- 08 CASE 7 -->
+      <section id="case7">
+        <div class="case">
+          <div class="case-head">
+            <div>
+              <div class="case-num">CASE No. 07 · Prometheus / Mimir / Loki</div>
+              <h3 class="case-title">8개월간 멈춰 있던 관측 — 모니터링 스택 복구</h3>
+            </div>
+            <span class="stamp">해결 · CLOSED</span>
+          </div>
+          <div class="case-tags">
+            <span class="case-tag">Observability</span><span class="case-tag">장애 복구</span><span class="case-tag">비용 절감</span>
+          </div>
+
+          <div class="case-block">
+            <span class="label">발단</span>
+            <p>담당자 이탈로 문서 없이 남겨진 멀티 클러스터 모니터링(Prometheus·Mimir·Loki)이 약 8개월간 아무것도 수집하지 않고 있었다. Grafana는 접속됐지만 대시보드는 비어 있었고, 전송 타임아웃은 실패로 세지 않아 어떤 알림도 울리지 않았다. 관리되지 않는 사이 오브젝트 스토리지에는 액세스 로그가 약 20TB 쌓였다.</p>
+          </div>
+
+          <details class="disclosure">
+            <summary>전체 조사 기록</summary>
+            <div class="disclosure-body">
+              <div class="case-block">
+                <span class="label">조사 · ANALYSIS</span>
+                <ul>
+                  <li>운영 관리 클러스터라 재시작·재배포 전에 읽기만 하는 점검부터 수행 — Helm 이력, remote_write 상태, 수신 현황을 로그로 남겨 판단 근거로 삼음.</li>
+                  <li>보내는 쪽에서 받는 쪽으로 경로를 구간별로 쪼개 세 겹의 원인을 격리: 만료된 인증서로 ALB 생성 실패, 사라진 LB를 가리키는 DNS, 443이 빠진 NACL 허용 목록.</li>
+                  <li>같은 VPC 안의 수집 트래픽이 NAT → 인터넷 → 공인 ALB를 돌아 들어오는 구조와, 인증 없는 로그 저장소의 입구가 공인망에 열려 있는 상태를 발견.</li>
+                  <li>정리 과정에서 12시간이 넘는 메트릭 조회가 220일째 전부 실패하고 있었음을 추가로 발견 — 대시보드 기본 범위는 멀쩡해 보여 아무도 몰랐던 고장.</li>
+                </ul>
+              </div>
+              <div class="case-block">
+                <span class="label">해결 · SOLUTION</span>
+                <ul>
+                  <li>새 자원 없이 공인 ALB를 사설 ALB로 옮겨 내부 경로화 — 같은 클러스터는 서비스 주소, 다른 클러스터는 사설 LB.</li>
+                  <li>로그 저장소의 공인 입구를 사설로 전환하고, 쓸모가 없어진 로그 수집은 우연한 실패에 기대지 않도록 삭제로 확실히 정지. 반납된 IP를 가리키던 DNS 레코드도 정리.</li>
+                  <li>장기 조회 장애는 원인을 세 겹으로 풀어 가장 좁은 변경으로 복구하고, 지표 보관 기간 100일 정책을 수립.</li>
+                  <li>오브젝트 스토리지의 액세스 로그 적재 원인을 조치하고 불필요한 데이터를 확인해 가며 단계적으로 제거.</li>
+                </ul>
+              </div>
+              <div class="case-block">
+                <span class="label">담당자 메모</span>
+                <p>약 5개월간 Git 커밋 이력과 운영 환경을 대조해 그려 둔 아키텍처 지도(역추적)가 있었기에 원인 구간을 빠르게 좁힐 수 있었다. 바꾸기 전에 먼저 읽고, 한 배포에는 한 가지 변경만 담는다는 원칙을 지켰다.</p>
+              </div>
+            </div>
+          </details>
+
+          <div class="case-block" style="margin-top:22px;">
+            <span class="label">결과 · RESULT</span>
+            <ul>
+              <li>운영 클러스터 메트릭 수집 복구.</li>
+              <li>외부 노출 지점 제거, NAT·공인 LB를 거치던 불필요한 트래픽 비용 제거.</li>
+              <li>오브젝트 스토리지 약 20TB → 약 550GB (약 97% 절감, 2026.11 기준).</li>
+            </ul>
+          </div>
+
+          <div class="open-item">
+            <span class="label">미결 사항</span>
+            수집 중단·정리 실패를 알리는 메타 모니터링이 아직 없다 — "220일간 아무도 몰랐다"를 반복하지 않기 위한 다음 과제. 운영 클러스터 로그 수집도 새 구조로 다시 세울 예정.
+          </div>
+        </div>
+      </section>
+
+      <!-- 09 PRINCIPLE -->
       <section id="principle">
-        <div class="kicker">FILE 08 — 수사관의 원칙</div>
+        <div class="kicker">FILE 09 — 수사관의 원칙</div>
         <h2 class="section-title">이중화에 대한 관점</h2>
         <p>이중화(redundancy)는 인프라를 설계할 때 가장 먼저 던지는 질문이다. 이 관점은 세 시기를 거치며 다듬어졌다.</p>
         <ul class="principles">
@@ -774,9 +838,9 @@
         </div>
       </section>
 
-      <!-- 08 APPENDIX -->
+      <!-- 10 APPENDIX -->
       <section id="appendix">
-        <div class="kicker">FILE 09 — 부록 · 개인 기록</div>
+        <div class="kicker">FILE 10 — 부록 · 개인 기록</div>
         <h2 class="section-title">기술서적 번역 — 『코드형 인프라의 패턴과 실무』</h2>
         <p>에이콘출판사. Terraform 실무 구축 경험은 없다는 것을 전제하고, 그 대신 이 책의 IaC 패턴을 코드 단위로 직접 검증하며 번역했다.</p>
         <table class="filetable">
@@ -788,26 +852,26 @@
         </table>
       </section>
 
-      <!-- 09 MAP -->
+      <!-- 11 MAP -->
       <section id="map">
-        <div class="kicker">FILE 10 — 역량 매핑</div>
+        <div class="kicker">FILE 11 — 역량 매핑</div>
         <h2 class="section-title">위의 사건들이 증명하는 것</h2>
         <p>금융권을 포함해 안정적이고 통제 가능한 인프라를 요구하는 조직이라면 공통적으로 확인하고 싶어할 지점을 정리했다.</p>
         <div class="grid2">
           <div class="grid-card"><div class="gc-title">Reliability</div><div class="gc-body">월 2~3회 반복 장애를 구조 개선으로 근절, 무중단 운영 실현</div><span class="gc-tag">CASE 02</span></div>
-          <div class="grid-card"><div class="gc-title">Security</div><div class="gc-body">Config Server → ConfigMap/Secret → Vault Agent Injector 단계적 전환</div><span class="gc-tag">FILE 06</span></div>
+          <div class="grid-card"><div class="gc-title">Security</div><div class="gc-body">Config Server → ConfigMap/Secret → Vault Agent Injector 단계적 전환</div><span class="gc-tag">CASE 06</span></div>
           <div class="grid-card"><div class="gc-title">Traceability</div><div class="gc-body">Jenkins 잡 로그에만 남던 배포 이력을 Git 커밋 단위로 이관</div><span class="gc-tag">CASE 04</span></div>
           <div class="grid-card"><div class="gc-title">Standardization</div><div class="gc-body">46개 교과목 배포 스크립트의 값 구조를 전수조사 후 4단 values로 표준화</div><span class="gc-tag">CASE 01 / 04</span></div>
           <div class="grid-card"><div class="gc-title">Reproducibility</div><div class="gc-body">HPA/LimitRange를 Helm에 편입해 배포를 완결된 상태 선언으로 만듦</div><span class="gc-tag">CASE 01</span></div>
-          <div class="grid-card"><div class="gc-title">Observability</div><div class="gc-body">인수인계 없는 스택을 커밋 히스토리로 역추적, 관측 가능성 격차를 직접 규명</div><span class="gc-tag">CASE 03</span></div>
+          <div class="grid-card"><div class="gc-title">Observability</div><div class="gc-body">인수인계 없는 스택을 역추적하고, 8개월간 멈춘 수집을 구간별 진단으로 복구 — 오브젝트 스토리지 약 97% 절감</div><span class="gc-tag">CASE 03 / 07</span></div>
           <div class="grid-card"><div class="gc-title">Change Management</div><div class="gc-body">개발 → 스테이징 → 운영 순서를 건너뛰지 않고, 미검증 기능은 명시적으로 보류</div><span class="gc-tag">CASE 04</span></div>
           <div class="grid-card"><div class="gc-title">정직성</div><div class="gc-body">원인을 특정하지 못한 사건은 미해결로 남기고, 그 자체를 근거 자료로 문서화</div><span class="gc-tag">CASE 03</span></div>
         </div>
       </section>
 
-      <!-- 10 CLOSING -->
+      <!-- 12 CLOSING -->
       <section id="closing">
-        <div class="kicker">FILE 11 — 사건 마감</div>
+        <div class="kicker">FILE 12 — 사건 마감</div>
         <div class="closing">
           <div class="big">“운영 환경의 문제를 <em>구조적으로</em> 해결하고,<br>안정적이고 재현 가능한 플랫폼으로 개선하는 엔지니어”</div>
           <p>Kubernetes, CI/CD, 클라우드를 다뤄본 것이 아니라 — 배포 시간을 54배 줄이고, 반복 장애를 구조적으로 없애고, 관측 가능성의 공백까지 데이터로 증명해온 과정이 지금까지의 기록이다. 이 파일은 계속 갱신되는 중이다.</p>

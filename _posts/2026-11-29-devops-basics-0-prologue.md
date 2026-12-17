@@ -2,6 +2,7 @@
 title: "DevOps 기본기 다시 쓰기 (0) 지도 — 하던 일에 이름을 붙인다"
 date: 2026-11-29 09:00:00 +0900
 categories: [운영 이모저모, DevOps 기본기]
+description: "매일 하는 일을 개념의 이름으로 말해 보는 시리즈의 목차. 네트워크부터 장애 대응까지 층으로 쌓은 지도와, 편마다 같은 틀, 5분 복기법을 정리한다."
 pin: false
 math: false
 mermaid: false

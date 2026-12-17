@@ -3,6 +3,7 @@ title: 키즈노트 CI/CD 파이프라인 진화기(1)
 author: 노아
 date: 2022-12-14 09:37:00 +0800
 categories: [문제 상황 개선 사례, 키즈노트, ci/cd 파이프라인]
+description: "Frontend·Backend·iOS·Android가 저마다 다른 방식으로 배포하던 키즈노트에서, Jenkins로 배포를 하나로 모으기까지의 기록. 첫 편은 통합 전의 배포 풍경과 Jenkins를 고른 이유를 다룬다."
 pin: false
 math: true
 mermaid: true

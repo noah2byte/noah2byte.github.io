@@ -4,7 +4,12 @@
 
 {% assign all_list = '' | split: '' %}
 
+{% comment %}
+  스튜디오(게임·영상) 글은 제외한다. 이 패널은 기술 블로그의 첫인상이라
+  업무와 무관한 제작 노트가 위를 채우지 않게 한다. (docs/site-first-impression.md)
+{% endcomment %}
 {% for post in site.posts %}
+  {% if post.categories contains '스튜디오' %}{% continue %}{% endif %}
   {% assign datetime = post.last_modified_at | default: post.date %}
 
   {% capture elem %}

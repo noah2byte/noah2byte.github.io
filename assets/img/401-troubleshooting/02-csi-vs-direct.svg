@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 340" width="860" height="340" role="img" aria-label="우회 경로는 401이 나는 단계를 지나가지 않는다" font-family="'Pretendard','Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR','Noto Sans CJK KR',sans-serif">
+<title>우회 경로는 401이 나는 단계를 지나가지 않는다</title><defs>
+<marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#8a929c"/></marker>
+<marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#d1383d"/></marker>
+<marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1a8f3c"/></marker>
+</defs><rect width="860" height="340" rx="12" fill="#ffffff"/>
+<text x="28" y="40" font-size="18" fill="#1f2328" text-anchor="start" font-weight="600">우회 경로는 401이 나는 단계를 지나가지 않는다</text>
+<text x="28" y="78" font-size="14" fill="#1f2328" text-anchor="start" font-weight="600">평소: CSI가 클라우드 API에 확인하고 붙인다</text>
+<text x="28" y="212" font-size="14" fill="#1f2328" text-anchor="start" font-weight="600">우회: PV에 적힌 주소로 바로 붙인다</text>
+<path d="M200 124H238" fill="none" stroke="#8a929c" stroke-width="1.4" marker-end="url(#a)"/>
+<path d="M412 124H450" fill="none" stroke="#8a929c" stroke-width="1.4" marker-end="url(#a)"/>
+<path d="M624 124H658" fill="none" stroke="#8a929c" stroke-width="1.4" marker-end="url(#a)" stroke-dasharray="5 5"/>
+<path d="M200 258H238" fill="none" stroke="#8a929c" stroke-width="1.4" marker-end="url(#a)"/>
+<path d="M412 258H658" fill="none" stroke="#1a8f3c" stroke-width="2.2" marker-end="url(#g)"/>
+<rect x="28" y="92" width="172" height="64" rx="8" fill="#ffffff" stroke="#8a929c" stroke-width="1.3"/>
+<text x="114.0" y="129.0" font-size="15" fill="#1f2328" text-anchor="middle" font-weight="600">kubelet</text>
+<rect x="240" y="92" width="172" height="64" rx="8" fill="#ffffff" stroke="#8a929c" stroke-width="1.3"/>
+<text x="326.0" y="129.0" font-size="15" fill="#1f2328" text-anchor="middle" font-weight="600">CSI 드라이버</text>
+<rect x="452" y="92" width="172" height="64" rx="8" fill="#fdeeee" stroke="#d1383d" stroke-width="2.2"/>
+<text x="538.0" y="120.0" font-size="15" fill="#1f2328" text-anchor="middle" font-weight="600">클라우드 API 조회</text>
+<text x="538.0" y="140.0" font-size="12.5" fill="#5c6470" text-anchor="middle">여기서 401</text>
+<rect x="660" y="92" width="172" height="64" rx="8" fill="#ffffff" stroke="#8a929c" stroke-width="1.3"/>
+<text x="746.0" y="120.0" font-size="15" fill="#1f2328" text-anchor="middle" font-weight="600">NAS 마운트</text>
+<text x="746.0" y="140.0" font-size="12.5" fill="#5c6470" text-anchor="middle">시도도 못 함</text>
+<rect x="28" y="226" width="172" height="64" rx="8" fill="#ffffff" stroke="#8a929c" stroke-width="1.3"/>
+<text x="114.0" y="263.0" font-size="15" fill="#1f2328" text-anchor="middle" font-weight="600">kubelet</text>
+<rect x="240" y="226" width="172" height="64" rx="8" fill="#ffffff" stroke="#8a929c" stroke-width="1.3"/>
+<text x="326.0" y="254.0" font-size="15" fill="#1f2328" text-anchor="middle" font-weight="600">PV에 적힌 주소</text>
+<text x="326.0" y="274.0" font-size="12.5" fill="#5c6470" text-anchor="middle">서버와 경로</text>
+<rect x="660" y="226" width="172" height="64" rx="8" fill="#eaf7ed" stroke="#1a8f3c" stroke-width="2.2"/>
+<text x="746.0" y="254.0" font-size="15" fill="#1f2328" text-anchor="middle" font-weight="600">NAS 마운트</text>
+<text x="746.0" y="274.0" font-size="12.5" fill="#5c6470" text-anchor="middle">같은 NAS, 성공</text>
+<text x="535" y="248" font-size="13" fill="#5c6470" text-anchor="middle">묻지 않고 바로 연결</text>
+</svg>

@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 600" width="860" height="600" role="img" aria-label="에이전트 파드가 NAS를 쓰기까지" font-family="'Pretendard','Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR','Noto Sans CJK KR',sans-serif">
+<title>에이전트 파드가 NAS를 쓰기까지</title><defs>
+<marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#8a929c"/></marker>
+<marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#d1383d"/></marker>
+<marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1a8f3c"/></marker>
+</defs><rect width="860" height="600" rx="12" fill="#ffffff"/>
+<text x="28" y="40" font-size="18" fill="#1f2328" text-anchor="start" font-weight="600">에이전트 파드가 NAS를 쓰기까지</text>
+<rect x="28" y="196" width="804" height="236" rx="10" fill="#f2f4f6" stroke="#8a929c"/>
+<text x="814" y="222" font-size="13.5" fill="#5c6470" text-anchor="end" font-weight="600">쿠버네티스 노드</text>
+<path d="M272 112H364" fill="none" stroke="#8a929c" stroke-width="1.4" marker-end="url(#a)"/>
+<path d="M488 146V172H146V240" fill="none" stroke="#8a929c" stroke-width="1.4" marker-end="url(#a)"/>
+<path d="M246 276H332" fill="none" stroke="#8a929c" stroke-width="1.4" marker-end="url(#a)"/>
+<path d="M528 276H614" fill="none" stroke="#8a929c" stroke-width="1.4" marker-end="url(#a)"/>
+<path d="M690 312V350" fill="none" stroke="#8a929c" stroke-width="1.4" marker-end="url(#a)" marker-start="url(#a)"/>
+<path d="M796 312V504" fill="none" stroke="#8a929c" stroke-width="1.4" marker-end="url(#a)" marker-start="url(#a)"/>
+<path d="M146 312V504" fill="none" stroke="#d1383d" stroke-width="2.2" marker-end="url(#b)"/>
+<path d="M430 312V504" fill="none" stroke="#d1383d" stroke-width="2.2" marker-end="url(#b)"/>
+<rect x="28" y="78" width="244" height="68" rx="8" fill="#ffffff" stroke="#8a929c" stroke-width="1.3"/>
+<text x="150.0" y="108.0" font-size="15" fill="#1f2328" text-anchor="middle" font-weight="600">젠킨스 본체</text>
+<text x="150.0" y="128.0" font-size="12.5" fill="#5c6470" text-anchor="middle">빌드가 오면 에이전트 요청</text>
+<rect x="366" y="78" width="244" height="68" rx="8" fill="#ffffff" stroke="#8a929c" stroke-width="1.3"/>
+<text x="488.0" y="108.0" font-size="15" fill="#1f2328" text-anchor="middle" font-weight="600">쿠버네티스 API</text>
+<text x="488.0" y="128.0" font-size="12.5" fill="#5c6470" text-anchor="middle">파드를 노드에 배정</text>
+<rect x="46" y="242" width="200" height="70" rx="8" fill="#ffffff" stroke="#8a929c" stroke-width="1.3"/>
+<text x="146.0" y="273.0" font-size="15" fill="#1f2328" text-anchor="middle" font-weight="600">kubelet</text>
+<text x="146.0" y="293.0" font-size="12.5" fill="#5c6470" text-anchor="middle">노드의 파드 관리자</text>
+<rect x="334" y="242" width="194" height="70" rx="8" fill="#ffffff" stroke="#8a929c" stroke-width="1.3"/>
+<text x="431.0" y="273.0" font-size="15" fill="#1f2328" text-anchor="middle" font-weight="600">CSI 드라이버</text>
+<text x="431.0" y="293.0" font-size="12.5" fill="#5c6470" text-anchor="middle">볼륨 연결 담당</text>
+<rect x="616" y="242" width="198" height="70" rx="8" fill="#ffffff" stroke="#8a929c" stroke-width="1.3"/>
+<text x="715.0" y="273.0" font-size="15" fill="#1f2328" text-anchor="middle" font-weight="600">리눅스 NFS</text>
+<text x="715.0" y="293.0" font-size="12.5" fill="#5c6470" text-anchor="middle">실제 연결과 통신</text>
+<rect x="616" y="352" width="156" height="62" rx="8" fill="#ffffff" stroke="#8a929c" stroke-width="1.3"/>
+<text x="694.0" y="379.0" font-size="15" fill="#1f2328" text-anchor="middle" font-weight="600">에이전트 파드</text>
+<text x="694.0" y="399.0" font-size="12.5" fill="#5c6470" text-anchor="middle">빌드 실행</text>
+<rect x="46" y="506" width="200" height="66" rx="8" fill="#fdeeee" stroke="#d1383d" stroke-width="2.2"/>
+<text x="146.0" y="535.0" font-size="15" fill="#1f2328" text-anchor="middle" font-weight="600">이미지 저장소</text>
+<text x="146.0" y="555.0" font-size="12.5" fill="#5c6470" text-anchor="middle">컨테이너 이미지</text>
+<rect x="334" y="506" width="194" height="66" rx="8" fill="#fdeeee" stroke="#d1383d" stroke-width="2.2"/>
+<text x="431.0" y="535.0" font-size="15" fill="#1f2328" text-anchor="middle" font-weight="600">클라우드 API</text>
+<text x="431.0" y="555.0" font-size="12.5" fill="#5c6470" text-anchor="middle">스토리지 정보 제공</text>
+<rect x="616" y="506" width="198" height="66" rx="8" fill="#ffffff" stroke="#8a929c" stroke-width="1.3"/>
+<text x="715.0" y="535.0" font-size="15" fill="#1f2328" text-anchor="middle" font-weight="600">NAS</text>
+<text x="715.0" y="555.0" font-size="12.5" fill="#5c6470" text-anchor="middle">작업 폴더 저장</text>
+<text x="318" y="102" font-size="13" fill="#1f2328" text-anchor="middle">① 요청</text>
+<text x="317" y="164" font-size="13" fill="#1f2328" text-anchor="middle">② 배정</text>
+<text x="289" y="266" font-size="13" fill="#1f2328" text-anchor="middle">③ 연결</text>
+<text x="571" y="266" font-size="13" fill="#1f2328" text-anchor="middle">⑤ 마운트</text>
+<text x="442" y="464" font-size="13" fill="#1f2328" text-anchor="start">④ NAS 정보 조회</text>
+<text x="442" y="484" font-size="13" fill="#d1383d" text-anchor="start" font-weight="600">첫날: 토큰 401</text>
+<text x="158" y="464" font-size="13" fill="#1f2328" text-anchor="start">⑥ 이미지 받기</text>
+<text x="158" y="484" font-size="13" fill="#d1383d" text-anchor="start" font-weight="600">다음 날: 액세스 키 401</text>
+<text x="680" y="336" font-size="13" fill="#1f2328" text-anchor="end">⑦ 읽기·쓰기</text>
+<text x="784" y="474" font-size="13" fill="#1f2328" text-anchor="end">클라우드 API 없이 통신</text>
+</svg>

@@ -51,3 +51,12 @@
   controls: ←/→ 이동, Space 점프, Z 공격, X 랜턴, C 무기 전환
   source: https://github.com/noah2byte/log-game
   thumbnail: /assets/img/games/log-game.webp
+
+- title: 두 도시 산책
+  description: 맨해튼과 도쿄 시부야 중 한 곳을 골라 눈높이로 걷는 3D 산책. 행인과 차가 오가고 낮·노을·밤을 바꿀 수 있음 (첫 실행에 33~46MB를 받음)
+  url: https://noah2byte.github.io/noah-engine/city-walk/
+  category: 3D 산책
+  icon: 🚶
+  controls: W A S D 걷기, 마우스 둘러보기, Shift 뛰기 (휴대폰은 화면 끌기)
+  source: https://github.com/noah2byte/noah-engine
+  thumbnail: /assets/img/games/city-walk.webp

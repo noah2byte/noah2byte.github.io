@@ -118,7 +118,7 @@ flowchart LR
 
 ### 짚고 넘어가기: Helm 전환 ≠ HA
 
-여기서 흔한 오해 하나를 짚어야 한다. (실제로 면접에서도 받았던 질문이다.)
+여기서 흔한 오해 하나를 짚어야 한다. (실제로 자주 받는 질문이다.)
 
 **Helm으로 옮겼다고 고가용성(HA)이 되는 게 아니다.** Helm은 GitLab을 쿠버네티스에 배포하는 *방법*일 뿐이다. 진짜 HA는 GitLab 바깥의 것들 — **PostgreSQL, Redis, Object Storage, Gitaly** — 까지 함께 이중화되어야 성립한다.
 

@@ -28,7 +28,7 @@ permalink: /about/
 - **Container / Orchestration** — Docker, Kubernetes, Helm, Istio
 - **CI/CD** — Jenkins, GitLab, GitHub Actions, Nexus, ArgoCD, Shared Library 기반 파이프라인 관리
 - **Cloud** — NCP, GCP, AWS (CodeDeploy 기반 배포를 Jenkins로 이관)
-- **IaC** — Terraform
+- **IaC** — Terraform (기술서 번역과 예제 검증)
 - **Monitoring / Logging** — Prometheus, Grafana, Mimir, Loki, ELK Stack
 - **Security** — Vault (Agent Injector, 감사 로그)
 - **OS** — Linux, macOS, Windows

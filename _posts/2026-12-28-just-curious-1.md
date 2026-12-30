@@ -4,7 +4,7 @@ author: 노아
 date: 2026-12-28 09:00:00 +0900
 categories: [문제 상황 개선 사례, 천재교육, 성장 기록]
 description: "정리된 문서가 없는 플랫폼을 맡았다. 운영만 하면 된다는 말이 왜 납득되지 않았는지, 그 답은 이전 회사에서 들은 한마디에 있었다."
-pin: false
+pin: true
 math: false
 mermaid: false
 ---
